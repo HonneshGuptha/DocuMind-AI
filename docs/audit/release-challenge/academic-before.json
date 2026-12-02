@@ -1,0 +1,983 @@
+[
+  {
+    "id": 1,
+    "fmt": "txt",
+    "eligible": 0,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 1,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "binary search",
+        "halves",
+        "sorted search interval"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "This question format is not currently supported by DocuMind AI.",
+    "status": "unsupported",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 2,
+    "fmt": "pdf",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 2,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [
+      [
+        "quicksort",
+        "partitions around",
+        "a pivot"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "Quicksort",
+        "is a",
+        "sorting algorithm"
+      ]
+    ],
+    "answer": "Quicksort is a sorting algorithm.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-02.pdf",
+        "source_sentence": "Quicksort is a sorting algorithm.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "fmt": "docx",
+    "eligible": 0,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 2,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "insertion sort",
+        "has running time",
+        "quadratic"
+      ],
+      [
+        "insertion sort",
+        "inserts",
+        "each new item in order"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "This question format is not currently supported by DocuMind AI.",
+    "status": "unsupported",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 4,
+    "fmt": "txt",
+    "eligible": 0,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 2,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "selection sort",
+        "moves",
+        "least remaining item into position"
+      ],
+      [
+        "selection sort",
+        "requires at most",
+        "linearly many swaps"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "This question format is not currently supported by DocuMind AI.",
+    "status": "unsupported",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 5,
+    "fmt": "pdf",
+    "eligible": 1,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 2,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "heapsort",
+        "builds",
+        "heap"
+      ],
+      [
+        "heapsort",
+        "repeatedly extracts",
+        "maximum"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "I could not find sufficient information in the knowledge base to answer this question.",
+    "status": "unknown",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 6,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 2,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [
+      [
+        "breadth-first search",
+        "can use",
+        "queue"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "Breadth-first search",
+        "is a",
+        "graph search algorithm"
+      ]
+    ],
+    "answer": "Breadth-first search is a graph search algorithm.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-06.docx",
+        "source_sentence": "Breadth-first search is a graph search algorithm.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 2,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "depth-first search",
+        "can use",
+        "recursion"
+      ],
+      [
+        "depth-first search",
+        "explores",
+        "branch before sibling"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "I could not find sufficient information in the knowledge base to answer this question.",
+    "status": "unknown",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 8,
+    "fmt": "pdf",
+    "eligible": 0,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 1,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "stack",
+        "removes first",
+        "newest item"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "This question format is not currently supported by DocuMind AI.",
+    "status": "unsupported",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 9,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 2,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [
+      [
+        "queue",
+        "removes first",
+        "earliest entry"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "queue",
+        "is a",
+        "collection"
+      ]
+    ],
+    "answer": "queue is a collection.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-09.docx",
+        "source_sentence": "A queue is a collection.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 2,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [
+      [
+        "priority queue",
+        "supports",
+        "finding extreme priority"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "priority queue",
+        "is a",
+        "abstract data type"
+      ]
+    ],
+    "answer": "priority queue is an abstract data type.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-10.txt",
+        "source_sentence": "A priority queue is an abstract data type.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "fmt": "pdf",
+    "eligible": 1,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 1,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "each item",
+        "refers to",
+        "its successor"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "I could not find sufficient information in the knowledge base to answer this question.",
+    "status": "unknown",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 12,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 2,
+    "gold": 2,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [
+      [
+        "traversal can proceed in either direction because an item records",
+        "links",
+        "to both neighbours"
+      ]
+    ],
+    "missing": [
+      [
+        "doubly linked list",
+        "supports",
+        "bidirectional traversal"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "doubly linked list",
+        "is a",
+        "linked list"
+      ],
+      [
+        "Traversal can proceed in either direction because an item records",
+        "links",
+        "to both neighbours"
+      ]
+    ],
+    "answer": "doubly linked list is a linked list.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-12.docx",
+        "source_sentence": "A doubly linked list is a linked list.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "binary tree",
+        "has",
+        "at most two children per node"
+      ]
+    ],
+    "answer": "binary tree has at most two children per node.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-13.txt",
+        "source_sentence": "A binary tree has at most two children per node.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "fmt": "pdf",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 2,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [
+      [
+        "heap order",
+        "compares",
+        "child with parent"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "binary heap",
+        "is a",
+        "complete binary tree"
+      ]
+    ],
+    "answer": "binary heap is a complete binary tree.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-14.pdf",
+        "source_sentence": "A binary heap is a complete binary tree.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 2,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [
+      [
+        "shared prefixes",
+        "lead to",
+        "shared nodes"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "trie",
+        "is a",
+        "tree for storing strings"
+      ]
+    ],
+    "answer": "trie is a tree for storing strings.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-15.docx",
+        "source_sentence": "A trie is a tree for storing strings.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 2,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [
+      [
+        "adjacency",
+        "describes",
+        "relation between vertices"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "graph",
+        "has",
+        "vertices and edges"
+      ]
+    ],
+    "answer": "graph has vertices and edges.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-16.txt",
+        "source_sentence": "A graph has vertices and edges.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "fmt": "pdf",
+    "eligible": 0,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 1,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "directed edge",
+        "runs from",
+        "first endpoint to second"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "This question format is not currently supported by DocuMind AI.",
+    "status": "unsupported",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 18,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 1,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "linear search",
+        "visits",
+        "successive items"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "I could not find sufficient information in the knowledge base to answer this question.",
+    "status": "unknown",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 19,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 2,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [
+      [
+        "ordered linked list",
+        "preserves",
+        "item order"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "ordered linked list",
+        "is a",
+        "linked list"
+      ]
+    ],
+    "answer": "ordered linked list is a linked list.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-19.txt",
+        "source_sentence": "An ordered linked list is a linked list.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "fmt": "pdf",
+    "eligible": 0,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 1,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "tree access",
+        "begins at",
+        "root"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "This question format is not currently supported by DocuMind AI.",
+    "status": "unsupported",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 21,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 2,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [
+      [
+        "leaf",
+        "has no",
+        "children"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "leaf",
+        "is a",
+        "terminal node"
+      ]
+    ],
+    "answer": "leaf is a terminal node.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-21.docx",
+        "source_sentence": "A leaf is a terminal node.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 1,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "root",
+        "has no",
+        "parent"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "I could not find sufficient information in the knowledge base to answer this question.",
+    "status": "unknown",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 23,
+    "fmt": "pdf",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "vertex",
+        "is a",
+        "item in a graph"
+      ]
+    ],
+    "answer": "vertex is an item in a graph.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-23.pdf",
+        "source_sentence": "A vertex is an item in a graph.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 2,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [
+      [
+        "directed edge",
+        "distinguishes",
+        "endpoint order"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "edge",
+        "connects",
+        "two vertices"
+      ]
+    ],
+    "answer": "edge connects two vertices.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-24.docx",
+        "source_sentence": "An edge connects two vertices.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 2,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [
+      [
+        "complete binary tree",
+        "allows gaps only on",
+        "last level"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "complete binary tree",
+        "is a",
+        "binary tree"
+      ]
+    ],
+    "answer": "complete binary tree is a binary tree.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-25.txt",
+        "source_sentence": "A complete binary tree is a binary tree.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "fmt": "pdf",
+    "eligible": 0,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 2,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "minimum spanning tree",
+        "contains",
+        "every vertex"
+      ],
+      [
+        "minimum spanning tree",
+        "minimizes",
+        "total weight"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "This question format is not currently supported by DocuMind AI.",
+    "status": "unsupported",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 27,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 2,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [
+      [
+        "set",
+        "excludes",
+        "duplicate members"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "set",
+        "is a",
+        "unordered collection"
+      ]
+    ],
+    "answer": "set is an unordered collection.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-27.docx",
+        "source_sentence": "A set is an unordered collection.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "fmt": "txt",
+    "eligible": 0,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 1,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "bag",
+        "permits",
+        "duplicate entries"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "This question format is not currently supported by DocuMind AI.",
+    "status": "unsupported",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 29,
+    "fmt": "pdf",
+    "eligible": 0,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 2,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "deque",
+        "permits",
+        "deletion at either end"
+      ],
+      [
+        "deque",
+        "permits",
+        "insertion at either end"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "This question format is not currently supported by DocuMind AI.",
+    "status": "unsupported",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 30,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "algorithm",
+        "is a",
+        "computable sequence of steps"
+      ]
+    ],
+    "answer": "algorithm is a computable sequence of steps.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-30.docx",
+        "source_sentence": "An algorithm is a computable sequence of steps.",
+        "fact_id": 1
+      }
+    ]
+  }
+]

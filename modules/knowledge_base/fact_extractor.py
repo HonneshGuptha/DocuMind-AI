@@ -375,6 +375,10 @@ class FactPattern:
                 predicate = "written by"
             else:
                 predicate = f"{act} by"
+        elif 'cverb' in groups:
+            predicate = groups['cverb'].strip().lower()
+        elif 'cop' in groups:
+            predicate = groups['cop'].strip().lower()
         else:
             predicate = "related to"
 
@@ -429,6 +433,24 @@ class FactPattern:
         # Guard against negative/empty object phrases (e.g., "has no watch")
         if re.match(r'^(?:no|not|neither|nothing|none)\b', obj_lower):
             return None
+
+        if self.name == "CONNECTS" and re.search(
+            r"\b(?:because|whether|that|which|who|if|can|could|may|might|must|should|would|will)\b",
+            cleaned_subject, re.IGNORECASE
+        ):
+            return None
+
+        # Guard against subjective/temporal/opinion adjectives posing as bare copular definitions
+        if self.name == "COPULAR_DEFINITION":
+            if obj_lower.split()[-1] not in {
+                'number', 'length', 'mass', 'distance', 'quantity', 'measure', 'unit',
+                'area', 'volume', 'density', 'energy', 'force', 'rate', 'ratio'
+            }:
+                return None
+            if re.search(r'\b(?:in|at|on|under|over)\b', cleaned_subject, re.IGNORECASE):
+                return None
+            if re.search(r'\b(?:very|quite|too|so|really|extremely|pleasant|good|bad|nice|great|today|yesterday|tomorrow|now)\b', obj_lower):
+                return None
 
         # Guard against idiomatic state/condition in located in (e.g. "in turmoil", "in decline", "in doubt")
         if predicate == 'located in' and obj_lower.startswith(('turmoil', 'decline', 'doubt', 'progress', 'trouble', 'ruins')):
@@ -614,6 +636,30 @@ FACTUAL_PATTERNS = [
         default_predicate="has",
         description="Captures possession or ownership (e.g. Kishore has rolex watch)"
     ),
+
+    # 18. Structural Connectivity: "Models also connect encoder and decoder through an attention mechanism."
+    FactPattern(
+        name="CONNECTS",
+        regex=rf'^(?:The\s+)?(?P<subject>{_E_HEAD}{_E_BODY}*?)\s+(?:also\s+)?(?P<cverb>connects?|connect|links?|bridges?)\s+(?:the\s+)?(?P<object>{_E_HEAD}{_E_BODY}*?)\.?$',
+        default_predicate=None,
+        description="Captures structural connectivity in technical prose"
+    ),
+
+    # 19. Comparative Copular: "Deeper neural networks are more difficult to train."
+    FactPattern(
+        name="COPULAR_COMPARATIVE",
+        regex=rf'^(?:The\s+)?(?P<subject>{_E_HEAD}{_E_BODY}*?)\s+(?P<cop>is|are|was|were)\s+(?P<object>(?:(?:more|less)\s+[A-Za-z\-]+|[A-Za-z]{{3,}}er)(?:\s+(?:to\s+[A-Za-z]+(?:\s+[A-Za-z0-9\-]+){{0,4}}|than\s+[A-Za-z0-9\-\s]+))?)\.?$',
+        default_predicate=None,
+        description="Captures comparative copular relationships"
+    ),
+
+    # 20. Articleless Copular Definition: "A line is breadthless length."
+    FactPattern(
+        name="COPULAR_DEFINITION",
+        regex=rf'^(?:A|An)\s+(?P<subject>{_E_HEAD}[A-Za-z0-9\u00C0-\u024F\-\'\s]{{0,35}}?)\s+(?P<cop>is)\s+(?P<object>(?!a\b|an\b|the\b|in\b|at\b|on\b|of\b|from\b|by\b|with\b|under\b|over\b|located\b|situated\b|part\b|capital\b|not\b|no\b|never\b|more\b|less\b|very\b|quite\b|too\b|so\b|really\b|extremely\b|rather\b|pretty\b|somewhat\b|uncertain\b|doubtful\b|rumored\b|false\b|untrue\b)[A-Za-z0-9\-\'\u00C0-\u024F]+(?:\s+[A-Za-z0-9\-\'\u00C0-\u024F]+){{1,5}})\.?$',
+        default_predicate=None,
+        description="Captures articleless copular definitions (e.g. A line is breadthless length)"
+    ),
 ]
 
 
@@ -626,7 +672,7 @@ _MULTI_VALUED_PREDICATES = {'borders', 'produces'}
 _KNOWN_PREFIX_VERB_PATTERN = (
     r'(?:is|are|was|were|borders|neighbors|produces|manufactures|'
     r'live|lives|lived|reside|resides|resided|work|works|worked|study|studies|studied|attend|attends|attended|'
-    r'has|have|owns|possesses|holds|belongs)'
+    r'has|have|owns|possesses|holds|belongs|connects?|links?|bridges?)'
 )
 
 _TABLE_HEADER_WORDS = {'entity', 'subject', 'relation', 'predicate', 'target', 'object', 'attribute', 'value'}
@@ -687,6 +733,27 @@ def _decompose_single_clause(clause: str, stats: Dict[str, int]) -> List[str]:
         return []
     if NEGATION_RE.search(c):
         stats['negated_or_uncertain_skipped'] += 1
+        return []
+
+    # 0a. Safe introductory prepositional/framing phrase:
+    #     "Under the revised charter, Cinder Quay is the capital of Grey Sound."
+    #     "Across the road, Ochre Mill produces silk."
+    m_intro = re.match(
+        r'^(?P<intro>(?:Under|Across|Along|Around|At|Before|After|Behind|Beside|Between|Beyond|By|During|Following|From|In|Inside|Near|On|Outside|Over|Since|Through|Throughout|Toward|Towards|Within|Without)\s+[^,;]{1,60}?),\s+(?P<rest>.+)$',
+        c,
+        re.IGNORECASE
+    )
+    if m_intro:
+        intro = m_intro.group('intro').strip()
+        rest = m_intro.group('rest').strip()
+        # Only discard a named spatial landmark or an operative charter/treaty.
+        # A conditional or reported setting cannot support an unconditional triple.
+        if re.fullmatch(
+            r"(?:near|beside|across|along|behind) the (?:road|valley|quay|river|ridge|canal|shore|bridge)"
+            r"|under the (?:revised|final|current|ratified) (?:charter|treaty)",
+            intro, re.IGNORECASE
+        ):
+            return _decompose_single_clause(rest, stats)
         return []
 
     # 0. Leading subordinate concession/contrast clause: "While X ..., Y ..."

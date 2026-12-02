@@ -9,7 +9,13 @@
         "breadthless length"
       ]
     ],
-    "actual": [],
+    "actual": [
+      [
+        "line",
+        "is",
+        "breadthless length"
+      ]
+    ],
     "question": "What is a line?",
     "status": "answered",
     "values": "breadthless length",
@@ -17,16 +23,36 @@
     "response": {
       "status": "success",
       "question": "What is a line?",
-      "answer_status": "unknown",
-      "answer_type": "none",
-      "answer_text": "I could not find sufficient information in the knowledge base to answer this question.",
-      "confidence": "none",
-      "explanation": "Explanation: Knowledge Base Insufficiency.\n- Status: No matching ground facts or valid deductive inference chains were found for \"What is a line?\".\n- Open-World Assumption (OWA): The knowledge base represents an incomplete record of world knowledge. The system reports 'unknown' rather than hallucinating an answer.\n- Supporting Evidence: 0 facts matched; 0 inference rules fired.",
-      "supporting_fact_ids": [],
+      "answer_status": "answered",
+      "answer_type": "direct",
+      "answer_text": "line is breadthless length.",
+      "confidence": "verified",
+      "explanation": "Explanation: Direct Factual Retrieval.\n- Question: \"What is a line?\"\n- Answer: \"line is breadthless length.\"\n- Method: Direct lookup from the Knowledge Base without deductive rule execution.\n- Supporting Ground Fact: Fact #1 (line, is, breadthless length)\n- Source Provenance:\n  - Document #1 (challenge-01.txt): \"A line is breadthless length.\" (Fact #1)",
+      "supporting_fact_ids": [
+        1
+      ],
       "applied_rule_ids": [],
       "applied_rule_names": [],
-      "supporting_facts": [],
-      "sources": [],
+      "supporting_facts": [
+        {
+          "fact_id": 1,
+          "document_id": 1,
+          "filename": "challenge-01.txt",
+          "subject": "line",
+          "predicate": "is",
+          "object": "breadthless length",
+          "source_sentence": "A line is breadthless length.",
+          "sentence_index": 0
+        }
+      ],
+      "sources": [
+        {
+          "document_id": 1,
+          "filename": "challenge-01.txt",
+          "source_sentence": "A line is breadthless length.",
+          "fact_id": 1
+        }
+      ],
       "query_info": {
         "category": "classification",
         "expected_answer_field": "object",
@@ -35,7 +61,7 @@
         "object": null,
         "parsing_status": "success"
       },
-      "execution_time_ms": 56.29
+      "execution_time_ms": 106.08
     }
   },
   {
@@ -48,7 +74,13 @@
         "Grey Sound"
       ]
     ],
-    "actual": [],
+    "actual": [
+      [
+        "Cinder Quay",
+        "capital of",
+        "Grey Sound"
+      ]
+    ],
     "question": "What is the capital of Grey Sound?",
     "status": "answered",
     "values": "Cinder Quay",
@@ -56,16 +88,36 @@
     "response": {
       "status": "success",
       "question": "What is the capital of Grey Sound?",
-      "answer_status": "unknown",
-      "answer_type": "none",
-      "answer_text": "I could not find sufficient information in the knowledge base to answer this question.",
-      "confidence": "none",
-      "explanation": "Explanation: Knowledge Base Insufficiency.\n- Status: No matching ground facts or valid deductive inference chains were found for \"What is the capital of Grey Sound?\".\n- Open-World Assumption (OWA): The knowledge base represents an incomplete record of world knowledge. The system reports 'unknown' rather than hallucinating an answer.\n- Supporting Evidence: 0 facts matched; 0 inference rules fired.",
-      "supporting_fact_ids": [],
+      "answer_status": "answered",
+      "answer_type": "direct",
+      "answer_text": "The capital of Grey Sound is Cinder Quay.",
+      "confidence": "verified",
+      "explanation": "Explanation: Direct Factual Retrieval.\n- Question: \"What is the capital of Grey Sound?\"\n- Answer: \"The capital of Grey Sound is Cinder Quay.\"\n- Method: Direct lookup from the Knowledge Base without deductive rule execution.\n- Supporting Ground Fact: Fact #1 (Cinder Quay, capital of, Grey Sound)\n- Source Provenance:\n  - Document #1 (challenge-02.pdf): \"Under the revised charter, Cinder Quay is the capital of Grey Sound.\" (Fact #1)",
+      "supporting_fact_ids": [
+        1
+      ],
       "applied_rule_ids": [],
       "applied_rule_names": [],
-      "supporting_facts": [],
-      "sources": [],
+      "supporting_facts": [
+        {
+          "fact_id": 1,
+          "document_id": 1,
+          "filename": "challenge-02.pdf",
+          "subject": "Cinder Quay",
+          "predicate": "capital of",
+          "object": "Grey Sound",
+          "source_sentence": "Under the revised charter, Cinder Quay is the capital of Grey Sound.",
+          "sentence_index": 0
+        }
+      ],
+      "sources": [
+        {
+          "document_id": 1,
+          "filename": "challenge-02.pdf",
+          "source_sentence": "Under the revised charter, Cinder Quay is the capital of Grey Sound.",
+          "fact_id": 1
+        }
+      ],
       "query_info": {
         "category": "capital",
         "expected_answer_field": "subject",
@@ -74,7 +126,7 @@
         "object": "Grey Sound",
         "parsing_status": "success"
       },
-      "execution_time_ms": 29.09
+      "execution_time_ms": 73.66
     }
   },
   {
@@ -166,7 +218,7 @@
         "object": null,
         "parsing_status": "success"
       },
-      "execution_time_ms": 47.98
+      "execution_time_ms": 69.07
     }
   },
   {
@@ -199,7 +251,7 @@
         "object": null,
         "parsing_status": "success"
       },
-      "execution_time_ms": 54.19
+      "execution_time_ms": 38.55
     }
   },
   {
@@ -232,7 +284,7 @@
         "object": null,
         "parsing_status": "success"
       },
-      "execution_time_ms": 42.78
+      "execution_time_ms": 37.61
     }
   },
   {
@@ -297,7 +349,7 @@
         "object": null,
         "parsing_status": "success"
       },
-      "execution_time_ms": 53.78
+      "execution_time_ms": 39.43
     }
   },
   {
@@ -372,7 +424,7 @@
         "object": null,
         "parsing_status": "success"
       },
-      "execution_time_ms": 113.9
+      "execution_time_ms": 117.12
     }
   },
   {
@@ -441,7 +493,7 @@
         "object": "Copperfield",
         "parsing_status": "success"
       },
-      "execution_time_ms": 86.13
+      "execution_time_ms": 97.14
     }
   },
   {
@@ -474,7 +526,7 @@
         "object": "Wickland",
         "parsing_status": "success"
       },
-      "execution_time_ms": 38.73
+      "execution_time_ms": 34.95
     }
   },
   {
@@ -513,7 +565,7 @@
         "object": null,
         "parsing_status": "unsupported"
       },
-      "execution_time_ms": 0.19
+      "execution_time_ms": 0.37
     }
   },
   {
@@ -568,7 +620,7 @@
         "object": "Ashland",
         "parsing_status": "success"
       },
-      "execution_time_ms": 85.75
+      "execution_time_ms": 118.84
     }
   },
   {
@@ -664,7 +716,7 @@
         "object": "Kestrel",
         "parsing_status": "success"
       },
-      "execution_time_ms": 137.51
+      "execution_time_ms": 106.05
     }
   },
   {
@@ -687,6 +739,11 @@
         "Raven Mill",
         "produces",
         "linen"
+      ],
+      [
+        "Ochre Mill",
+        "produces",
+        "silk"
       ]
     ],
     "question": "What does Raven Mill produce?",
@@ -734,7 +791,7 @@
         "object": null,
         "parsing_status": "success"
       },
-      "execution_time_ms": 86.42
+      "execution_time_ms": 42.21
     }
   },
   {
@@ -767,7 +824,7 @@
         "object": null,
         "parsing_status": "success"
       },
-      "execution_time_ms": 42.81
+      "execution_time_ms": 29.43
     }
   },
   {
@@ -842,7 +899,7 @@
         "object": null,
         "parsing_status": "success"
       },
-      "execution_time_ms": 121.39
+      "execution_time_ms": 79.45
     }
   },
   {
@@ -875,7 +932,7 @@
         "object": "Thistle",
         "parsing_status": "success"
       },
-      "execution_time_ms": 69.79
+      "execution_time_ms": 42.33
     }
   },
   {
@@ -919,7 +976,7 @@
         "object": null,
         "parsing_status": "unsupported"
       },
-      "execution_time_ms": 0.33
+      "execution_time_ms": 0.29
     }
   },
   {
@@ -984,7 +1041,7 @@
         "object": null,
         "parsing_status": "success"
       },
-      "execution_time_ms": 144.1
+      "execution_time_ms": 128.88
     }
   },
   {
@@ -1029,7 +1086,7 @@
         "object": null,
         "parsing_status": "success"
       },
-      "execution_time_ms": 82.92
+      "execution_time_ms": 56.35
     }
   },
   {
@@ -1073,7 +1130,7 @@
         "object": "Elm",
         "parsing_status": "success"
       },
-      "execution_time_ms": 69.76
+      "execution_time_ms": 34.79
     }
   },
   {
@@ -1086,7 +1143,13 @@
         "encoder and decoder through an attention mechanism"
       ]
     ],
-    "actual": [],
+    "actual": [
+      [
+        "best performing models",
+        "connect",
+        "encoder and decoder through an attention mechanism"
+      ]
+    ],
     "question": "What do the best performing models connect?",
     "status": "answered",
     "values": "encoder+decoder",
@@ -1094,25 +1157,45 @@
     "response": {
       "status": "success",
       "question": "What do the best performing models connect?",
-      "answer_status": "unsupported",
-      "answer_type": "none",
-      "answer_text": "This question format is not currently supported by DocuMind AI.",
-      "confidence": "none",
-      "explanation": "Explanation: Unsupported Question Format.\n- Status: The question could not be processed because its syntactic structure or relation type is not supported by DocuMind AI's deterministic factual grammar.\n- Parser Note: Question pattern is unsupported or unrecognized.\n- Preserved Query: \"What do the best performing models connect?\"\n- Supported Relation Categories: Capital, Location, Establishment, Creator/Author, Part-Whole, Border/Adjacency, Production, Identity, and Classification.\n- Integrity Guarantee: In compliance with classical symbolic AI constraints, no answer, rule, or source citation has been fabricated.",
-      "supporting_fact_ids": [],
+      "answer_status": "answered",
+      "answer_type": "direct",
+      "answer_text": "best performing models connect encoder and decoder through an attention mechanism.",
+      "confidence": "verified",
+      "explanation": "Explanation: Direct Factual Retrieval.\n- Question: \"What do the best performing models connect?\"\n- Answer: \"best performing models connect encoder and decoder through an attention mechanism.\"\n- Method: Direct lookup from the Knowledge Base without deductive rule execution.\n- Supporting Ground Fact: Fact #1 (best performing models, connect, encoder and decoder through an attention mechanism)\n- Source Provenance:\n  - Document #1 (challenge-21.txt): \"The best performing models also connect the encoder and decoder through an attention mechanism.\" (Fact #1)",
+      "supporting_fact_ids": [
+        1
+      ],
       "applied_rule_ids": [],
       "applied_rule_names": [],
-      "supporting_facts": [],
-      "sources": [],
+      "supporting_facts": [
+        {
+          "fact_id": 1,
+          "document_id": 1,
+          "filename": "challenge-21.txt",
+          "subject": "best performing models",
+          "predicate": "connect",
+          "object": "encoder and decoder through an attention mechanism",
+          "source_sentence": "The best performing models also connect the encoder and decoder through an attention mechanism.",
+          "sentence_index": 0
+        }
+      ],
+      "sources": [
+        {
+          "document_id": 1,
+          "filename": "challenge-21.txt",
+          "source_sentence": "The best performing models also connect the encoder and decoder through an attention mechanism.",
+          "fact_id": 1
+        }
+      ],
       "query_info": {
-        "category": "unsupported",
+        "category": "connection",
         "expected_answer_field": "object",
-        "subject": null,
-        "predicate": null,
+        "subject": "best performing models",
+        "predicate": "connects",
         "object": null,
-        "parsing_status": "unsupported"
+        "parsing_status": "success"
       },
-      "execution_time_ms": 0.34
+      "execution_time_ms": 91.97
     }
   },
   {
@@ -1177,7 +1260,7 @@
         "object": null,
         "parsing_status": "success"
       },
-      "execution_time_ms": 124.99
+      "execution_time_ms": 53.33
     }
   },
   {
@@ -1190,7 +1273,13 @@
         "more difficult to train"
       ]
     ],
-    "actual": [],
+    "actual": [
+      [
+        "Deeper neural networks",
+        "are",
+        "more difficult to train"
+      ]
+    ],
     "question": "What is more difficult to train?",
     "status": "answered",
     "values": "deeper neural networks",
@@ -1198,25 +1287,45 @@
     "response": {
       "status": "success",
       "question": "What is more difficult to train?",
-      "answer_status": "unknown",
-      "answer_type": "none",
-      "answer_text": "I could not find sufficient information in the knowledge base to answer this question.",
-      "confidence": "none",
-      "explanation": "Explanation: Knowledge Base Insufficiency.\n- Status: No matching ground facts or valid deductive inference chains were found for \"What is more difficult to train?\".\n- Open-World Assumption (OWA): The knowledge base represents an incomplete record of world knowledge. The system reports 'unknown' rather than hallucinating an answer.\n- Supporting Evidence: 0 facts matched; 0 inference rules fired.",
-      "supporting_fact_ids": [],
+      "answer_status": "answered",
+      "answer_type": "direct",
+      "answer_text": "Deeper neural networks are more difficult to train.",
+      "confidence": "verified",
+      "explanation": "Explanation: Direct Factual Retrieval.\n- Question: \"What is more difficult to train?\"\n- Answer: \"Deeper neural networks are more difficult to train.\"\n- Method: Direct lookup from the Knowledge Base without deductive rule execution.\n- Supporting Ground Fact: Fact #1 (Deeper neural networks, are, more difficult to train)\n- Source Provenance:\n  - Document #1 (challenge-23.pdf): \"Deeper neural networks are more difficult to train.\" (Fact #1)",
+      "supporting_fact_ids": [
+        1
+      ],
       "applied_rule_ids": [],
       "applied_rule_names": [],
-      "supporting_facts": [],
-      "sources": [],
+      "supporting_facts": [
+        {
+          "fact_id": 1,
+          "document_id": 1,
+          "filename": "challenge-23.pdf",
+          "subject": "Deeper neural networks",
+          "predicate": "are",
+          "object": "more difficult to train",
+          "source_sentence": "Deeper neural networks are more difficult to train.",
+          "sentence_index": 0
+        }
+      ],
+      "sources": [
+        {
+          "document_id": 1,
+          "filename": "challenge-23.pdf",
+          "source_sentence": "Deeper neural networks are more difficult to train.",
+          "fact_id": 1
+        }
+      ],
       "query_info": {
         "category": "classification",
-        "expected_answer_field": "object",
-        "subject": "more difficult to train",
-        "predicate": "is a",
-        "object": null,
+        "expected_answer_field": "subject",
+        "subject": null,
+        "predicate": "copular",
+        "object": "more difficult to train",
         "parsing_status": "success"
       },
-      "execution_time_ms": 92.06
+      "execution_time_ms": 61.95
     }
   },
   {
@@ -1271,7 +1380,7 @@
         "object": null,
         "parsing_status": "success"
       },
-      "execution_time_ms": 118.26
+      "execution_time_ms": 91.2
     }
   }
 ]

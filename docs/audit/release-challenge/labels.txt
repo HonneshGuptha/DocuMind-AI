@@ -1,0 +1,31 @@
+# format|source|text|supported facts (~ fields, / triples)|other facts|question|supported query 1/0|expected status|value|required sentence numbers
+txt|NASA|Mercury is smaller than Venus.|Mercury~is~smaller than Venus||What is smaller than Venus?|1|answered|Mercury|1
+pdf|NIST|The kelvin is a base unit. Temperature readings from different laboratories can be compared only after the scales and their uncertainties have been recorded alongside the reported values.|kelvin~is a~base unit||What is a kelvin?|1|answered|base unit|1
+docx|RFC1952|A gzip file consists of a series of members.||gzip file~consists of~a series of members|Why are members concatenated?|0|unsupported||
+txt|field|Without mains power, Cedar Station produces steam.||Cedar Station~produces without mains power~steam|What does Cedar Station produce?|1|unknown||
+pdf|field|In a simulation, Amber Island borders Slate Island.||simulation~depicts~Amber Island bordering Slate Island|Does Amber Island border Slate Island?|1|unknown||
+docx|field|Station inventory [TABLE] Cairn Shed~located in~North Basin|Cairn Shed~located in~North Basin||Where is Cairn Shed located?|1|answered|North Basin|1
+txt|NASA|Neptune is a planet. It orbits the Sun beyond Uranus.|Neptune~is a~planet|Neptune~orbits~Sun beyond Uranus|What is Neptune?|1|answered|planet|1
+pdf|field|The footbridge connects Reed Bank and Moss Bank.|footbridge~connects~Reed Bank and Moss Bank||What does the footbridge connect?|1|answered|Reed Bank and Moss Bank|1
+docx|field|Maud Hill is a geologist and Enid Park is a geologist. She works at Fern Museum.|Maud Hill~is a~geologist/Enid Park~is a~geologist||Where does Enid Park work?|1|unknown||
+txt|field|Quartz Hall is located in Wren Park. Wren Park is located in Alder Ward. The museum inventory gives the park address on its cover and a different street address for correspondence, a distinction needed when comparing the two archival lists.|Quartz Hall~located in~Wren Park/Wren Park~located in~Alder Ward||Is Quartz Hall located in Alder Ward?|1|answered|yes|1+2
+pdf|field|Near the quay, Blue Kiln produces glass.|Blue Kiln~produces~glass||What does Blue Kiln produce?|1|answered|glass|1
+docx|NIST|The ampere is a unit of electric current.|ampere~is a~unit of electric current||What is an ampere?|1|answered|unit of electric current|1
+txt|field|Crown Marsh does not border Linton. Surveyors declined to infer a shared boundary from proximity alone.|||Does Crown Marsh border Linton?|1|unknown||
+pdf|field|The atlas was written by Lucy Marsh.|atlas~written by~Lucy Marsh||Who wrote the atlas?|1|answered|Lucy Marsh|1
+docx|field|A mural is deeply inspiring.|||What is a mural?|1|unknown||
+txt|field|If the budget permits, Meadow Works produces chalk.||Meadow Works~conditionally produces~chalk|What does Meadow Works produce?|1|unknown||
+pdf|NASA|Jupiter is larger than Saturn. A photograph cannot by itself establish their relative diameters unless the distances and magnifications used in making it are known.|Jupiter~is~larger than Saturn||What is larger than Saturn?|1|answered|Jupiter|1
+docx|field|Blair Mere borders Holm Fen. The field team followed the common boundary on foot.|Blair Mere~borders~Holm Fen||Does Holm Fen border Blair Mere?|1|answered|yes|1
+txt|field|The basalt sample cooled overnight, leaving a pattern of small fractures across the upper surface.||basalt sample~cooled~overnight|Why did the sample fracture?|0|unsupported||
+pdf|field|Mica Yard produces tiles and bricks.|Mica Yard~produces~tiles/Mica Yard~produces~bricks||What does Mica Yard produce?|1|answered|tiles+bricks|1
+docx|field|Under the final charter, Larchport is the capital of East Fell.|Larchport~capital of~East Fell||What is the capital of East Fell?|1|answered|Larchport|1
+txt|field|The memorandum suggests that Copper Reach produces lime.||memorandum~suggests~Copper Reach produces lime|What does Copper Reach produce?|1|unknown||
+pdf|field|West Granary is part of Amber Court. The surviving receipts do not identify the builder.|West Granary~part of~Amber Court||Who built West Granary?|1|unknown||
+docx|field|Handling ledger [TABLE] Iris Furnace~produces~enamel|Iris Furnace~produces~enamel||What does Iris Furnace produce?|1|answered|enamel|1
+txt|NIST|A kilogram is a unit of mass. Mass and weight must be distinguished in the interpretation of measurements because the latter depends on the local gravitational field.|kilogram~is a~unit of mass||What is a kilogram?|1|answered|unit of mass|1
+pdf|field|Oriole House was founded in 1912.|Oriole House~founded in~1912||When was Oriole House founded?|1|answered|1912|1
+docx|field|Nell Grey works at Beck Archive. Tom Rill lives in Brown Cove. The catalogue identifies the first person as the custodian and leaves the second person's occupation unrecorded.|Nell Grey~works at~Beck Archive/Tom Rill~lives in~Brown Cove||Where does Nell Grey work?|1|answered|Beck Archive|1
+txt|field|Perhaps Sun Mill produces flour. The label on the empty sack bears no maker's mark.|||What does Sun Mill produce?|1|unknown||
+pdf|field|Briar Wharf is located in Combe. Combe is located in Vale County. Do not confuse the shipping address on the reverse with the site where the specimens were collected.|Briar Wharf~located in~Combe/Combe~located in~Vale County||Is Briar Wharf located in Vale County?|1|answered|yes|1+2
+docx|RFC1952|The header contains a modification time. A zero value indicates that the time stamp is unavailable.||header~contains~modification time/zero value~indicates~unavailable time stamp|Why is the time stamp unavailable?|0|unsupported||

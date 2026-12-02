@@ -18,6 +18,7 @@ import re
 import time
 import uuid
 from typing import Dict, Any, List, Optional, Tuple, Union
+from modules.workspace_lock import workspace_files
 from werkzeug.utils import secure_filename
 
 from modules.document_processor import extract_document, DocumentContent
@@ -267,6 +268,10 @@ class DocuMindService:
     # ==========================================================================
 
     def process_uploaded_file(self, file_storage, force: bool = False) -> Dict[str, Any]:
+        with workspace_files(self.upload_folder):
+            return self._process_uploaded_file(file_storage, force)
+
+    def _process_uploaded_file(self, file_storage, force: bool = False) -> Dict[str, Any]:
         """
         Validate, securely store, extract, and ingest an uploaded document.
         
@@ -892,6 +897,10 @@ class DocuMindService:
         return self.repo.get_query_history(limit=limit, offset=offset)
 
     def reset_workspace(self, confirmation: str) -> Dict[str, Any]:
+        with workspace_files(self.upload_folder):
+            return self._reset_workspace(confirmation)
+
+    def _reset_workspace(self, confirmation: str) -> Dict[str, Any]:
         """
         Nuke Data / Workspace Reset:
         Safely clears uploaded document files in the uploads directory,

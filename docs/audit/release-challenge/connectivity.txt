@@ -1,0 +1,4 @@
+# format|source|text|supported|other|question|eligible|status|value|evidence
+txt|field|Visitors may consult a register which lists links to satellite branches.|||What do visitors connect?|1|unknown||
+docx|field|The feeder cable connects Junction Seven and West Rack.|feeder cable~connects~Junction Seven and West Rack||What does the feeder cable connect?|1|answered|Junction Seven and West Rack|1
+pdf|field|Survey crews can retrace the path because the notebook records links to the old track.|||What does the notebook connect?|1|unknown||

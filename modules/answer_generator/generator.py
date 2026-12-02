@@ -443,12 +443,15 @@ class AnswerGenerator:
         # ----------------------------------------------------------------------
         elif q_type == 'classification':
             # "What is Python?" -> "Python is a programming language."
+            # "What is more difficult to train?" -> "Deeper neural networks are more difficult to train."
             # "What am I?" -> "You are a computer science student."
             if is_speaker_query:
                 article = 'an' if obj and obj[0].lower() in 'aeiou' else 'a'
                 if obj.lower().startswith(('a ', 'an ')):
                     return f"You are {obj}."
                 return f"You are {article} {obj}."
+            if pred.lower() in ('is', 'are', 'was', 'were'):
+                return f"{subj} {pred} {obj}."
             if pred.lower() == 'is a':
                 article = 'an' if obj and obj[0].lower() in 'aeiou' else 'a'
                 if obj.lower().startswith(('a ', 'an ')):

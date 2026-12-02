@@ -1,0 +1,22 @@
+name: Linux release smoke
+on:
+  push:
+    branches: [audit/remediation-2026]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m venv "$RUNNER_TEMP/smoke-venv"
+          source "$RUNNER_TEMP/smoke-venv/bin/activate"
+          python -m pip install -r requirements.txt
+          python -m pip check
+          bash scripts/linux_smoke.sh

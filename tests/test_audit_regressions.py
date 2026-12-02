@@ -306,6 +306,92 @@ class AuditRegressionsTestCase(unittest.TestCase):
         self.assertIn("escapeHtml(qInfo.subject || '?')", js_src)
         self.assertIn("escapeHtml(catDisplay)", js_src)
 
+    # ------------------------------------------------------------------
+    # Targeted Remediation Regressions (Introductory, Copular, Comparative, Connect, Backup/Restart)
+    # ------------------------------------------------------------------
+    def test_targeted_introductory_phrases_and_attribution_guard(self):
+        text = (
+            "Under the revised treaty, Bern is the capital of Switzerland. "
+            "Across the valley, SolarMill produces turbines. "
+            "According to a rejected hypothesis, MoonPool produces helium."
+        )
+        facts = self.extractor.extract_facts(text, document_id=6)
+        triples = {(f.subject.lower(), f.predicate.lower(), f.object.lower()) for f in facts}
+        self.assertIn(("bern", "capital of", "switzerland"), triples)
+        self.assertIn(("solarmill", "produces", "turbines"), triples)
+        self.assertNotIn(("moonpool", "produces", "helium"), triples)
+
+    def test_targeted_copular_definition_connectivity_and_comparative_qa(self):
+        self._upload_text(
+            "tech_prose.txt",
+            "An integer is whole number. "
+            "The residual blocks also connect the input layer and output layer through skip links. "
+            "Sparse models are faster to evaluate. "
+            "The weather in Boston is very sunny today."
+        )
+        facts = self.service.repo.get_all_facts()
+        triples = {(f.subject.lower(), f.predicate.lower(), f.object.lower()) for f in facts}
+        self.assertIn(("integer", "is", "whole number"), triples)
+        self.assertIn(("residual blocks", "connect", "input layer and output layer through skip links"), triples)
+        self.assertIn(("sparse models", "are", "faster to evaluate"), triples)
+        self.assertFalse(any("boston" in s or "sunny" in o for s, _, o in triples))
+
+        a_def = self.service.answer_question("What is an integer?")
+        self.assertEqual(a_def["answer_status"], "answered")
+        self.assertIn("whole number", a_def["answer_text"])
+
+        a_conn = self.service.answer_question("What do the residual blocks connect?")
+        self.assertEqual(a_conn["answer_status"], "answered")
+        self.assertIn("input layer", a_conn["answer_text"])
+        self.assertIn("output layer", a_conn["answer_text"])
+
+        a_comp = self.service.answer_question("What is faster to evaluate?")
+        self.assertEqual(a_comp["answer_status"], "answered")
+        self.assertIn("Sparse models", a_comp["answer_text"])
+
+    def test_targeted_backup_restore_consistency_and_restart_persistence(self):
+        from scripts.backup_restore import backup_workspace, verify_bundle, restore_workspace
+        data_dir = os.path.join(self.tmp_dir, "data_root")
+        db_p = os.path.join(data_dir, "database", "documind.db")
+        up_p = os.path.join(data_dir, "uploads")
+        os.makedirs(os.path.dirname(db_p), exist_ok=True)
+        os.makedirs(up_p, exist_ok=True)
+        init_db(db_p)
+
+        svc1 = DocuMindService(db_path=db_p, upload_folder=up_p)
+        fs = FileStorage(stream=io.BytesIO(b"Bern is the capital of Switzerland.\n"), filename="swiss.txt")
+        svc1.process_uploaded_file(fs)
+        svc1.answer_question("What is the capital of Switzerland?")
+
+        # Restart simulation: fresh service pointing at same persistent paths
+        svc2 = DocuMindService(db_path=db_p, upload_folder=up_p)
+        ans = svc2.answer_question("What is the capital of Switzerland?")
+        self.assertEqual(ans["answer_status"], "answered")
+        self.assertIn("Bern", ans["answer_text"])
+
+        from pathlib import Path
+        bak_dir = os.path.join(self.tmp_dir, "backup_snap")
+        bak_res = backup_workspace(Path(data_dir), Path(bak_dir))
+        self.assertTrue(bak_res["integrity_ok"])
+        self.assertTrue(bak_res["uploads_consistent"])
+        self.assertEqual(bak_res["documents_count"], 1)
+        self.assertEqual(bak_res["facts_count"], 1)
+
+        restore_dir = os.path.join(self.tmp_dir, "restored_root")
+        rest_res = restore_workspace(Path(bak_dir), Path(restore_dir))
+        self.assertTrue(rest_res["integrity_ok"])
+        self.assertTrue(rest_res["uploads_consistent"])
+
+        svc3 = DocuMindService(
+            db_path=os.path.join(restore_dir, "database", "documind.db"),
+            upload_folder=os.path.join(restore_dir, "uploads"),
+        )
+        ans3 = svc3.answer_question("What is the capital of Switzerland?")
+        self.assertEqual(ans3["answer_status"], "answered")
+        self.assertIn("Bern", ans3["answer_text"])
+        ver = verify_bundle(Path(restore_dir))
+        self.assertEqual(ver["missing_upload_filenames"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

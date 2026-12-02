@@ -1,0 +1,7 @@
+# format|source|text|supported facts|other facts|question|supported query|expected status|value|evidence
+txt|field|During an outage, Laurel Foundry produces slag.||Laurel Foundry~produces during outage~slag|What does Laurel Foundry produce?|1|unknown||
+pdf|field|In the preliminary model, Lime Fen borders Eider Marsh.||preliminary model~depicts~Lime Fen bordering Eider Marsh|Does Lime Fen border Eider Marsh?|1|unknown||
+docx|field|A sculpture is wonderfully moving.|||What is a sculpture?|1|unknown||
+txt|field|Beside the canal, Gale Mill produces thread.|Gale Mill~produces~thread||What does Gale Mill produce?|1|answered|thread|1
+pdf|field|The viaduct links Iron Reach and Gale Moor.|viaduct~links~Iron Reach and Gale Moor||What does the viaduct link?|1|answered|Iron Reach and Gale Moor|1
+docx|field|Tern Court is located in Dene Ward. Dene Ward is located in Beacon County.|Tern Court~located in~Dene Ward/Dene Ward~located in~Beacon County||Is Tern Court located in Beacon County?|1|answered|yes|1+2

@@ -77,6 +77,8 @@ class QuestionRetriever:
         def get_predicate_candidates(pred: Optional[str]) -> List[str]:
             if not pred:
                 return []
+            if pred == 'copular':
+                return ['is', 'are', 'was', 'were']
             return self.rel_reg.get_all_variations(pred)
 
         # ----------------------------------------------------------------------
@@ -138,7 +140,15 @@ class QuestionRetriever:
                         matched = self.repository.search_facts(subject=s, predicate=p, exact=True)
                         for f in matched:
                             add_fact_if_new(f)
-
+                # Fallback for articleless copular definition ("What is a line?" -> ('line', 'is', 'breadthless length'))
+                if not facts and query.question_type == 'classification' and query.predicate == 'is a':
+                    for s in subj_candidates:
+                        for cop_p in ('is', 'are'):
+                            matched = self.repository.search_facts(subject=s, predicate=cop_p, exact=True)
+                            for f in matched:
+                                add_fact_if_new(f)
+                        if facts:
+                            break
                 # Fallback for establishment related predicates
                 if not facts and query.question_type == 'establishment':
                     for s in subj_candidates:

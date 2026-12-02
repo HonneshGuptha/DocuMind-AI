@@ -155,7 +155,6 @@ def create_app(config_class=Config):
         for immediate testing and interactive demonstration.
         """
         sample_filename = 'DocuMind_AI_Academic_Sample.txt'
-        sample_path = os.path.join(app.config['UPLOAD_FOLDER'], sample_filename)
         sample_content = (
             "Tokyo is the capital of Japan.\n"
             "Japan is located in Asia.\n"
@@ -173,13 +172,10 @@ def create_app(config_class=Config):
             "Python is a high-level programming language.\n"
         )
         try:
-            with open(sample_path, 'w', encoding='utf-8') as f:
-                f.write(sample_content)
-
-            with open(sample_path, 'rb') as f:
-                from werkzeug.datastructures import FileStorage
-                file_storage = FileStorage(stream=f, filename=sample_filename, content_type='text/plain')
-                result = app.service.process_uploaded_file(file_storage, force=True)
+            from werkzeug.datastructures import FileStorage
+            file_storage = FileStorage(stream=io.BytesIO(sample_content.encode()), filename=sample_filename,
+                                       content_type='text/plain')
+            result = app.service.process_uploaded_file(file_storage, force=True)
 
             return jsonify(result), 200
         except Exception as e:

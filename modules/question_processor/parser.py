@@ -772,6 +772,48 @@ class QuestionParser:
 
         return self._unsupported_query(orig_q, 'production')
 
+    def _parse_connection(self, q: str, orig_q: str) -> StructuredQuery:
+        # Boolean: "Does RouterA connect Subnet1 and Subnet2?"
+        m_bool = re.match(r'^does\s+(?P<e1>.+?)\s+(?:connect|link|bridge)\s+(?P<e2>.+?)\s*\?*$', q, re.IGNORECASE)
+        if m_bool:
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='connection',
+                subject=clean_entity(m_bool.group('e1')),
+                predicate='connects',
+                object=clean_entity(m_bool.group('e2')),
+                expected_answer_field='boolean',
+                parsing_status='success'
+            )
+
+        # Subject target: "What connects the encoder and decoder?"
+        m_subj = re.match(r'^what\s+(?:connects?|links?|bridges?)\s+(?P<entity>.+?)\s*\?*$', q, re.IGNORECASE)
+        if m_subj:
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='connection',
+                subject=None,
+                predicate='connects',
+                object=clean_entity(m_subj.group('entity')),
+                expected_answer_field='subject',
+                parsing_status='success'
+            )
+
+        # Object target: "What do the best performing models connect?"
+        m_obj = re.match(r'^what\s+(?:do|does|did)\s+(?P<entity>.+?)\s+(?:connect|link|bridge)\s*\?*$', q, re.IGNORECASE)
+        if m_obj:
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='connection',
+                subject=clean_entity(m_obj.group('entity')),
+                predicate='connects',
+                object=None,
+                expected_answer_field='object',
+                parsing_status='success'
+            )
+
+        return self._unsupported_query(orig_q, 'connection')
+
     def _parse_identity(self, q: str, orig_q: str) -> StructuredQuery:
         # Pattern A: "Who is Guido van Rossum?" / "Who was Dennis Ritchie?"
         m = re.match(r'^who\s+(?:is|was)\s+(?P<entity>.+?)\s*\?*$', q, re.IGNORECASE)
@@ -882,6 +924,25 @@ class QuestionParser:
                 predicate='belongs to',
                 object=obj,
                 expected_answer_field='boolean',
+                parsing_status='success'
+            )
+
+        # Pattern E0: Comparative copular subject inquiry
+        # "What is more difficult to train?" / "What is faster than Python?"
+        m_comp = re.match(
+            r'^what\s+(?:is|are|was|were)\s+(?P<comp_obj>(?:(?:more|less)\s+[A-Za-z\-]+|[A-Za-z]{3,}er)(?:\s+(?:to\s+[A-Za-z]+(?:\s+[A-Za-z0-9\-]+){0,4}|than\s+[A-Za-z0-9\-\s]+))?)\s*\?*$',
+            q,
+            re.IGNORECASE
+        )
+        if m_comp:
+            comp_obj = clean_entity(m_comp.group('comp_obj'))
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='classification',
+                subject=None,
+                predicate='copular',
+                object=comp_obj,
+                expected_answer_field='subject',
                 parsing_status='success'
             )
 

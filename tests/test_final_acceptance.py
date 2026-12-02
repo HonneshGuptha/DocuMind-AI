@@ -139,9 +139,7 @@ class TestFinalAcceptance(unittest.TestCase):
 
     def test_05_pdf_geographical_answer_scopes_and_reverse_integrity(self):
         """Verify 8 geographical questions with answer scopes and reverse retrieval integrity on PDF."""
-        pdf_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'uploads', 'ef5faeb6_DocuMind_Expanded_PDF_Acceptance_Test.pdf')
-        if not os.path.exists(pdf_path):
-            self.skipTest("PDF acceptance test document not found.")
+        pdf_path = os.path.join(os.path.dirname(__file__), 'fixtures', 'geography-acceptance.pdf')
 
         svc = DocuMindService(db_path=os.path.join(self.tmpdir, "test_pdf.db"), upload_folder=self.tmpdir)
         with open(pdf_path, 'rb') as f:
@@ -167,9 +165,7 @@ class TestFinalAcceptance(unittest.TestCase):
 
     def test_06_pdf_line_wrap_normalization_and_recovery(self):
         """Verify intra-sentence line wrap normalization and the 9 recovered facts from PDF."""
-        pdf_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'uploads', 'ef5faeb6_DocuMind_Expanded_PDF_Acceptance_Test.pdf')
-        if not os.path.exists(pdf_path):
-            self.skipTest("PDF acceptance test document not found.")
+        pdf_path = os.path.join(os.path.dirname(__file__), 'fixtures', 'geography-acceptance.pdf')
 
         svc = DocuMindService(db_path=os.path.join(self.tmpdir, "test_recovery.db"), upload_folder=self.tmpdir)
         with open(pdf_path, 'rb') as f:

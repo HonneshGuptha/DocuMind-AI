@@ -1,0 +1,4962 @@
+{
+  "split": "holdout",
+  "document_count": 45,
+  "total_expected_facts": 397,
+  "total_qa_cases": 256,
+  "documents": [
+    {
+      "doc_key": "hold_parity_00_txt",
+      "filename": "hold_parity_00_txt.txt",
+      "path": "holdout_docs/hold_parity_00_txt.txt",
+      "format": "txt",
+      "domain": "holdout_parity",
+      "expected_facts": [
+        [
+          "Aurelia500",
+          "capital of",
+          "Valoria500"
+        ],
+        [
+          "Valoria500",
+          "is a state in",
+          "Nordland500"
+        ],
+        [
+          "Nordland500",
+          "located in",
+          "Solaria"
+        ],
+        [
+          "Meridian500",
+          "is a city in",
+          "Valoria500"
+        ],
+        [
+          "Nordland500",
+          "borders",
+          "Oakhaven500"
+        ],
+        [
+          "Valoria500",
+          "produces",
+          "wheat"
+        ],
+        [
+          "Nordland500",
+          "produces",
+          "silver"
+        ],
+        [
+          "Aurelia500",
+          "is a",
+          "capital city"
+        ],
+        [
+          "Valoria500",
+          "located in",
+          "Nordland500"
+        ],
+        [
+          "Port Meridian500",
+          "part of",
+          "Meridian500"
+        ],
+        [
+          "Aurelia500",
+          "is a",
+          "major administrative hub"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is the capital of Valoria500?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Aurelia500"
+          ],
+          "expected_type": "direct",
+          "category": "capital"
+        },
+        {
+          "question": "Where is Aurelia500 located?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Nordland500"
+          ],
+          "expected_type": "inferred",
+          "category": "location",
+          "expected_rules": [
+            "R1"
+          ]
+        },
+        {
+          "question": "Which continent is Meridian500 located in?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Solaria"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does Oakhaven500 border Nordland500?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Oakhaven500",
+            "Nordland500"
+          ],
+          "expected_type": "inferred",
+          "category": "border"
+        },
+        {
+          "question": "What does Valoria500 produce?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "wheat"
+          ],
+          "expected_type": "direct",
+          "category": "production"
+        },
+        {
+          "question": "Does Nordland500 border Wakanda?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "border"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_parity_00_docx",
+      "filename": "hold_parity_00_docx.docx",
+      "path": "holdout_docs/hold_parity_00_docx.docx",
+      "format": "docx",
+      "domain": "holdout_parity",
+      "expected_facts": [
+        [
+          "Aurelia500",
+          "capital of",
+          "Valoria500"
+        ],
+        [
+          "Valoria500",
+          "is a state in",
+          "Nordland500"
+        ],
+        [
+          "Nordland500",
+          "located in",
+          "Solaria"
+        ],
+        [
+          "Meridian500",
+          "is a city in",
+          "Valoria500"
+        ],
+        [
+          "Nordland500",
+          "borders",
+          "Oakhaven500"
+        ],
+        [
+          "Valoria500",
+          "produces",
+          "wheat"
+        ],
+        [
+          "Nordland500",
+          "produces",
+          "silver"
+        ],
+        [
+          "Aurelia500",
+          "is a",
+          "capital city"
+        ],
+        [
+          "Valoria500",
+          "located in",
+          "Nordland500"
+        ],
+        [
+          "Port Meridian500",
+          "part of",
+          "Meridian500"
+        ],
+        [
+          "Aurelia500",
+          "is a",
+          "major administrative hub"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is the capital of Valoria500?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Aurelia500"
+          ],
+          "expected_type": "direct",
+          "category": "capital"
+        },
+        {
+          "question": "Where is Aurelia500 located?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Nordland500"
+          ],
+          "expected_type": "inferred",
+          "category": "location",
+          "expected_rules": [
+            "R1"
+          ]
+        },
+        {
+          "question": "Which continent is Meridian500 located in?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Solaria"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does Oakhaven500 border Nordland500?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Oakhaven500",
+            "Nordland500"
+          ],
+          "expected_type": "inferred",
+          "category": "border"
+        },
+        {
+          "question": "What does Valoria500 produce?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "wheat"
+          ],
+          "expected_type": "direct",
+          "category": "production"
+        },
+        {
+          "question": "Does Nordland500 border Wakanda?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "border"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_parity_00_pdf",
+      "filename": "hold_parity_00_pdf.pdf",
+      "path": "holdout_docs/hold_parity_00_pdf.pdf",
+      "format": "pdf",
+      "domain": "holdout_parity",
+      "expected_facts": [
+        [
+          "Aurelia500",
+          "capital of",
+          "Valoria500"
+        ],
+        [
+          "Valoria500",
+          "is a state in",
+          "Nordland500"
+        ],
+        [
+          "Nordland500",
+          "located in",
+          "Solaria"
+        ],
+        [
+          "Meridian500",
+          "is a city in",
+          "Valoria500"
+        ],
+        [
+          "Nordland500",
+          "borders",
+          "Oakhaven500"
+        ],
+        [
+          "Valoria500",
+          "produces",
+          "wheat"
+        ],
+        [
+          "Nordland500",
+          "produces",
+          "silver"
+        ],
+        [
+          "Aurelia500",
+          "is a",
+          "capital city"
+        ],
+        [
+          "Valoria500",
+          "located in",
+          "Nordland500"
+        ],
+        [
+          "Port Meridian500",
+          "part of",
+          "Meridian500"
+        ],
+        [
+          "Aurelia500",
+          "is a",
+          "major administrative hub"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is the capital of Valoria500?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Aurelia500"
+          ],
+          "expected_type": "direct",
+          "category": "capital"
+        },
+        {
+          "question": "Where is Aurelia500 located?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Nordland500"
+          ],
+          "expected_type": "inferred",
+          "category": "location",
+          "expected_rules": [
+            "R1"
+          ]
+        },
+        {
+          "question": "Which continent is Meridian500 located in?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Solaria"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does Oakhaven500 border Nordland500?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Oakhaven500",
+            "Nordland500"
+          ],
+          "expected_type": "inferred",
+          "category": "border"
+        },
+        {
+          "question": "What does Valoria500 produce?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "wheat"
+          ],
+          "expected_type": "direct",
+          "category": "production"
+        },
+        {
+          "question": "Does Nordland500 border Wakanda?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "border"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_parity_01_txt",
+      "filename": "hold_parity_01_txt.txt",
+      "path": "holdout_docs/hold_parity_01_txt.txt",
+      "format": "txt",
+      "domain": "holdout_parity",
+      "expected_facts": [
+        [
+          "DataFlowX501",
+          "is a",
+          "query language"
+        ],
+        [
+          "DataFlowX501",
+          "developed by",
+          "Prof. Elena Vance"
+        ],
+        [
+          "DataFlowX501",
+          "established in",
+          "1988"
+        ],
+        [
+          "ParserUnit501",
+          "part of",
+          "ExecutionEngine501"
+        ],
+        [
+          "ExecutionEngine501",
+          "part of",
+          "DatabaseSystem501"
+        ],
+        [
+          "Prof. Elena Vance",
+          "is a",
+          "computer scientist"
+        ],
+        [
+          "Prof. Elena Vance",
+          "works at",
+          "DatabaseSystem501 Lab"
+        ],
+        [
+          "DatabaseSystem501 Lab",
+          "located in",
+          "Boston"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is DataFlowX501?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "query language"
+          ],
+          "expected_type": "direct",
+          "category": "classification"
+        },
+        {
+          "question": "Who developed DataFlowX501?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Prof. Elena Vance"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was DataFlowX501 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1988"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is ParserUnit501 a part of DatabaseSystem501?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "ParserUnit501",
+            "DatabaseSystem501"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole",
+          "expected_rules": [
+            "R3"
+          ]
+        },
+        {
+          "question": "Who is Prof. Elena Vance?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "computer scientist"
+          ],
+          "expected_type": "direct",
+          "category": "identity"
+        },
+        {
+          "question": "Why was DataFlowX501 created?",
+          "expected_status": "unsupported",
+          "expected_contains": [
+            "not currently supported"
+          ],
+          "expected_type": "none",
+          "category": "unsupported"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_parity_01_docx",
+      "filename": "hold_parity_01_docx.docx",
+      "path": "holdout_docs/hold_parity_01_docx.docx",
+      "format": "docx",
+      "domain": "holdout_parity",
+      "expected_facts": [
+        [
+          "DataFlowX501",
+          "is a",
+          "query language"
+        ],
+        [
+          "DataFlowX501",
+          "developed by",
+          "Prof. Elena Vance"
+        ],
+        [
+          "DataFlowX501",
+          "established in",
+          "1988"
+        ],
+        [
+          "ParserUnit501",
+          "part of",
+          "ExecutionEngine501"
+        ],
+        [
+          "ExecutionEngine501",
+          "part of",
+          "DatabaseSystem501"
+        ],
+        [
+          "Prof. Elena Vance",
+          "is a",
+          "computer scientist"
+        ],
+        [
+          "Prof. Elena Vance",
+          "works at",
+          "DatabaseSystem501 Lab"
+        ],
+        [
+          "DatabaseSystem501 Lab",
+          "located in",
+          "Boston"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is DataFlowX501?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "query language"
+          ],
+          "expected_type": "direct",
+          "category": "classification"
+        },
+        {
+          "question": "Who developed DataFlowX501?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Prof. Elena Vance"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was DataFlowX501 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1988"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is ParserUnit501 a part of DatabaseSystem501?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "ParserUnit501",
+            "DatabaseSystem501"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole",
+          "expected_rules": [
+            "R3"
+          ]
+        },
+        {
+          "question": "Who is Prof. Elena Vance?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "computer scientist"
+          ],
+          "expected_type": "direct",
+          "category": "identity"
+        },
+        {
+          "question": "Why was DataFlowX501 created?",
+          "expected_status": "unsupported",
+          "expected_contains": [
+            "not currently supported"
+          ],
+          "expected_type": "none",
+          "category": "unsupported"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_parity_01_pdf",
+      "filename": "hold_parity_01_pdf.pdf",
+      "path": "holdout_docs/hold_parity_01_pdf.pdf",
+      "format": "pdf",
+      "domain": "holdout_parity",
+      "expected_facts": [
+        [
+          "DataFlowX501",
+          "is a",
+          "query language"
+        ],
+        [
+          "DataFlowX501",
+          "developed by",
+          "Prof. Elena Vance"
+        ],
+        [
+          "DataFlowX501",
+          "established in",
+          "1988"
+        ],
+        [
+          "ParserUnit501",
+          "part of",
+          "ExecutionEngine501"
+        ],
+        [
+          "ExecutionEngine501",
+          "part of",
+          "DatabaseSystem501"
+        ],
+        [
+          "Prof. Elena Vance",
+          "is a",
+          "computer scientist"
+        ],
+        [
+          "Prof. Elena Vance",
+          "works at",
+          "DatabaseSystem501 Lab"
+        ],
+        [
+          "DatabaseSystem501 Lab",
+          "located in",
+          "Boston"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is DataFlowX501?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "query language"
+          ],
+          "expected_type": "direct",
+          "category": "classification"
+        },
+        {
+          "question": "Who developed DataFlowX501?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Prof. Elena Vance"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was DataFlowX501 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1988"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is ParserUnit501 a part of DatabaseSystem501?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "ParserUnit501",
+            "DatabaseSystem501"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole",
+          "expected_rules": [
+            "R3"
+          ]
+        },
+        {
+          "question": "Who is Prof. Elena Vance?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "computer scientist"
+          ],
+          "expected_type": "direct",
+          "category": "identity"
+        },
+        {
+          "question": "Why was DataFlowX501 created?",
+          "expected_status": "unsupported",
+          "expected_contains": [
+            "not currently supported"
+          ],
+          "expected_type": "none",
+          "category": "unsupported"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_parity_02_txt",
+      "filename": "hold_parity_02_txt.txt",
+      "path": "holdout_docs/hold_parity_02_txt.txt",
+      "format": "txt",
+      "domain": "holdout_parity",
+      "expected_facts": [
+        [
+          "Liam Patel 502",
+          "has name",
+          "Liam Patel 502"
+        ],
+        [
+          "Liam Patel 502",
+          "lives in",
+          "Austin"
+        ],
+        [
+          "Liam Patel 502",
+          "studies at",
+          "UT Austin 502"
+        ],
+        [
+          "Liam Patel 502",
+          "is a",
+          "robotics student"
+        ],
+        [
+          "Liam Patel 502",
+          "works at",
+          "Orbital Dynamics 502"
+        ],
+        [
+          "UT Austin 502",
+          "founded in",
+          "1883"
+        ],
+        [
+          "Austin",
+          "is a city in",
+          "Texas"
+        ],
+        [
+          "Texas",
+          "is a state in",
+          "United States"
+        ],
+        [
+          "Liam Patel 502",
+          "has",
+          "oscilloscope"
+        ],
+        [
+          "oscilloscope",
+          "has",
+          "probe cable"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Who am I?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Liam Patel 502"
+          ],
+          "expected_type": "direct",
+          "category": "name"
+        },
+        {
+          "question": "Where does Liam Patel 502 live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Austin"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "Who works at Orbital Dynamics 502?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Liam Patel 502"
+          ],
+          "expected_type": "direct",
+          "category": "employment"
+        },
+        {
+          "question": "When was UT Austin 502 founded?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1883"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Which country does Austin belong to?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "United States"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does Liam Patel 502 have probe cable?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Liam Patel 502",
+            "probe cable"
+          ],
+          "expected_type": "inferred",
+          "category": "possession",
+          "expected_rules": [
+            "R11"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_parity_02_docx",
+      "filename": "hold_parity_02_docx.docx",
+      "path": "holdout_docs/hold_parity_02_docx.docx",
+      "format": "docx",
+      "domain": "holdout_parity",
+      "expected_facts": [
+        [
+          "Liam Patel 502",
+          "has name",
+          "Liam Patel 502"
+        ],
+        [
+          "Liam Patel 502",
+          "lives in",
+          "Austin"
+        ],
+        [
+          "Liam Patel 502",
+          "studies at",
+          "UT Austin 502"
+        ],
+        [
+          "Liam Patel 502",
+          "is a",
+          "robotics student"
+        ],
+        [
+          "Liam Patel 502",
+          "works at",
+          "Orbital Dynamics 502"
+        ],
+        [
+          "UT Austin 502",
+          "founded in",
+          "1883"
+        ],
+        [
+          "Austin",
+          "is a city in",
+          "Texas"
+        ],
+        [
+          "Texas",
+          "is a state in",
+          "United States"
+        ],
+        [
+          "Liam Patel 502",
+          "has",
+          "oscilloscope"
+        ],
+        [
+          "oscilloscope",
+          "has",
+          "probe cable"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Who am I?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Liam Patel 502"
+          ],
+          "expected_type": "direct",
+          "category": "name"
+        },
+        {
+          "question": "Where does Liam Patel 502 live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Austin"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "Who works at Orbital Dynamics 502?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Liam Patel 502"
+          ],
+          "expected_type": "direct",
+          "category": "employment"
+        },
+        {
+          "question": "When was UT Austin 502 founded?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1883"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Which country does Austin belong to?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "United States"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does Liam Patel 502 have probe cable?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Liam Patel 502",
+            "probe cable"
+          ],
+          "expected_type": "inferred",
+          "category": "possession",
+          "expected_rules": [
+            "R11"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_parity_02_pdf",
+      "filename": "hold_parity_02_pdf.pdf",
+      "path": "holdout_docs/hold_parity_02_pdf.pdf",
+      "format": "pdf",
+      "domain": "holdout_parity",
+      "expected_facts": [
+        [
+          "Liam Patel 502",
+          "has name",
+          "Liam Patel 502"
+        ],
+        [
+          "Liam Patel 502",
+          "lives in",
+          "Austin"
+        ],
+        [
+          "Liam Patel 502",
+          "studies at",
+          "UT Austin 502"
+        ],
+        [
+          "Liam Patel 502",
+          "is a",
+          "robotics student"
+        ],
+        [
+          "Liam Patel 502",
+          "works at",
+          "Orbital Dynamics 502"
+        ],
+        [
+          "UT Austin 502",
+          "founded in",
+          "1883"
+        ],
+        [
+          "Austin",
+          "is a city in",
+          "Texas"
+        ],
+        [
+          "Texas",
+          "is a state in",
+          "United States"
+        ],
+        [
+          "Liam Patel 502",
+          "has",
+          "oscilloscope"
+        ],
+        [
+          "oscilloscope",
+          "has",
+          "probe cable"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Who am I?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Liam Patel 502"
+          ],
+          "expected_type": "direct",
+          "category": "name"
+        },
+        {
+          "question": "Where does Liam Patel 502 live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Austin"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "Who works at Orbital Dynamics 502?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Liam Patel 502"
+          ],
+          "expected_type": "direct",
+          "category": "employment"
+        },
+        {
+          "question": "When was UT Austin 502 founded?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1883"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Which country does Austin belong to?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "United States"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does Liam Patel 502 have probe cable?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Liam Patel 502",
+            "probe cable"
+          ],
+          "expected_type": "inferred",
+          "category": "possession",
+          "expected_rules": [
+            "R11"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_parity_03_txt",
+      "filename": "hold_parity_03_txt.txt",
+      "path": "holdout_docs/hold_parity_03_txt.txt",
+      "format": "txt",
+      "domain": "holdout_parity",
+      "expected_facts": [
+        [
+          "AtmosGrid-503",
+          "is a",
+          "weather model"
+        ],
+        [
+          "AtmosGrid-503",
+          "developed by",
+          "Dr. E. V. Morales"
+        ],
+        [
+          "AtmosGrid-503",
+          "established in",
+          "2016"
+        ],
+        [
+          "FluxSolver-503",
+          "part of",
+          "ClimateEngine-503"
+        ],
+        [
+          "ClimateEngine-503",
+          "part of",
+          "ForecastPlatform-503"
+        ],
+        [
+          "AtmosGrid-503",
+          "located in",
+          "Madrid"
+        ],
+        [
+          "Madrid",
+          "is a city in",
+          "Madrid Region"
+        ],
+        [
+          "Madrid Region",
+          "is a state in",
+          "Spain"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is AtmosGrid-503?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "weather model"
+          ],
+          "expected_type": "direct",
+          "category": "classification"
+        },
+        {
+          "question": "Who developed AtmosGrid-503?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. E. V. Morales"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was AtmosGrid-503 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "2016"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is FluxSolver-503 a part of ForecastPlatform-503?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "FluxSolver-503",
+            "ForecastPlatform-503"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole"
+        },
+        {
+          "question": "Which country is Madrid located in?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Spain"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does AtmosGrid-503 have wireless radio?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "possession"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_parity_03_docx",
+      "filename": "hold_parity_03_docx.docx",
+      "path": "holdout_docs/hold_parity_03_docx.docx",
+      "format": "docx",
+      "domain": "holdout_parity",
+      "expected_facts": [
+        [
+          "AtmosGrid-503",
+          "is a",
+          "weather model"
+        ],
+        [
+          "AtmosGrid-503",
+          "developed by",
+          "Dr. E. V. Morales"
+        ],
+        [
+          "AtmosGrid-503",
+          "established in",
+          "2016"
+        ],
+        [
+          "FluxSolver-503",
+          "part of",
+          "ClimateEngine-503"
+        ],
+        [
+          "ClimateEngine-503",
+          "part of",
+          "ForecastPlatform-503"
+        ],
+        [
+          "AtmosGrid-503",
+          "located in",
+          "Madrid"
+        ],
+        [
+          "Madrid",
+          "is a city in",
+          "Madrid Region"
+        ],
+        [
+          "Madrid Region",
+          "is a state in",
+          "Spain"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is AtmosGrid-503?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "weather model"
+          ],
+          "expected_type": "direct",
+          "category": "classification"
+        },
+        {
+          "question": "Who developed AtmosGrid-503?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. E. V. Morales"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was AtmosGrid-503 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "2016"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is FluxSolver-503 a part of ForecastPlatform-503?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "FluxSolver-503",
+            "ForecastPlatform-503"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole"
+        },
+        {
+          "question": "Which country is Madrid located in?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Spain"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does AtmosGrid-503 have wireless radio?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "possession"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_parity_03_pdf",
+      "filename": "hold_parity_03_pdf.pdf",
+      "path": "holdout_docs/hold_parity_03_pdf.pdf",
+      "format": "pdf",
+      "domain": "holdout_parity",
+      "expected_facts": [
+        [
+          "AtmosGrid-503",
+          "is a",
+          "weather model"
+        ],
+        [
+          "AtmosGrid-503",
+          "developed by",
+          "Dr. E. V. Morales"
+        ],
+        [
+          "AtmosGrid-503",
+          "established in",
+          "2016"
+        ],
+        [
+          "FluxSolver-503",
+          "part of",
+          "ClimateEngine-503"
+        ],
+        [
+          "ClimateEngine-503",
+          "part of",
+          "ForecastPlatform-503"
+        ],
+        [
+          "AtmosGrid-503",
+          "located in",
+          "Madrid"
+        ],
+        [
+          "Madrid",
+          "is a city in",
+          "Madrid Region"
+        ],
+        [
+          "Madrid Region",
+          "is a state in",
+          "Spain"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is AtmosGrid-503?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "weather model"
+          ],
+          "expected_type": "direct",
+          "category": "classification"
+        },
+        {
+          "question": "Who developed AtmosGrid-503?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. E. V. Morales"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was AtmosGrid-503 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "2016"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is FluxSolver-503 a part of ForecastPlatform-503?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "FluxSolver-503",
+            "ForecastPlatform-503"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole"
+        },
+        {
+          "question": "Which country is Madrid located in?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Spain"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does AtmosGrid-503 have wireless radio?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "possession"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_parity_04_txt",
+      "filename": "hold_parity_04_txt.txt",
+      "path": "holdout_docs/hold_parity_04_txt.txt",
+      "format": "txt",
+      "domain": "holdout_parity",
+      "expected_facts": [
+        [
+          "Dr. Clara Vance 504",
+          "is a",
+          "physicist"
+        ],
+        [
+          "Dr. Clara Vance 504",
+          "lives in",
+          "Zurich"
+        ],
+        [
+          "Dr. Clara Vance 504",
+          "works at",
+          "CERN"
+        ],
+        [
+          "Dr. Clara Vance 504",
+          "studies at",
+          "ETH Zurich"
+        ],
+        [
+          "RelativityKit504",
+          "developed by",
+          "Dr. Clara Vance 504"
+        ],
+        [
+          "RelativityKit504",
+          "established in",
+          "1996"
+        ],
+        [
+          "PhotonDetector504",
+          "part of",
+          "Calorimeter504"
+        ],
+        [
+          "Calorimeter504",
+          "part of",
+          "RelativityKit504"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Who is Dr. Clara Vance 504?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "physicist"
+          ],
+          "expected_type": "direct",
+          "category": "identity"
+        },
+        {
+          "question": "Where does Dr. Clara Vance 504 live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Zurich"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "Where does Dr. Clara Vance 504 work?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "CERN"
+          ],
+          "expected_type": "direct",
+          "category": "employment"
+        },
+        {
+          "question": "Who developed RelativityKit504?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. Clara Vance 504"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was RelativityKit504 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1996"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is PhotonDetector504 a part of RelativityKit504?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "PhotonDetector504",
+            "RelativityKit504"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_parity_04_docx",
+      "filename": "hold_parity_04_docx.docx",
+      "path": "holdout_docs/hold_parity_04_docx.docx",
+      "format": "docx",
+      "domain": "holdout_parity",
+      "expected_facts": [
+        [
+          "Dr. Clara Vance 504",
+          "is a",
+          "physicist"
+        ],
+        [
+          "Dr. Clara Vance 504",
+          "lives in",
+          "Zurich"
+        ],
+        [
+          "Dr. Clara Vance 504",
+          "works at",
+          "CERN"
+        ],
+        [
+          "Dr. Clara Vance 504",
+          "studies at",
+          "ETH Zurich"
+        ],
+        [
+          "RelativityKit504",
+          "developed by",
+          "Dr. Clara Vance 504"
+        ],
+        [
+          "RelativityKit504",
+          "established in",
+          "1996"
+        ],
+        [
+          "PhotonDetector504",
+          "part of",
+          "Calorimeter504"
+        ],
+        [
+          "Calorimeter504",
+          "part of",
+          "RelativityKit504"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Who is Dr. Clara Vance 504?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "physicist"
+          ],
+          "expected_type": "direct",
+          "category": "identity"
+        },
+        {
+          "question": "Where does Dr. Clara Vance 504 live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Zurich"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "Where does Dr. Clara Vance 504 work?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "CERN"
+          ],
+          "expected_type": "direct",
+          "category": "employment"
+        },
+        {
+          "question": "Who developed RelativityKit504?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. Clara Vance 504"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was RelativityKit504 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1996"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is PhotonDetector504 a part of RelativityKit504?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "PhotonDetector504",
+            "RelativityKit504"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_parity_04_pdf",
+      "filename": "hold_parity_04_pdf.pdf",
+      "path": "holdout_docs/hold_parity_04_pdf.pdf",
+      "format": "pdf",
+      "domain": "holdout_parity",
+      "expected_facts": [
+        [
+          "Dr. Clara Vance 504",
+          "is a",
+          "physicist"
+        ],
+        [
+          "Dr. Clara Vance 504",
+          "lives in",
+          "Zurich"
+        ],
+        [
+          "Dr. Clara Vance 504",
+          "works at",
+          "CERN"
+        ],
+        [
+          "Dr. Clara Vance 504",
+          "studies at",
+          "ETH Zurich"
+        ],
+        [
+          "RelativityKit504",
+          "developed by",
+          "Dr. Clara Vance 504"
+        ],
+        [
+          "RelativityKit504",
+          "established in",
+          "1996"
+        ],
+        [
+          "PhotonDetector504",
+          "part of",
+          "Calorimeter504"
+        ],
+        [
+          "Calorimeter504",
+          "part of",
+          "RelativityKit504"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Who is Dr. Clara Vance 504?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "physicist"
+          ],
+          "expected_type": "direct",
+          "category": "identity"
+        },
+        {
+          "question": "Where does Dr. Clara Vance 504 live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Zurich"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "Where does Dr. Clara Vance 504 work?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "CERN"
+          ],
+          "expected_type": "direct",
+          "category": "employment"
+        },
+        {
+          "question": "Who developed RelativityKit504?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. Clara Vance 504"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was RelativityKit504 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1996"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is PhotonDetector504 a part of RelativityKit504?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "PhotonDetector504",
+            "RelativityKit504"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_00",
+      "filename": "hold_doc_00.txt",
+      "path": "holdout_docs/hold_doc_00.txt",
+      "format": "txt",
+      "domain": "holdout_geography",
+      "expected_facts": [
+        [
+          "Aurelia600",
+          "capital of",
+          "Valoria600"
+        ],
+        [
+          "Valoria600",
+          "is a state in",
+          "Nordland600"
+        ],
+        [
+          "Nordland600",
+          "located in",
+          "Solaria"
+        ],
+        [
+          "Meridian600",
+          "is a city in",
+          "Valoria600"
+        ],
+        [
+          "Nordland600",
+          "borders",
+          "Oakhaven600"
+        ],
+        [
+          "Valoria600",
+          "produces",
+          "wheat"
+        ],
+        [
+          "Nordland600",
+          "produces",
+          "silver"
+        ],
+        [
+          "Aurelia600",
+          "is a",
+          "capital city"
+        ],
+        [
+          "Valoria600",
+          "located in",
+          "Nordland600"
+        ],
+        [
+          "Port Meridian600",
+          "part of",
+          "Meridian600"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is the capital of Valoria600?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Aurelia600"
+          ],
+          "expected_type": "direct",
+          "category": "capital"
+        },
+        {
+          "question": "Where is Aurelia600 located?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Nordland600"
+          ],
+          "expected_type": "inferred",
+          "category": "location",
+          "expected_rules": [
+            "R1"
+          ]
+        },
+        {
+          "question": "Which continent is Meridian600 located in?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Solaria"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does Oakhaven600 border Nordland600?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Oakhaven600",
+            "Nordland600"
+          ],
+          "expected_type": "inferred",
+          "category": "border"
+        },
+        {
+          "question": "What does Valoria600 produce?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "wheat"
+          ],
+          "expected_type": "direct",
+          "category": "production"
+        },
+        {
+          "question": "Does Nordland600 border Wakanda?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "border"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_01",
+      "filename": "hold_doc_01.docx",
+      "path": "holdout_docs/hold_doc_01.docx",
+      "format": "docx",
+      "domain": "holdout_cs",
+      "expected_facts": [
+        [
+          "DataFlowX601",
+          "is a",
+          "query language"
+        ],
+        [
+          "DataFlowX601",
+          "developed by",
+          "Prof. Elena Vance"
+        ],
+        [
+          "DataFlowX601",
+          "established in",
+          "1988"
+        ],
+        [
+          "ParserUnit601",
+          "part of",
+          "ExecutionEngine601"
+        ],
+        [
+          "ExecutionEngine601",
+          "part of",
+          "DatabaseSystem601"
+        ],
+        [
+          "Prof. Elena Vance",
+          "is a",
+          "computer scientist"
+        ],
+        [
+          "Prof. Elena Vance",
+          "works at",
+          "DatabaseSystem601 Lab"
+        ],
+        [
+          "DatabaseSystem601 Lab",
+          "located in",
+          "Boston"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is DataFlowX601?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "query language"
+          ],
+          "expected_type": "direct",
+          "category": "classification"
+        },
+        {
+          "question": "Who developed DataFlowX601?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Prof. Elena Vance"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was DataFlowX601 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1988"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is ParserUnit601 a part of DatabaseSystem601?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "ParserUnit601",
+            "DatabaseSystem601"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole",
+          "expected_rules": [
+            "R3"
+          ]
+        },
+        {
+          "question": "Who is Prof. Elena Vance?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "computer scientist"
+          ],
+          "expected_type": "direct",
+          "category": "identity"
+        },
+        {
+          "question": "Why was DataFlowX601 created?",
+          "expected_status": "unsupported",
+          "expected_contains": [
+            "not currently supported"
+          ],
+          "expected_type": "none",
+          "category": "unsupported"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_02",
+      "filename": "hold_doc_02.pdf",
+      "path": "holdout_docs/hold_doc_02.pdf",
+      "format": "pdf",
+      "domain": "holdout_profile",
+      "expected_facts": [
+        [
+          "Liam Patel 602",
+          "has name",
+          "Liam Patel 602"
+        ],
+        [
+          "Liam Patel 602",
+          "lives in",
+          "Austin"
+        ],
+        [
+          "Liam Patel 602",
+          "studies at",
+          "UT Austin 602"
+        ],
+        [
+          "Liam Patel 602",
+          "is a",
+          "robotics student"
+        ],
+        [
+          "Liam Patel 602",
+          "works at",
+          "Orbital Dynamics 602"
+        ],
+        [
+          "UT Austin 602",
+          "founded in",
+          "1883"
+        ],
+        [
+          "Austin",
+          "is a city in",
+          "Texas"
+        ],
+        [
+          "Texas",
+          "is a state in",
+          "United States"
+        ],
+        [
+          "Liam Patel 602",
+          "has",
+          "oscilloscope"
+        ],
+        [
+          "oscilloscope",
+          "has",
+          "probe cable"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Who am I?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Liam Patel 602"
+          ],
+          "expected_type": "direct",
+          "category": "name"
+        },
+        {
+          "question": "Where does Liam Patel 602 live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Austin"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "Who works at Orbital Dynamics 602?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Liam Patel 602"
+          ],
+          "expected_type": "direct",
+          "category": "employment"
+        },
+        {
+          "question": "When was UT Austin 602 founded?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1883"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Which country does Austin belong to?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "United States"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does Liam Patel 602 have probe cable?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Liam Patel 602",
+            "probe cable"
+          ],
+          "expected_type": "inferred",
+          "category": "possession",
+          "expected_rules": [
+            "R11"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_03",
+      "filename": "hold_doc_03.txt",
+      "path": "holdout_docs/hold_doc_03.txt",
+      "format": "txt",
+      "domain": "holdout_science",
+      "expected_facts": [
+        [
+          "HydroTurbine-4-603",
+          "is a",
+          "energy generator"
+        ],
+        [
+          "HydroTurbine-4-603",
+          "developed by",
+          "Dr. R. T. Novak"
+        ],
+        [
+          "HydroTurbine-4-603",
+          "established in",
+          "2011"
+        ],
+        [
+          "RotorBlade-603",
+          "part of",
+          "TurbineUnit-603"
+        ],
+        [
+          "TurbineUnit-603",
+          "part of",
+          "PowerStation-603"
+        ],
+        [
+          "HydroTurbine-4-603",
+          "located in",
+          "Graz"
+        ],
+        [
+          "Graz",
+          "is a city in",
+          "Styria"
+        ],
+        [
+          "Styria",
+          "is a state in",
+          "Austria"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is HydroTurbine-4-603?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "energy generator"
+          ],
+          "expected_type": "direct",
+          "category": "classification"
+        },
+        {
+          "question": "Who developed HydroTurbine-4-603?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. R. T. Novak"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was HydroTurbine-4-603 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "2011"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is RotorBlade-603 a part of PowerStation-603?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "RotorBlade-603",
+            "PowerStation-603"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole"
+        },
+        {
+          "question": "Which country is Graz located in?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Austria"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does HydroTurbine-4-603 have wireless radio?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "possession"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_04",
+      "filename": "hold_doc_04.docx",
+      "path": "holdout_docs/hold_doc_04.docx",
+      "format": "docx",
+      "domain": "holdout_pronoun_table",
+      "expected_facts": [
+        [
+          "Dr. Clara Vance 604",
+          "is a",
+          "physicist"
+        ],
+        [
+          "Dr. Clara Vance 604",
+          "lives in",
+          "Zurich"
+        ],
+        [
+          "Dr. Clara Vance 604",
+          "works at",
+          "CERN"
+        ],
+        [
+          "Dr. Clara Vance 604",
+          "studies at",
+          "ETH Zurich"
+        ],
+        [
+          "RelativityKit604",
+          "developed by",
+          "Dr. Clara Vance 604"
+        ],
+        [
+          "RelativityKit604",
+          "established in",
+          "1996"
+        ],
+        [
+          "PhotonDetector604",
+          "part of",
+          "Calorimeter604"
+        ],
+        [
+          "Calorimeter604",
+          "part of",
+          "RelativityKit604"
+        ],
+        [
+          "CERN Lab",
+          "located in",
+          "Zurich"
+        ],
+        [
+          "Zurich",
+          "is a city in",
+          "ResearchDistrict"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Who is Dr. Clara Vance 604?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "physicist"
+          ],
+          "expected_type": "direct",
+          "category": "identity"
+        },
+        {
+          "question": "Where does Dr. Clara Vance 604 live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Zurich"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "Where does Dr. Clara Vance 604 work?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "CERN"
+          ],
+          "expected_type": "direct",
+          "category": "employment"
+        },
+        {
+          "question": "Who developed RelativityKit604?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. Clara Vance 604"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was RelativityKit604 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1996"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is PhotonDetector604 a part of RelativityKit604?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "PhotonDetector604",
+            "RelativityKit604"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_05",
+      "filename": "hold_doc_05.pdf",
+      "path": "holdout_docs/hold_doc_05.pdf",
+      "format": "pdf",
+      "domain": "holdout_conflict",
+      "expected_facts": [
+        [
+          "Lyra605",
+          "capital of",
+          "Caelum605"
+        ],
+        [
+          "Astron605",
+          "capital of",
+          "Caelum605"
+        ],
+        [
+          "Academy Caelum605",
+          "established in",
+          "1890"
+        ],
+        [
+          "Academy Caelum605",
+          "established in",
+          "1894"
+        ],
+        [
+          "Lyra605",
+          "is a",
+          "coastal city"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is the capital of Caelum605?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Conflicting information",
+            "Lyra605",
+            "Astron605"
+          ],
+          "expected_type": "direct",
+          "category": "capital"
+        },
+        {
+          "question": "When was Academy Caelum605 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Conflicting information",
+            "1890",
+            "1894"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "What is Pluto?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "classification"
+        },
+        {
+          "question": "What is Atlantis?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "classification"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_06",
+      "filename": "hold_doc_06.txt",
+      "path": "holdout_docs/hold_doc_06.txt",
+      "format": "txt",
+      "domain": "holdout_geography",
+      "expected_facts": [
+        [
+          "Zephria606",
+          "capital of",
+          "Windmere606"
+        ],
+        [
+          "Windmere606",
+          "is a state in",
+          "Sandvale606"
+        ],
+        [
+          "Sandvale606",
+          "located in",
+          "Meridion"
+        ],
+        [
+          "Suncrest606",
+          "is a city in",
+          "Windmere606"
+        ],
+        [
+          "Sandvale606",
+          "borders",
+          "Ashford606"
+        ],
+        [
+          "Windmere606",
+          "produces",
+          "spices"
+        ],
+        [
+          "Sandvale606",
+          "produces",
+          "cobalt"
+        ],
+        [
+          "Zephria606",
+          "is a",
+          "capital city"
+        ],
+        [
+          "Windmere606",
+          "located in",
+          "Sandvale606"
+        ],
+        [
+          "Port Suncrest606",
+          "part of",
+          "Suncrest606"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is the capital of Windmere606?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Zephria606"
+          ],
+          "expected_type": "direct",
+          "category": "capital"
+        },
+        {
+          "question": "Where is Zephria606 located?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Sandvale606"
+          ],
+          "expected_type": "inferred",
+          "category": "location",
+          "expected_rules": [
+            "R1"
+          ]
+        },
+        {
+          "question": "Which continent is Suncrest606 located in?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Meridion"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does Ashford606 border Sandvale606?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Ashford606",
+            "Sandvale606"
+          ],
+          "expected_type": "inferred",
+          "category": "border"
+        },
+        {
+          "question": "What does Windmere606 produce?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "spices"
+          ],
+          "expected_type": "direct",
+          "category": "production"
+        },
+        {
+          "question": "Does Sandvale606 border Wakanda?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "border"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_07",
+      "filename": "hold_doc_07.docx",
+      "path": "holdout_docs/hold_doc_07.docx",
+      "format": "docx",
+      "domain": "holdout_cs",
+      "expected_facts": [
+        [
+          "AstroCalc607",
+          "is a",
+          "astronomy toolkit"
+        ],
+        [
+          "AstroCalc607",
+          "developed by",
+          "Dr. Hannah Becker"
+        ],
+        [
+          "AstroCalc607",
+          "established in",
+          "1999"
+        ],
+        [
+          "OrbitSolver607",
+          "part of",
+          "TelemetryUnit607"
+        ],
+        [
+          "TelemetryUnit607",
+          "part of",
+          "SpaceObservatory607"
+        ],
+        [
+          "Dr. Hannah Becker",
+          "is a",
+          "computer scientist"
+        ],
+        [
+          "Dr. Hannah Becker",
+          "works at",
+          "SpaceObservatory607 Lab"
+        ],
+        [
+          "SpaceObservatory607 Lab",
+          "located in",
+          "Boston"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is AstroCalc607?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "astronomy toolkit"
+          ],
+          "expected_type": "direct",
+          "category": "classification"
+        },
+        {
+          "question": "Who developed AstroCalc607?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. Hannah Becker"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was AstroCalc607 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1999"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is OrbitSolver607 a part of SpaceObservatory607?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "OrbitSolver607",
+            "SpaceObservatory607"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole",
+          "expected_rules": [
+            "R3"
+          ]
+        },
+        {
+          "question": "Who is Dr. Hannah Becker?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "computer scientist"
+          ],
+          "expected_type": "direct",
+          "category": "identity"
+        },
+        {
+          "question": "Why was AstroCalc607 created?",
+          "expected_status": "unsupported",
+          "expected_contains": [
+            "not currently supported"
+          ],
+          "expected_type": "none",
+          "category": "unsupported"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_08",
+      "filename": "hold_doc_08.pdf",
+      "path": "holdout_docs/hold_doc_08.pdf",
+      "format": "pdf",
+      "domain": "holdout_profile",
+      "expected_facts": [
+        [
+          "Lucas Silva 608",
+          "has name",
+          "Lucas Silva 608"
+        ],
+        [
+          "Lucas Silva 608",
+          "lives in",
+          "Campinas"
+        ],
+        [
+          "Lucas Silva 608",
+          "studies at",
+          "UNICAMP 608"
+        ],
+        [
+          "Lucas Silva 608",
+          "is a",
+          "chemistry student"
+        ],
+        [
+          "Lucas Silva 608",
+          "works at",
+          "PetroBio 608"
+        ],
+        [
+          "UNICAMP 608",
+          "founded in",
+          "1966"
+        ],
+        [
+          "Campinas",
+          "is a city in",
+          "Sao Paulo"
+        ],
+        [
+          "Sao Paulo",
+          "is a state in",
+          "Brazil"
+        ],
+        [
+          "Lucas Silva 608",
+          "has",
+          "centrifuge"
+        ],
+        [
+          "centrifuge",
+          "has",
+          "rotor"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Who am I?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Lucas Silva 608"
+          ],
+          "expected_type": "direct",
+          "category": "name"
+        },
+        {
+          "question": "Where does Lucas Silva 608 live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Campinas"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "Who works at PetroBio 608?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Lucas Silva 608"
+          ],
+          "expected_type": "direct",
+          "category": "employment"
+        },
+        {
+          "question": "When was UNICAMP 608 founded?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1966"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Which country does Campinas belong to?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Brazil"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does Lucas Silva 608 have rotor?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Lucas Silva 608",
+            "rotor"
+          ],
+          "expected_type": "inferred",
+          "category": "possession",
+          "expected_rules": [
+            "R11"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_09",
+      "filename": "hold_doc_09.txt",
+      "path": "holdout_docs/hold_doc_09.txt",
+      "format": "txt",
+      "domain": "holdout_science",
+      "expected_facts": [
+        [
+          "HydroTurbine-4-609",
+          "is a",
+          "energy generator"
+        ],
+        [
+          "HydroTurbine-4-609",
+          "developed by",
+          "Dr. R. T. Novak"
+        ],
+        [
+          "HydroTurbine-4-609",
+          "established in",
+          "2011"
+        ],
+        [
+          "RotorBlade-609",
+          "part of",
+          "TurbineUnit-609"
+        ],
+        [
+          "TurbineUnit-609",
+          "part of",
+          "PowerStation-609"
+        ],
+        [
+          "HydroTurbine-4-609",
+          "located in",
+          "Graz"
+        ],
+        [
+          "Graz",
+          "is a city in",
+          "Styria"
+        ],
+        [
+          "Styria",
+          "is a state in",
+          "Austria"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is HydroTurbine-4-609?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "energy generator"
+          ],
+          "expected_type": "direct",
+          "category": "classification"
+        },
+        {
+          "question": "Who developed HydroTurbine-4-609?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. R. T. Novak"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was HydroTurbine-4-609 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "2011"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is RotorBlade-609 a part of PowerStation-609?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "RotorBlade-609",
+            "PowerStation-609"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole"
+        },
+        {
+          "question": "Which country is Graz located in?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Austria"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does HydroTurbine-4-609 have wireless radio?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "possession"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_10",
+      "filename": "hold_doc_10.docx",
+      "path": "holdout_docs/hold_doc_10.docx",
+      "format": "docx",
+      "domain": "holdout_pronoun_table",
+      "expected_facts": [
+        [
+          "Dr. Meera Krishnan 610",
+          "is a",
+          "biologist"
+        ],
+        [
+          "Dr. Meera Krishnan 610",
+          "lives in",
+          "Chennai"
+        ],
+        [
+          "Dr. Meera Krishnan 610",
+          "works at",
+          "BioGenome"
+        ],
+        [
+          "Dr. Meera Krishnan 610",
+          "studies at",
+          "IIT Madras"
+        ],
+        [
+          "GeneTracer610",
+          "developed by",
+          "Dr. Meera Krishnan 610"
+        ],
+        [
+          "GeneTracer610",
+          "established in",
+          "2010"
+        ],
+        [
+          "SequencerChip610",
+          "part of",
+          "OpticStage610"
+        ],
+        [
+          "OpticStage610",
+          "part of",
+          "GeneTracer610"
+        ],
+        [
+          "BioGenome Lab",
+          "located in",
+          "Chennai"
+        ],
+        [
+          "Chennai",
+          "is a city in",
+          "ResearchDistrict"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Who is Dr. Meera Krishnan 610?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "biologist"
+          ],
+          "expected_type": "direct",
+          "category": "identity"
+        },
+        {
+          "question": "Where does Dr. Meera Krishnan 610 live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Chennai"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "Where does Dr. Meera Krishnan 610 work?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "BioGenome"
+          ],
+          "expected_type": "direct",
+          "category": "employment"
+        },
+        {
+          "question": "Who developed GeneTracer610?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. Meera Krishnan 610"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was GeneTracer610 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "2010"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is SequencerChip610 a part of GeneTracer610?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "SequencerChip610",
+            "GeneTracer610"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_11",
+      "filename": "hold_doc_11.pdf",
+      "path": "holdout_docs/hold_doc_11.pdf",
+      "format": "pdf",
+      "domain": "holdout_conflict",
+      "expected_facts": [
+        [
+          "Kora611",
+          "capital of",
+          "Tundra611"
+        ],
+        [
+          "Zephyr611",
+          "capital of",
+          "Tundra611"
+        ],
+        [
+          "Academy Tundra611",
+          "established in",
+          "1922"
+        ],
+        [
+          "Academy Tundra611",
+          "established in",
+          "1925"
+        ],
+        [
+          "Kora611",
+          "is a",
+          "coastal city"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is the capital of Tundra611?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Conflicting information",
+            "Kora611",
+            "Zephyr611"
+          ],
+          "expected_type": "direct",
+          "category": "capital"
+        },
+        {
+          "question": "When was Academy Tundra611 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Conflicting information",
+            "1922",
+            "1925"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "What is Pluto?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "classification"
+        },
+        {
+          "question": "What is Atlantis?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "classification"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_12",
+      "filename": "hold_doc_12.txt",
+      "path": "holdout_docs/hold_doc_12.txt",
+      "format": "txt",
+      "domain": "holdout_geography",
+      "expected_facts": [
+        [
+          "Kestrelia612",
+          "capital of",
+          "Highland612"
+        ],
+        [
+          "Highland612",
+          "is a state in",
+          "Eastreach612"
+        ],
+        [
+          "Eastreach612",
+          "located in",
+          "Thalassia"
+        ],
+        [
+          "Portsmouth612",
+          "is a city in",
+          "Highland612"
+        ],
+        [
+          "Eastreach612",
+          "borders",
+          "Greendale612"
+        ],
+        [
+          "Highland612",
+          "produces",
+          "timber"
+        ],
+        [
+          "Eastreach612",
+          "produces",
+          "tea"
+        ],
+        [
+          "Kestrelia612",
+          "is a",
+          "capital city"
+        ],
+        [
+          "Highland612",
+          "located in",
+          "Eastreach612"
+        ],
+        [
+          "Port Portsmouth612",
+          "part of",
+          "Portsmouth612"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is the capital of Highland612?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Kestrelia612"
+          ],
+          "expected_type": "direct",
+          "category": "capital"
+        },
+        {
+          "question": "Where is Kestrelia612 located?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Eastreach612"
+          ],
+          "expected_type": "inferred",
+          "category": "location",
+          "expected_rules": [
+            "R1"
+          ]
+        },
+        {
+          "question": "Which continent is Portsmouth612 located in?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Thalassia"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does Greendale612 border Eastreach612?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Greendale612",
+            "Eastreach612"
+          ],
+          "expected_type": "inferred",
+          "category": "border"
+        },
+        {
+          "question": "What does Highland612 produce?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "timber"
+          ],
+          "expected_type": "direct",
+          "category": "production"
+        },
+        {
+          "question": "Does Eastreach612 border Wakanda?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "border"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_13",
+      "filename": "hold_doc_13.docx",
+      "path": "holdout_docs/hold_doc_13.docx",
+      "format": "docx",
+      "domain": "holdout_cs",
+      "expected_facts": [
+        [
+          "VectorFree613",
+          "is a",
+          "symbolic engine"
+        ],
+        [
+          "VectorFree613",
+          "developed by",
+          "Dr. Clara Lind"
+        ],
+        [
+          "VectorFree613",
+          "established in",
+          "2004"
+        ],
+        [
+          "TripleStore613",
+          "part of",
+          "GraphIndex613"
+        ],
+        [
+          "GraphIndex613",
+          "part of",
+          "SemanticWorkspace613"
+        ],
+        [
+          "Dr. Clara Lind",
+          "is a",
+          "computer scientist"
+        ],
+        [
+          "Dr. Clara Lind",
+          "works at",
+          "SemanticWorkspace613 Lab"
+        ],
+        [
+          "SemanticWorkspace613 Lab",
+          "located in",
+          "Boston"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is VectorFree613?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "symbolic engine"
+          ],
+          "expected_type": "direct",
+          "category": "classification"
+        },
+        {
+          "question": "Who developed VectorFree613?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. Clara Lind"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was VectorFree613 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "2004"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is TripleStore613 a part of SemanticWorkspace613?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "TripleStore613",
+            "SemanticWorkspace613"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole",
+          "expected_rules": [
+            "R3"
+          ]
+        },
+        {
+          "question": "Who is Dr. Clara Lind?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "computer scientist"
+          ],
+          "expected_type": "direct",
+          "category": "identity"
+        },
+        {
+          "question": "Why was VectorFree613 created?",
+          "expected_status": "unsupported",
+          "expected_contains": [
+            "not currently supported"
+          ],
+          "expected_type": "none",
+          "category": "unsupported"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_14",
+      "filename": "hold_doc_14.pdf",
+      "path": "holdout_docs/hold_doc_14.pdf",
+      "format": "pdf",
+      "domain": "holdout_profile",
+      "expected_facts": [
+        [
+          "Noah Weber 614",
+          "has name",
+          "Noah Weber 614"
+        ],
+        [
+          "Noah Weber 614",
+          "lives in",
+          "Munich"
+        ],
+        [
+          "Noah Weber 614",
+          "studies at",
+          "TU Munich 614"
+        ],
+        [
+          "Noah Weber 614",
+          "is a",
+          "physics student"
+        ],
+        [
+          "Noah Weber 614",
+          "works at",
+          "Bavaria Optics 614"
+        ],
+        [
+          "TU Munich 614",
+          "founded in",
+          "1868"
+        ],
+        [
+          "Munich",
+          "is a city in",
+          "Bavaria"
+        ],
+        [
+          "Bavaria",
+          "is a state in",
+          "Germany"
+        ],
+        [
+          "Noah Weber 614",
+          "has",
+          "spectrometer"
+        ],
+        [
+          "spectrometer",
+          "has",
+          "laser diode"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Who am I?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Noah Weber 614"
+          ],
+          "expected_type": "direct",
+          "category": "name"
+        },
+        {
+          "question": "Where does Noah Weber 614 live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Munich"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "Who works at Bavaria Optics 614?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Noah Weber 614"
+          ],
+          "expected_type": "direct",
+          "category": "employment"
+        },
+        {
+          "question": "When was TU Munich 614 founded?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1868"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Which country does Munich belong to?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Germany"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does Noah Weber 614 have laser diode?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Noah Weber 614",
+            "laser diode"
+          ],
+          "expected_type": "inferred",
+          "category": "possession",
+          "expected_rules": [
+            "R11"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_15",
+      "filename": "hold_doc_15.txt",
+      "path": "holdout_docs/hold_doc_15.txt",
+      "format": "txt",
+      "domain": "holdout_science",
+      "expected_facts": [
+        [
+          "HydroTurbine-4-615",
+          "is a",
+          "energy generator"
+        ],
+        [
+          "HydroTurbine-4-615",
+          "developed by",
+          "Dr. R. T. Novak"
+        ],
+        [
+          "HydroTurbine-4-615",
+          "established in",
+          "2011"
+        ],
+        [
+          "RotorBlade-615",
+          "part of",
+          "TurbineUnit-615"
+        ],
+        [
+          "TurbineUnit-615",
+          "part of",
+          "PowerStation-615"
+        ],
+        [
+          "HydroTurbine-4-615",
+          "located in",
+          "Graz"
+        ],
+        [
+          "Graz",
+          "is a city in",
+          "Styria"
+        ],
+        [
+          "Styria",
+          "is a state in",
+          "Austria"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is HydroTurbine-4-615?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "energy generator"
+          ],
+          "expected_type": "direct",
+          "category": "classification"
+        },
+        {
+          "question": "Who developed HydroTurbine-4-615?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. R. T. Novak"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was HydroTurbine-4-615 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "2011"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is RotorBlade-615 a part of PowerStation-615?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "RotorBlade-615",
+            "PowerStation-615"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole"
+        },
+        {
+          "question": "Which country is Graz located in?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Austria"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does HydroTurbine-4-615 have wireless radio?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "possession"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_16",
+      "filename": "hold_doc_16.docx",
+      "path": "holdout_docs/hold_doc_16.docx",
+      "format": "docx",
+      "domain": "holdout_pronoun_table",
+      "expected_facts": [
+        [
+          "Dr. Clara Vance 616",
+          "is a",
+          "physicist"
+        ],
+        [
+          "Dr. Clara Vance 616",
+          "lives in",
+          "Zurich"
+        ],
+        [
+          "Dr. Clara Vance 616",
+          "works at",
+          "CERN"
+        ],
+        [
+          "Dr. Clara Vance 616",
+          "studies at",
+          "ETH Zurich"
+        ],
+        [
+          "RelativityKit616",
+          "developed by",
+          "Dr. Clara Vance 616"
+        ],
+        [
+          "RelativityKit616",
+          "established in",
+          "1996"
+        ],
+        [
+          "PhotonDetector616",
+          "part of",
+          "Calorimeter616"
+        ],
+        [
+          "Calorimeter616",
+          "part of",
+          "RelativityKit616"
+        ],
+        [
+          "CERN Lab",
+          "located in",
+          "Zurich"
+        ],
+        [
+          "Zurich",
+          "is a city in",
+          "ResearchDistrict"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Who is Dr. Clara Vance 616?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "physicist"
+          ],
+          "expected_type": "direct",
+          "category": "identity"
+        },
+        {
+          "question": "Where does Dr. Clara Vance 616 live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Zurich"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "Where does Dr. Clara Vance 616 work?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "CERN"
+          ],
+          "expected_type": "direct",
+          "category": "employment"
+        },
+        {
+          "question": "Who developed RelativityKit616?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. Clara Vance 616"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was RelativityKit616 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1996"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is PhotonDetector616 a part of RelativityKit616?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "PhotonDetector616",
+            "RelativityKit616"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_17",
+      "filename": "hold_doc_17.pdf",
+      "path": "holdout_docs/hold_doc_17.pdf",
+      "format": "pdf",
+      "domain": "holdout_conflict",
+      "expected_facts": [
+        [
+          "Lyra617",
+          "capital of",
+          "Caelum617"
+        ],
+        [
+          "Astron617",
+          "capital of",
+          "Caelum617"
+        ],
+        [
+          "Academy Caelum617",
+          "established in",
+          "1890"
+        ],
+        [
+          "Academy Caelum617",
+          "established in",
+          "1894"
+        ],
+        [
+          "Lyra617",
+          "is a",
+          "coastal city"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is the capital of Caelum617?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Conflicting information",
+            "Lyra617",
+            "Astron617"
+          ],
+          "expected_type": "direct",
+          "category": "capital"
+        },
+        {
+          "question": "When was Academy Caelum617 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Conflicting information",
+            "1890",
+            "1894"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "What is Pluto?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "classification"
+        },
+        {
+          "question": "What is Atlantis?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "classification"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_18",
+      "filename": "hold_doc_18.txt",
+      "path": "holdout_docs/hold_doc_18.txt",
+      "format": "txt",
+      "domain": "holdout_geography",
+      "expected_facts": [
+        [
+          "Drakonia618",
+          "capital of",
+          "Ironhold618"
+        ],
+        [
+          "Ironhold618",
+          "is a state in",
+          "Stormbay618"
+        ],
+        [
+          "Stormbay618",
+          "located in",
+          "Hyperia"
+        ],
+        [
+          "Goldcrest618",
+          "is a city in",
+          "Ironhold618"
+        ],
+        [
+          "Stormbay618",
+          "borders",
+          "Oakridge618"
+        ],
+        [
+          "Ironhold618",
+          "produces",
+          "cocoa"
+        ],
+        [
+          "Stormbay618",
+          "produces",
+          "zinc"
+        ],
+        [
+          "Drakonia618",
+          "is a",
+          "capital city"
+        ],
+        [
+          "Ironhold618",
+          "located in",
+          "Stormbay618"
+        ],
+        [
+          "Port Goldcrest618",
+          "part of",
+          "Goldcrest618"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is the capital of Ironhold618?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Drakonia618"
+          ],
+          "expected_type": "direct",
+          "category": "capital"
+        },
+        {
+          "question": "Where is Drakonia618 located?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Stormbay618"
+          ],
+          "expected_type": "inferred",
+          "category": "location",
+          "expected_rules": [
+            "R1"
+          ]
+        },
+        {
+          "question": "Which continent is Goldcrest618 located in?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Hyperia"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does Oakridge618 border Stormbay618?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Oakridge618",
+            "Stormbay618"
+          ],
+          "expected_type": "inferred",
+          "category": "border"
+        },
+        {
+          "question": "What does Ironhold618 produce?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "cocoa"
+          ],
+          "expected_type": "direct",
+          "category": "production"
+        },
+        {
+          "question": "Does Stormbay618 border Wakanda?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "border"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_19",
+      "filename": "hold_doc_19.docx",
+      "path": "holdout_docs/hold_doc_19.docx",
+      "format": "docx",
+      "domain": "holdout_cs",
+      "expected_facts": [
+        [
+          "QuantumSym619",
+          "is a",
+          "algebra system"
+        ],
+        [
+          "QuantumSym619",
+          "developed by",
+          "Dr. Mei Lin"
+        ],
+        [
+          "QuantumSym619",
+          "established in",
+          "2012"
+        ],
+        [
+          "MatrixSolver619",
+          "part of",
+          "SymbolicKernel619"
+        ],
+        [
+          "SymbolicKernel619",
+          "part of",
+          "MathWorkbench619"
+        ],
+        [
+          "Dr. Mei Lin",
+          "is a",
+          "computer scientist"
+        ],
+        [
+          "Dr. Mei Lin",
+          "works at",
+          "MathWorkbench619 Lab"
+        ],
+        [
+          "MathWorkbench619 Lab",
+          "located in",
+          "Boston"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is QuantumSym619?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "algebra system"
+          ],
+          "expected_type": "direct",
+          "category": "classification"
+        },
+        {
+          "question": "Who developed QuantumSym619?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. Mei Lin"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was QuantumSym619 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "2012"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is MatrixSolver619 a part of MathWorkbench619?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "MatrixSolver619",
+            "MathWorkbench619"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole",
+          "expected_rules": [
+            "R3"
+          ]
+        },
+        {
+          "question": "Who is Dr. Mei Lin?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "computer scientist"
+          ],
+          "expected_type": "direct",
+          "category": "identity"
+        },
+        {
+          "question": "Why was QuantumSym619 created?",
+          "expected_status": "unsupported",
+          "expected_contains": [
+            "not currently supported"
+          ],
+          "expected_type": "none",
+          "category": "unsupported"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_20",
+      "filename": "hold_doc_20.pdf",
+      "path": "holdout_docs/hold_doc_20.pdf",
+      "format": "pdf",
+      "domain": "holdout_profile",
+      "expected_facts": [
+        [
+          "Rohan Sharma 620",
+          "has name",
+          "Rohan Sharma 620"
+        ],
+        [
+          "Rohan Sharma 620",
+          "lives in",
+          "Mysore"
+        ],
+        [
+          "Rohan Sharma 620",
+          "studies at",
+          "Ramaiah Institute 620"
+        ],
+        [
+          "Rohan Sharma 620",
+          "is a",
+          "AI engineering student"
+        ],
+        [
+          "Rohan Sharma 620",
+          "works at",
+          "Apex Labs 620"
+        ],
+        [
+          "Ramaiah Institute 620",
+          "founded in",
+          "1998"
+        ],
+        [
+          "Mysore",
+          "is a city in",
+          "Karnataka"
+        ],
+        [
+          "Karnataka",
+          "is a state in",
+          "India"
+        ],
+        [
+          "Rohan Sharma 620",
+          "has",
+          "laptop"
+        ],
+        [
+          "laptop",
+          "has",
+          "SSD drive"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Who am I?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Rohan Sharma 620"
+          ],
+          "expected_type": "direct",
+          "category": "name"
+        },
+        {
+          "question": "Where does Rohan Sharma 620 live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Mysore"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "Who works at Apex Labs 620?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Rohan Sharma 620"
+          ],
+          "expected_type": "direct",
+          "category": "employment"
+        },
+        {
+          "question": "When was Ramaiah Institute 620 founded?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1998"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Which country does Mysore belong to?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "India"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does Rohan Sharma 620 have SSD drive?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Rohan Sharma 620",
+            "SSD drive"
+          ],
+          "expected_type": "inferred",
+          "category": "possession",
+          "expected_rules": [
+            "R11"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_21",
+      "filename": "hold_doc_21.txt",
+      "path": "holdout_docs/hold_doc_21.txt",
+      "format": "txt",
+      "domain": "holdout_science",
+      "expected_facts": [
+        [
+          "HydroTurbine-4-621",
+          "is a",
+          "energy generator"
+        ],
+        [
+          "HydroTurbine-4-621",
+          "developed by",
+          "Dr. R. T. Novak"
+        ],
+        [
+          "HydroTurbine-4-621",
+          "established in",
+          "2011"
+        ],
+        [
+          "RotorBlade-621",
+          "part of",
+          "TurbineUnit-621"
+        ],
+        [
+          "TurbineUnit-621",
+          "part of",
+          "PowerStation-621"
+        ],
+        [
+          "HydroTurbine-4-621",
+          "located in",
+          "Graz"
+        ],
+        [
+          "Graz",
+          "is a city in",
+          "Styria"
+        ],
+        [
+          "Styria",
+          "is a state in",
+          "Austria"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is HydroTurbine-4-621?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "energy generator"
+          ],
+          "expected_type": "direct",
+          "category": "classification"
+        },
+        {
+          "question": "Who developed HydroTurbine-4-621?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. R. T. Novak"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was HydroTurbine-4-621 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "2011"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is RotorBlade-621 a part of PowerStation-621?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "RotorBlade-621",
+            "PowerStation-621"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole"
+        },
+        {
+          "question": "Which country is Graz located in?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Austria"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does HydroTurbine-4-621 have wireless radio?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "possession"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_22",
+      "filename": "hold_doc_22.docx",
+      "path": "holdout_docs/hold_doc_22.docx",
+      "format": "docx",
+      "domain": "holdout_pronoun_table",
+      "expected_facts": [
+        [
+          "Dr. Meera Krishnan 622",
+          "is a",
+          "biologist"
+        ],
+        [
+          "Dr. Meera Krishnan 622",
+          "lives in",
+          "Chennai"
+        ],
+        [
+          "Dr. Meera Krishnan 622",
+          "works at",
+          "BioGenome"
+        ],
+        [
+          "Dr. Meera Krishnan 622",
+          "studies at",
+          "IIT Madras"
+        ],
+        [
+          "GeneTracer622",
+          "developed by",
+          "Dr. Meera Krishnan 622"
+        ],
+        [
+          "GeneTracer622",
+          "established in",
+          "2010"
+        ],
+        [
+          "SequencerChip622",
+          "part of",
+          "OpticStage622"
+        ],
+        [
+          "OpticStage622",
+          "part of",
+          "GeneTracer622"
+        ],
+        [
+          "BioGenome Lab",
+          "located in",
+          "Chennai"
+        ],
+        [
+          "Chennai",
+          "is a city in",
+          "ResearchDistrict"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Who is Dr. Meera Krishnan 622?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "biologist"
+          ],
+          "expected_type": "direct",
+          "category": "identity"
+        },
+        {
+          "question": "Where does Dr. Meera Krishnan 622 live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Chennai"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "Where does Dr. Meera Krishnan 622 work?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "BioGenome"
+          ],
+          "expected_type": "direct",
+          "category": "employment"
+        },
+        {
+          "question": "Who developed GeneTracer622?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. Meera Krishnan 622"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was GeneTracer622 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "2010"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is SequencerChip622 a part of GeneTracer622?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "SequencerChip622",
+            "GeneTracer622"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_23",
+      "filename": "hold_doc_23.pdf",
+      "path": "holdout_docs/hold_doc_23.pdf",
+      "format": "pdf",
+      "domain": "holdout_conflict",
+      "expected_facts": [
+        [
+          "Kora623",
+          "capital of",
+          "Tundra623"
+        ],
+        [
+          "Zephyr623",
+          "capital of",
+          "Tundra623"
+        ],
+        [
+          "Academy Tundra623",
+          "established in",
+          "1922"
+        ],
+        [
+          "Academy Tundra623",
+          "established in",
+          "1925"
+        ],
+        [
+          "Kora623",
+          "is a",
+          "coastal city"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is the capital of Tundra623?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Conflicting information",
+            "Kora623",
+            "Zephyr623"
+          ],
+          "expected_type": "direct",
+          "category": "capital"
+        },
+        {
+          "question": "When was Academy Tundra623 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Conflicting information",
+            "1922",
+            "1925"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "What is Pluto?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "classification"
+        },
+        {
+          "question": "What is Atlantis?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "classification"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_24",
+      "filename": "hold_doc_24.txt",
+      "path": "holdout_docs/hold_doc_24.txt",
+      "format": "txt",
+      "domain": "holdout_geography",
+      "expected_facts": [
+        [
+          "Osteria624",
+          "capital of",
+          "Sunland624"
+        ],
+        [
+          "Sunland624",
+          "is a state in",
+          "Coastline624"
+        ],
+        [
+          "Coastline624",
+          "located in",
+          "Oceania"
+        ],
+        [
+          "Fairview624",
+          "is a city in",
+          "Sunland624"
+        ],
+        [
+          "Coastline624",
+          "borders",
+          "Kingsford624"
+        ],
+        [
+          "Sunland624",
+          "produces",
+          "coffee"
+        ],
+        [
+          "Coastline624",
+          "produces",
+          "gold"
+        ],
+        [
+          "Osteria624",
+          "is a",
+          "capital city"
+        ],
+        [
+          "Sunland624",
+          "located in",
+          "Coastline624"
+        ],
+        [
+          "Port Fairview624",
+          "part of",
+          "Fairview624"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is the capital of Sunland624?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Osteria624"
+          ],
+          "expected_type": "direct",
+          "category": "capital"
+        },
+        {
+          "question": "Where is Osteria624 located?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Coastline624"
+          ],
+          "expected_type": "inferred",
+          "category": "location",
+          "expected_rules": [
+            "R1"
+          ]
+        },
+        {
+          "question": "Which continent is Fairview624 located in?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Oceania"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does Kingsford624 border Coastline624?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Kingsford624",
+            "Coastline624"
+          ],
+          "expected_type": "inferred",
+          "category": "border"
+        },
+        {
+          "question": "What does Sunland624 produce?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "coffee"
+          ],
+          "expected_type": "direct",
+          "category": "production"
+        },
+        {
+          "question": "Does Coastline624 border Wakanda?",
+          "expected_status": "unknown",
+          "expected_contains": [
+            "could not find"
+          ],
+          "expected_type": "none",
+          "category": "border"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_25",
+      "filename": "hold_doc_25.docx",
+      "path": "holdout_docs/hold_doc_25.docx",
+      "format": "docx",
+      "domain": "holdout_cs",
+      "expected_facts": [
+        [
+          "ChronoOS625",
+          "is a",
+          "operating system"
+        ],
+        [
+          "ChronoOS625",
+          "developed by",
+          "Dr. Nadia Petrova"
+        ],
+        [
+          "ChronoOS625",
+          "established in",
+          "1991"
+        ],
+        [
+          "Scheduler625",
+          "part of",
+          "Microkernel625"
+        ],
+        [
+          "Microkernel625",
+          "part of",
+          "ServerArchitecture625"
+        ],
+        [
+          "Dr. Nadia Petrova",
+          "is a",
+          "computer scientist"
+        ],
+        [
+          "Dr. Nadia Petrova",
+          "works at",
+          "ServerArchitecture625 Lab"
+        ],
+        [
+          "ServerArchitecture625 Lab",
+          "located in",
+          "Boston"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "What is ChronoOS625?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "operating system"
+          ],
+          "expected_type": "direct",
+          "category": "classification"
+        },
+        {
+          "question": "Who developed ChronoOS625?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Dr. Nadia Petrova"
+          ],
+          "expected_type": "direct",
+          "category": "creator"
+        },
+        {
+          "question": "When was ChronoOS625 established?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1991"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Is Scheduler625 a part of ServerArchitecture625?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Scheduler625",
+            "ServerArchitecture625"
+          ],
+          "expected_type": "inferred",
+          "category": "part_whole",
+          "expected_rules": [
+            "R3"
+          ]
+        },
+        {
+          "question": "Who is Dr. Nadia Petrova?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "computer scientist"
+          ],
+          "expected_type": "direct",
+          "category": "identity"
+        },
+        {
+          "question": "Why was ChronoOS625 created?",
+          "expected_status": "unsupported",
+          "expected_contains": [
+            "not currently supported"
+          ],
+          "expected_type": "none",
+          "category": "unsupported"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_doc_26",
+      "filename": "hold_doc_26.pdf",
+      "path": "holdout_docs/hold_doc_26.pdf",
+      "format": "pdf",
+      "domain": "holdout_profile",
+      "expected_facts": [
+        [
+          "Ethan Brooks 626",
+          "has name",
+          "Ethan Brooks 626"
+        ],
+        [
+          "Ethan Brooks 626",
+          "lives in",
+          "Boston"
+        ],
+        [
+          "Ethan Brooks 626",
+          "studies at",
+          "MIT 626"
+        ],
+        [
+          "Ethan Brooks 626",
+          "is a",
+          "aerospace student"
+        ],
+        [
+          "Ethan Brooks 626",
+          "works at",
+          "AeroCore 626"
+        ],
+        [
+          "MIT 626",
+          "founded in",
+          "1861"
+        ],
+        [
+          "Boston",
+          "is a city in",
+          "Massachusetts"
+        ],
+        [
+          "Massachusetts",
+          "is a state in",
+          "United States"
+        ],
+        [
+          "Ethan Brooks 626",
+          "has",
+          "drone"
+        ],
+        [
+          "drone",
+          "has",
+          "flight controller"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Who am I?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Ethan Brooks 626"
+          ],
+          "expected_type": "direct",
+          "category": "name"
+        },
+        {
+          "question": "Where does Ethan Brooks 626 live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Boston"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "Who works at AeroCore 626?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Ethan Brooks 626"
+          ],
+          "expected_type": "direct",
+          "category": "employment"
+        },
+        {
+          "question": "When was MIT 626 founded?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1861"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        },
+        {
+          "question": "Which country does Boston belong to?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "United States"
+          ],
+          "expected_type": "inferred",
+          "category": "location"
+        },
+        {
+          "question": "Does Ethan Brooks 626 have flight controller?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Ethan Brooks 626",
+            "flight controller"
+          ],
+          "expected_type": "inferred",
+          "category": "possession",
+          "expected_rules": [
+            "R11"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_real_txt",
+      "filename": "hold_real_txt.txt",
+      "path": "holdout_docs/hold_real_txt.txt",
+      "format": "txt",
+      "domain": "holdout_realistic",
+      "expected_facts": [
+        [
+          "Johannes Kepler",
+          "is a",
+          "astronomer"
+        ],
+        [
+          "Johannes Kepler",
+          "lives in",
+          "Prague"
+        ],
+        [
+          "Prague",
+          "capital of",
+          "Czech Republic"
+        ],
+        [
+          "Czech Republic",
+          "located in",
+          "Europe"
+        ],
+        [
+          "Czech Republic",
+          "borders",
+          "Austria"
+        ],
+        [
+          "Czech Republic",
+          "borders",
+          "Poland"
+        ],
+        [
+          "University of Bologna",
+          "founded in",
+          "1088"
+        ],
+        [
+          "Bologna",
+          "is a city in",
+          "Italy"
+        ],
+        [
+          "Italy",
+          "located in",
+          "Europe"
+        ],
+        [
+          "Venus",
+          "is a",
+          "planet"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Where does Johannes Kepler live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Prague"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "What is the capital of Czech Republic?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Prague"
+          ],
+          "expected_type": "direct",
+          "category": "capital"
+        },
+        {
+          "question": "Does Poland border Czech Republic?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Poland",
+            "Czech Republic"
+          ],
+          "expected_type": "inferred",
+          "category": "border"
+        },
+        {
+          "question": "When was University of Bologna founded?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1088"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_real_docx",
+      "filename": "hold_real_docx.docx",
+      "path": "holdout_docs/hold_real_docx.docx",
+      "format": "docx",
+      "domain": "holdout_realistic",
+      "expected_facts": [
+        [
+          "Johannes Kepler",
+          "is a",
+          "astronomer"
+        ],
+        [
+          "Johannes Kepler",
+          "lives in",
+          "Prague"
+        ],
+        [
+          "Prague",
+          "capital of",
+          "Czech Republic"
+        ],
+        [
+          "Czech Republic",
+          "located in",
+          "Europe"
+        ],
+        [
+          "Czech Republic",
+          "borders",
+          "Austria"
+        ],
+        [
+          "Czech Republic",
+          "borders",
+          "Poland"
+        ],
+        [
+          "University of Bologna",
+          "founded in",
+          "1088"
+        ],
+        [
+          "Bologna",
+          "is a city in",
+          "Italy"
+        ],
+        [
+          "Italy",
+          "located in",
+          "Europe"
+        ],
+        [
+          "Venus",
+          "is a",
+          "planet"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Where does Johannes Kepler live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Prague"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "What is the capital of Czech Republic?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Prague"
+          ],
+          "expected_type": "direct",
+          "category": "capital"
+        },
+        {
+          "question": "Does Poland border Czech Republic?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Poland",
+            "Czech Republic"
+          ],
+          "expected_type": "inferred",
+          "category": "border"
+        },
+        {
+          "question": "When was University of Bologna founded?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1088"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        }
+      ]
+    },
+    {
+      "doc_key": "hold_real_pdf",
+      "filename": "hold_real_pdf.pdf",
+      "path": "holdout_docs/hold_real_pdf.pdf",
+      "format": "pdf",
+      "domain": "holdout_realistic",
+      "expected_facts": [
+        [
+          "Johannes Kepler",
+          "is a",
+          "astronomer"
+        ],
+        [
+          "Johannes Kepler",
+          "lives in",
+          "Prague"
+        ],
+        [
+          "Prague",
+          "capital of",
+          "Czech Republic"
+        ],
+        [
+          "Czech Republic",
+          "located in",
+          "Europe"
+        ],
+        [
+          "Czech Republic",
+          "borders",
+          "Austria"
+        ],
+        [
+          "Czech Republic",
+          "borders",
+          "Poland"
+        ],
+        [
+          "University of Bologna",
+          "founded in",
+          "1088"
+        ],
+        [
+          "Bologna",
+          "is a city in",
+          "Italy"
+        ],
+        [
+          "Italy",
+          "located in",
+          "Europe"
+        ],
+        [
+          "Venus",
+          "is a",
+          "planet"
+        ]
+      ],
+      "qa_cases": [
+        {
+          "question": "Where does Johannes Kepler live?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Prague"
+          ],
+          "expected_type": "direct",
+          "category": "residence"
+        },
+        {
+          "question": "What is the capital of Czech Republic?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Prague"
+          ],
+          "expected_type": "direct",
+          "category": "capital"
+        },
+        {
+          "question": "Does Poland border Czech Republic?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "Yes",
+            "Poland",
+            "Czech Republic"
+          ],
+          "expected_type": "inferred",
+          "category": "border"
+        },
+        {
+          "question": "When was University of Bologna founded?",
+          "expected_status": "answered",
+          "expected_contains": [
+            "1088"
+          ],
+          "expected_type": "direct",
+          "category": "establishment"
+        }
+      ]
+    }
+  ]
+}

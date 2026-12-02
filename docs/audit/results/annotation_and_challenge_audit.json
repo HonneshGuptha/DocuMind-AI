@@ -1,0 +1,417 @@
+{
+  "corpus_annotation_and_overlap": {
+    "dev_unique_triples": 561,
+    "holdout_unique_triples": 272,
+    "shared_case_normalized_triples": 23,
+    "shared_template_domains": [],
+    "intra_document_duplicate_gold_facts": 0,
+    "annotation_corrections_count": 19,
+    "annotation_corrections": [
+      {
+        "doc_key": "dev_parity_00_txt",
+        "added_triple": [
+          "Aurelia",
+          "is a",
+          "major administrative hub"
+        ],
+        "evidence_phrase": "is a capital city and major administrative hub"
+      },
+      {
+        "doc_key": "dev_parity_00_docx",
+        "added_triple": [
+          "Aurelia",
+          "is a",
+          "major administrative hub"
+        ],
+        "evidence_phrase": "is a capital city and major administrative hub"
+      },
+      {
+        "doc_key": "dev_parity_00_pdf",
+        "added_triple": [
+          "Aurelia",
+          "is a",
+          "major administrative hub"
+        ],
+        "evidence_phrase": "is a capital city and major administrative hub"
+      },
+      {
+        "doc_key": "dev_parity_04_txt",
+        "added_triple": [
+          "Osteria",
+          "is a",
+          "major administrative hub"
+        ],
+        "evidence_phrase": "is a capital city and major administrative hub"
+      },
+      {
+        "doc_key": "dev_parity_04_docx",
+        "added_triple": [
+          "Osteria",
+          "is a",
+          "major administrative hub"
+        ],
+        "evidence_phrase": "is a capital city and major administrative hub"
+      },
+      {
+        "doc_key": "dev_parity_04_pdf",
+        "added_triple": [
+          "Osteria",
+          "is a",
+          "major administrative hub"
+        ],
+        "evidence_phrase": "is a capital city and major administrative hub"
+      },
+      {
+        "doc_key": "dev_parity_08_txt",
+        "added_triple": [
+          "Drakonia",
+          "is a",
+          "major administrative hub"
+        ],
+        "evidence_phrase": "is a capital city and major administrative hub"
+      },
+      {
+        "doc_key": "dev_parity_08_docx",
+        "added_triple": [
+          "Drakonia",
+          "is a",
+          "major administrative hub"
+        ],
+        "evidence_phrase": "is a capital city and major administrative hub"
+      },
+      {
+        "doc_key": "dev_parity_08_pdf",
+        "added_triple": [
+          "Drakonia",
+          "is a",
+          "major administrative hub"
+        ],
+        "evidence_phrase": "is a capital city and major administrative hub"
+      },
+      {
+        "doc_key": "dev_parity_12_txt",
+        "added_triple": [
+          "Kestrelia12",
+          "is a",
+          "major administrative hub"
+        ],
+        "evidence_phrase": "is a capital city and major administrative hub"
+      },
+      {
+        "doc_key": "dev_parity_12_docx",
+        "added_triple": [
+          "Kestrelia12",
+          "is a",
+          "major administrative hub"
+        ],
+        "evidence_phrase": "is a capital city and major administrative hub"
+      },
+      {
+        "doc_key": "dev_parity_12_pdf",
+        "added_triple": [
+          "Kestrelia12",
+          "is a",
+          "major administrative hub"
+        ],
+        "evidence_phrase": "is a capital city and major administrative hub"
+      },
+      {
+        "doc_key": "dev_real_00",
+        "added_triple": [
+          "Alan Turing",
+          "is a",
+          "computer scientist"
+        ],
+        "evidence_phrase": "Alan Turing was a mathematician and computer scientist."
+      },
+      {
+        "doc_key": "dev_real_01",
+        "added_triple": [
+          "Marie Curie",
+          "is a",
+          "chemist"
+        ],
+        "evidence_phrase": "Marie Curie was a physicist and chemist."
+      },
+      {
+        "doc_key": "dev_real_03",
+        "added_triple": [
+          "Alan Turing",
+          "is a",
+          "computer scientist"
+        ],
+        "evidence_phrase": "Alan Turing was a mathematician and computer scientist."
+      },
+      {
+        "doc_key": "dev_real_04",
+        "added_triple": [
+          "Marie Curie",
+          "is a",
+          "chemist"
+        ],
+        "evidence_phrase": "Marie Curie was a physicist and chemist."
+      },
+      {
+        "doc_key": "hold_parity_00_txt",
+        "added_triple": [
+          "Aurelia500",
+          "is a",
+          "major administrative hub"
+        ],
+        "evidence_phrase": "is a capital city and major administrative hub"
+      },
+      {
+        "doc_key": "hold_parity_00_docx",
+        "added_triple": [
+          "Aurelia500",
+          "is a",
+          "major administrative hub"
+        ],
+        "evidence_phrase": "is a capital city and major administrative hub"
+      },
+      {
+        "doc_key": "hold_parity_00_pdf",
+        "added_triple": [
+          "Aurelia500",
+          "is a",
+          "major administrative hub"
+        ],
+        "evidence_phrase": "is a capital city and major administrative hub"
+      }
+    ]
+  },
+  "challenge_coverage_breakdown": {
+    "documents": 24,
+    "tp": 22,
+    "fp": 1,
+    "fn": 6,
+    "exact_precision_pct": 95.65,
+    "supported_grammar_tp": 22,
+    "supported_grammar_total": 23,
+    "supported_grammar_recall_pct": 95.65,
+    "unsupported_predicate_triples": 5,
+    "overall_fact_coverage_pct": 78.57,
+    "qa_correct": "24/24",
+    "qa_accuracy_pct": 100.0,
+    "provenance_fidelity": "13/13",
+    "clean_abstentions": 11,
+    "cases": [
+      {
+        "challenge_id": "CH01",
+        "document": "challenge-01.txt",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "answered"
+      },
+      {
+        "challenge_id": "CH02",
+        "document": "challenge-02.pdf",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "answered"
+      },
+      {
+        "challenge_id": "CH03",
+        "document": "challenge-03.docx",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "answered"
+      },
+      {
+        "challenge_id": "CH04",
+        "document": "challenge-04.txt",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "unknown"
+      },
+      {
+        "challenge_id": "CH05",
+        "document": "challenge-05.pdf",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "unknown"
+      },
+      {
+        "challenge_id": "CH06",
+        "document": "challenge-06.docx",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "answered"
+      },
+      {
+        "challenge_id": "CH07",
+        "document": "challenge-07.txt",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "answered"
+      },
+      {
+        "challenge_id": "CH08",
+        "document": "challenge-08.pdf",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "answered"
+      },
+      {
+        "challenge_id": "CH09",
+        "document": "challenge-09.docx",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "unknown"
+      },
+      {
+        "challenge_id": "CH10",
+        "document": "challenge-10.txt",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "question_passed": true,
+        "answer_status": "unsupported"
+      },
+      {
+        "challenge_id": "CH11",
+        "document": "challenge-11.pdf",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "unknown"
+      },
+      {
+        "challenge_id": "CH12",
+        "document": "challenge-12.docx",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "answered"
+      },
+      {
+        "challenge_id": "CH13",
+        "document": "challenge-13.txt",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "answered"
+      },
+      {
+        "challenge_id": "CH14",
+        "document": "challenge-14.pdf",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "unknown"
+      },
+      {
+        "challenge_id": "CH15",
+        "document": "challenge-15.docx",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "answered"
+      },
+      {
+        "challenge_id": "CH16",
+        "document": "challenge-16.txt",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "unknown"
+      },
+      {
+        "challenge_id": "CH17",
+        "document": "challenge-17.pdf",
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "question_passed": true,
+        "answer_status": "unsupported"
+      },
+      {
+        "challenge_id": "CH18",
+        "document": "challenge-18.docx",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "answered"
+      },
+      {
+        "challenge_id": "CH19",
+        "document": "challenge-19.txt",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "unknown"
+      },
+      {
+        "challenge_id": "CH20",
+        "document": "challenge-20.pdf",
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "question_passed": true,
+        "answer_status": "unknown"
+      },
+      {
+        "challenge_id": "CH21",
+        "document": "challenge-21.txt",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "answered"
+      },
+      {
+        "challenge_id": "CH22",
+        "document": "challenge-22.docx",
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "question_passed": true,
+        "answer_status": "answered"
+      },
+      {
+        "challenge_id": "CH23",
+        "document": "challenge-23.pdf",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "answered"
+      },
+      {
+        "challenge_id": "CH24",
+        "document": "challenge-24.txt",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "question_passed": true,
+        "answer_status": "unknown"
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 0,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "I could not find sufficient information in the knowledge base to answer this question.",
+    "status": "unknown",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 2,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "feeder cable",
+        "connects",
+        "Junction Seven and West Rack"
+      ]
+    ],
+    "answer": "feeder cable connects Junction Seven and West Rack.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-02.docx",
+        "source_sentence": "The feeder cable connects Junction Seven and West Rack.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "fmt": "pdf",
+    "eligible": 1,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 0,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "I could not find sufficient information in the knowledge base to answer this question.",
+    "status": "unknown",
+    "rules": [],
+    "sources": []
+  }
+]

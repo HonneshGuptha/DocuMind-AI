@@ -215,6 +215,17 @@ CANONICAL_RELATIONSHIPS: List[RelationshipDefinition] = [
         question_type="possession",
         description="Captures possession, ownership, or custody relationship."
     ),
+
+    # 16. Structural Connectivity (Architectural / Technical Prose)
+    RelationshipDefinition(
+        canonical_predicate="connects",
+        grammatical_variations=["connects", "connect", "connected", "links", "link", "bridges", "bridge"],
+        expected_subject_type="Entity",
+        expected_object_type="Entity",
+        supports_reverse=True,
+        question_type="connection",
+        description="Captures architectural or structural connectivity between components."
+    ),
 ]
 
 

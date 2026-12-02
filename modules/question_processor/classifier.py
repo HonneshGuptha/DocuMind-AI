@@ -171,6 +171,16 @@ class QuestionClassifier:
             ]
         ),
 
+        # 7b. Structural Connectivity Question
+        (
+            'connection',
+            [
+                re.compile(r'^what\s+(?:do|does|did)\s+(?P<entity>.+?)\s+(?:connect|link|bridge)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^what\s+(?:connects?|links?|bridges?)\s+(?P<entity>.+?)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^does\s+(?P<e1>.+?)\s+(?:connect|link|bridge)\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
+            ]
+        ),
+
         # 8. Identity Question (Evaluated before generic classification)
         (
             'identity',

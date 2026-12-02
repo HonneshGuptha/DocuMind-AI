@@ -1,0 +1,920 @@
+[
+  {
+    "id": 1,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "Mercury",
+        "is",
+        "smaller than Venus"
+      ]
+    ],
+    "answer": "Mercury is smaller than Venus.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-01.txt",
+        "source_sentence": "Mercury is smaller than Venus.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "fmt": "pdf",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "kelvin",
+        "is a",
+        "base unit"
+      ]
+    ],
+    "answer": "kelvin is a base unit.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-02.pdf",
+        "source_sentence": "The kelvin is a base unit.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "fmt": "docx",
+    "eligible": 0,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 1,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "gzip file",
+        "consists of",
+        "a series of members"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "This question format is not currently supported by DocuMind AI.",
+    "status": "unsupported",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 4,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 1,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "cedar station",
+        "produces without mains power",
+        "steam"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "I could not find sufficient information in the knowledge base to answer this question.",
+    "status": "unknown",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 5,
+    "fmt": "pdf",
+    "eligible": 1,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 1,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "simulation",
+        "depicts",
+        "amber island bordering slate island"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "I could not find sufficient information in the knowledge base to answer this question.",
+    "status": "unknown",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 6,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "Cairn Shed",
+        "located in",
+        "North Basin"
+      ]
+    ],
+    "answer": "Cairn Shed is located in North Basin.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-06.docx",
+        "source_sentence": "Cairn Shed | located in | North Basin",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 2,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [
+      [
+        "neptune",
+        "orbits",
+        "sun beyond uranus"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "Neptune",
+        "is a",
+        "planet"
+      ]
+    ],
+    "answer": "Neptune is a planet.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-07.txt",
+        "source_sentence": "Neptune is a planet.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "fmt": "pdf",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "footbridge",
+        "connects",
+        "Reed Bank and Moss Bank"
+      ]
+    ],
+    "answer": "footbridge connects Reed Bank and Moss Bank.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-08.pdf",
+        "source_sentence": "The footbridge connects Reed Bank and Moss Bank.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 2,
+    "predicted": 2,
+    "gold": 2,
+    "supported": 2,
+    "recovered": 2,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "Maud Hill",
+        "is a",
+        "geologist"
+      ],
+      [
+        "Enid Park",
+        "is a",
+        "geologist"
+      ]
+    ],
+    "answer": "I could not find sufficient information in the knowledge base to answer this question.",
+    "status": "unknown",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 10,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 2,
+    "predicted": 2,
+    "gold": 2,
+    "supported": 2,
+    "recovered": 2,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "Quartz Hall",
+        "located in",
+        "Wren Park"
+      ],
+      [
+        "Wren Park",
+        "located in",
+        "Alder Ward"
+      ]
+    ],
+    "answer": "Yes, Quartz Hall is located in Alder Ward.",
+    "status": "answered",
+    "rules": [
+      "R2"
+    ],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-10.txt",
+        "source_sentence": "Quartz Hall is located in Wren Park.",
+        "fact_id": 1
+      },
+      {
+        "document_id": 1,
+        "filename": "study-10.txt",
+        "source_sentence": "Wren Park is located in Alder Ward.",
+        "fact_id": 2
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "fmt": "pdf",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "Blue Kiln",
+        "produces",
+        "glass"
+      ]
+    ],
+    "answer": "Blue Kiln produces glass.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-11.pdf",
+        "source_sentence": "Near the quay, Blue Kiln produces glass.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "ampere",
+        "is a",
+        "unit of electric current"
+      ]
+    ],
+    "answer": "ampere is an unit of electric current.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-12.docx",
+        "source_sentence": "The ampere is a unit of electric current.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 0,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "I could not find sufficient information in the knowledge base to answer this question.",
+    "status": "unknown",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 14,
+    "fmt": "pdf",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "atlas",
+        "written by",
+        "Lucy Marsh"
+      ]
+    ],
+    "answer": "atlas was written by Lucy Marsh.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-14.pdf",
+        "source_sentence": "The atlas was written by Lucy Marsh.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 0,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "I could not find sufficient information in the knowledge base to answer this question.",
+    "status": "unknown",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 16,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 1,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "meadow works",
+        "conditionally produces",
+        "chalk"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "I could not find sufficient information in the knowledge base to answer this question.",
+    "status": "unknown",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 17,
+    "fmt": "pdf",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "Jupiter",
+        "is",
+        "larger than Saturn"
+      ]
+    ],
+    "answer": "Jupiter is larger than Saturn.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-17.pdf",
+        "source_sentence": "Jupiter is larger than Saturn.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "Blair Mere",
+        "borders",
+        "Holm Fen"
+      ]
+    ],
+    "answer": "Yes, Holm Fen borders Blair Mere.",
+    "status": "answered",
+    "rules": [
+      "R4"
+    ],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-18.docx",
+        "source_sentence": "Blair Mere borders Holm Fen.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "fmt": "txt",
+    "eligible": 0,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 1,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "basalt sample",
+        "cooled",
+        "overnight"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "This question format is not currently supported by DocuMind AI.",
+    "status": "unsupported",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 20,
+    "fmt": "pdf",
+    "eligible": 1,
+    "tp": 2,
+    "predicted": 2,
+    "gold": 2,
+    "supported": 2,
+    "recovered": 2,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "Mica Yard",
+        "produces",
+        "tiles"
+      ],
+      [
+        "Mica Yard",
+        "produces",
+        "bricks"
+      ]
+    ],
+    "answer": "Mica Yard produces: tiles, bricks.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-20.pdf",
+        "source_sentence": "Mica Yard produces tiles and bricks.",
+        "fact_id": 1
+      },
+      {
+        "document_id": 1,
+        "filename": "study-20.pdf",
+        "source_sentence": "Mica Yard produces tiles and bricks.",
+        "fact_id": 2
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "Larchport",
+        "capital of",
+        "East Fell"
+      ]
+    ],
+    "answer": "The capital of East Fell is Larchport.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-21.docx",
+        "source_sentence": "Under the final charter, Larchport is the capital of East Fell.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 1,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "memorandum",
+        "suggests",
+        "copper reach produces lime"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "I could not find sufficient information in the knowledge base to answer this question.",
+    "status": "unknown",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 23,
+    "fmt": "pdf",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": false,
+    "grounded": true,
+    "facts": [
+      [
+        "West Granary",
+        "part of",
+        "Amber Court"
+      ]
+    ],
+    "answer": "This question format is not currently supported by DocuMind AI.",
+    "status": "unsupported",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 24,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "Iris Furnace",
+        "produces",
+        "enamel"
+      ]
+    ],
+    "answer": "Iris Furnace produces enamel.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-24.docx",
+        "source_sentence": "Iris Furnace | produces | enamel",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "kilogram",
+        "is a",
+        "unit of mass"
+      ]
+    ],
+    "answer": "kilogram is an unit of mass.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-25.txt",
+        "source_sentence": "A kilogram is a unit of mass.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "fmt": "pdf",
+    "eligible": 1,
+    "tp": 1,
+    "predicted": 1,
+    "gold": 1,
+    "supported": 1,
+    "recovered": 1,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "Oriole House",
+        "founded in",
+        "1912"
+      ]
+    ],
+    "answer": "Oriole House was founded in 1912.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-26.pdf",
+        "source_sentence": "Oriole House was founded in 1912.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "fmt": "docx",
+    "eligible": 1,
+    "tp": 2,
+    "predicted": 2,
+    "gold": 2,
+    "supported": 2,
+    "recovered": 2,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "Nell Grey",
+        "works at",
+        "Beck Archive"
+      ],
+      [
+        "Tom Rill",
+        "lives in",
+        "Brown Cove"
+      ]
+    ],
+    "answer": "Nell Grey works at Beck Archive.",
+    "status": "answered",
+    "rules": [],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-27.docx",
+        "source_sentence": "Nell Grey works at Beck Archive.",
+        "fact_id": 1
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "fmt": "txt",
+    "eligible": 1,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 0,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "I could not find sufficient information in the knowledge base to answer this question.",
+    "status": "unknown",
+    "rules": [],
+    "sources": []
+  },
+  {
+    "id": 29,
+    "fmt": "pdf",
+    "eligible": 1,
+    "tp": 2,
+    "predicted": 2,
+    "gold": 2,
+    "supported": 2,
+    "recovered": 2,
+    "extra": [],
+    "missing": [],
+    "qa": true,
+    "grounded": true,
+    "facts": [
+      [
+        "Briar Wharf",
+        "located in",
+        "Combe"
+      ],
+      [
+        "Combe",
+        "located in",
+        "Vale County"
+      ]
+    ],
+    "answer": "Yes, Briar Wharf is located in Vale County.",
+    "status": "answered",
+    "rules": [
+      "R2"
+    ],
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "study-29.pdf",
+        "source_sentence": "Briar Wharf is located in Combe.",
+        "fact_id": 1
+      },
+      {
+        "document_id": 1,
+        "filename": "study-29.pdf",
+        "source_sentence": "Combe is located in Vale County.",
+        "fact_id": 2
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "fmt": "docx",
+    "eligible": 0,
+    "tp": 0,
+    "predicted": 0,
+    "gold": 2,
+    "supported": 0,
+    "recovered": 0,
+    "extra": [],
+    "missing": [
+      [
+        "header",
+        "contains",
+        "modification time"
+      ],
+      [
+        "zero value",
+        "indicates",
+        "unavailable time stamp"
+      ]
+    ],
+    "qa": true,
+    "grounded": true,
+    "facts": [],
+    "answer": "This question format is not currently supported by DocuMind AI.",
+    "status": "unsupported",
+    "rules": [],
+    "sources": []
+  }
+]
