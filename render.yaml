@@ -3,6 +3,17 @@ services:
     name: documind-ai
     env: python
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
-    plan: free
-    autoDeploy: true
+    startCommand: gunicorn --workers 1 --threads 1 --bind 0.0.0.0:$PORT app:app
+    plan: starter
+    disk:
+      name: documind-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DOCUMIND_DATA_DIR
+        value: /var/data
+      - key: DOCUMIND_OWNER_PASSWORD
+        generateValue: true
+      - key: SECRET_KEY
+        generateValue: true
+    autoDeploy: false

@@ -1,0 +1,1277 @@
+[
+  {
+    "document": "challenge-01.txt",
+    "upload": "success",
+    "expected": [
+      [
+        "line",
+        "is",
+        "breadthless length"
+      ]
+    ],
+    "actual": [],
+    "question": "What is a line?",
+    "status": "answered",
+    "values": "breadthless length",
+    "evidence": "1",
+    "response": {
+      "status": "success",
+      "question": "What is a line?",
+      "answer_status": "unknown",
+      "answer_type": "none",
+      "answer_text": "I could not find sufficient information in the knowledge base to answer this question.",
+      "confidence": "none",
+      "explanation": "Explanation: Knowledge Base Insufficiency.\n- Status: No matching ground facts or valid deductive inference chains were found for \"What is a line?\".\n- Open-World Assumption (OWA): The knowledge base represents an incomplete record of world knowledge. The system reports 'unknown' rather than hallucinating an answer.\n- Supporting Evidence: 0 facts matched; 0 inference rules fired.",
+      "supporting_fact_ids": [],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [],
+      "sources": [],
+      "query_info": {
+        "category": "classification",
+        "expected_answer_field": "object",
+        "subject": "line",
+        "predicate": "is a",
+        "object": null,
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 56.29
+    }
+  },
+  {
+    "document": "challenge-02.pdf",
+    "upload": "success",
+    "expected": [
+      [
+        "Cinder Quay",
+        "capital of",
+        "Grey Sound"
+      ]
+    ],
+    "actual": [],
+    "question": "What is the capital of Grey Sound?",
+    "status": "answered",
+    "values": "Cinder Quay",
+    "evidence": "1",
+    "response": {
+      "status": "success",
+      "question": "What is the capital of Grey Sound?",
+      "answer_status": "unknown",
+      "answer_type": "none",
+      "answer_text": "I could not find sufficient information in the knowledge base to answer this question.",
+      "confidence": "none",
+      "explanation": "Explanation: Knowledge Base Insufficiency.\n- Status: No matching ground facts or valid deductive inference chains were found for \"What is the capital of Grey Sound?\".\n- Open-World Assumption (OWA): The knowledge base represents an incomplete record of world knowledge. The system reports 'unknown' rather than hallucinating an answer.\n- Supporting Evidence: 0 facts matched; 0 inference rules fired.",
+      "supporting_fact_ids": [],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [],
+      "sources": [],
+      "query_info": {
+        "category": "capital",
+        "expected_answer_field": "subject",
+        "subject": null,
+        "predicate": "capital of",
+        "object": "Grey Sound",
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 29.09
+    }
+  },
+  {
+    "document": "challenge-03.docx",
+    "upload": "success",
+    "expected": [
+      [
+        "Morrow Press",
+        "produces",
+        "ink"
+      ],
+      [
+        "Morrow Press",
+        "produces",
+        "paper"
+      ]
+    ],
+    "actual": [
+      [
+        "Morrow Press",
+        "produces",
+        "ink"
+      ],
+      [
+        "Morrow Press",
+        "produces",
+        "paper"
+      ]
+    ],
+    "question": "What does Morrow Press produce?",
+    "status": "answered",
+    "values": "ink+paper",
+    "evidence": "1",
+    "response": {
+      "status": "success",
+      "question": "What does Morrow Press produce?",
+      "answer_status": "answered",
+      "answer_type": "direct",
+      "answer_text": "Morrow Press produces: ink, paper.",
+      "confidence": "verified",
+      "explanation": "Explanation: Direct Factual Retrieval.\n- Question: \"What does Morrow Press produce?\"\n- Answer: \"Morrow Press produces: ink, paper.\"\n- Method: Direct lookup from the Knowledge Base without deductive rule execution.\n- Multiple Evidence Records (2 ground facts):\n  1. Fact #1: (Morrow Press, produces, ink)\n  2. Fact #2: (Morrow Press, produces, paper)\n- Source Provenance:\n  - Document #1 (challenge-03.docx): \"Morrow Press produces ink and paper.\" (Fact #1)\n  - Document #1 (challenge-03.docx): \"Morrow Press produces ink and paper.\" (Fact #2)",
+      "supporting_fact_ids": [
+        1,
+        2
+      ],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [
+        {
+          "fact_id": 1,
+          "document_id": 1,
+          "filename": "challenge-03.docx",
+          "subject": "Morrow Press",
+          "predicate": "produces",
+          "object": "ink",
+          "source_sentence": "Morrow Press produces ink and paper.",
+          "sentence_index": 0
+        },
+        {
+          "fact_id": 2,
+          "document_id": 1,
+          "filename": "challenge-03.docx",
+          "subject": "Morrow Press",
+          "predicate": "produces",
+          "object": "paper",
+          "source_sentence": "Morrow Press produces ink and paper.",
+          "sentence_index": 0
+        }
+      ],
+      "sources": [
+        {
+          "document_id": 1,
+          "filename": "challenge-03.docx",
+          "source_sentence": "Morrow Press produces ink and paper.",
+          "fact_id": 1
+        },
+        {
+          "document_id": 1,
+          "filename": "challenge-03.docx",
+          "source_sentence": "Morrow Press produces ink and paper.",
+          "fact_id": 2
+        }
+      ],
+      "query_info": {
+        "category": "production",
+        "expected_answer_field": "object",
+        "subject": "Morrow Press",
+        "predicate": "produces",
+        "object": null,
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 47.98
+    }
+  },
+  {
+    "document": "challenge-04.txt",
+    "upload": "success",
+    "expected": [],
+    "actual": [],
+    "question": "Where is Bracken located?",
+    "status": "unknown",
+    "values": "",
+    "evidence": "",
+    "response": {
+      "status": "success",
+      "question": "Where is Bracken located?",
+      "answer_status": "unknown",
+      "answer_type": "none",
+      "answer_text": "I could not find sufficient information in the knowledge base to answer this question.",
+      "confidence": "none",
+      "explanation": "Explanation: Knowledge Base Insufficiency.\n- Status: No matching ground facts or valid deductive inference chains were found for \"Where is Bracken located?\".\n- Open-World Assumption (OWA): The knowledge base represents an incomplete record of world knowledge. The system reports 'unknown' rather than hallucinating an answer.\n- Supporting Evidence: 0 facts matched; 0 inference rules fired.",
+      "supporting_fact_ids": [],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [],
+      "sources": [],
+      "query_info": {
+        "category": "location",
+        "expected_answer_field": "object",
+        "subject": "Bracken",
+        "predicate": "located in",
+        "object": null,
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 54.19
+    }
+  },
+  {
+    "document": "challenge-05.pdf",
+    "upload": "success",
+    "expected": [],
+    "actual": [],
+    "question": "What does Bell Pool produce?",
+    "status": "unknown",
+    "values": "",
+    "evidence": "",
+    "response": {
+      "status": "success",
+      "question": "What does Bell Pool produce?",
+      "answer_status": "unknown",
+      "answer_type": "none",
+      "answer_text": "I could not find sufficient information in the knowledge base to answer this question.",
+      "confidence": "none",
+      "explanation": "Explanation: Knowledge Base Insufficiency.\n- Status: No matching ground facts or valid deductive inference chains were found for \"What does Bell Pool produce?\".\n- Open-World Assumption (OWA): The knowledge base represents an incomplete record of world knowledge. The system reports 'unknown' rather than hallucinating an answer.\n- Supporting Evidence: 0 facts matched; 0 inference rules fired.",
+      "supporting_fact_ids": [],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [],
+      "sources": [],
+      "query_info": {
+        "category": "production",
+        "expected_answer_field": "object",
+        "subject": "Bell Pool",
+        "predicate": "produces",
+        "object": null,
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 42.78
+    }
+  },
+  {
+    "document": "challenge-06.docx",
+    "upload": "success",
+    "expected": [
+      [
+        "Flint Archive",
+        "located in",
+        "Westport"
+      ]
+    ],
+    "actual": [
+      [
+        "Flint Archive",
+        "located in",
+        "Westport"
+      ]
+    ],
+    "question": "Where is Flint Archive located?",
+    "status": "answered",
+    "values": "Westport",
+    "evidence": "1",
+    "response": {
+      "status": "success",
+      "question": "Where is Flint Archive located?",
+      "answer_status": "answered",
+      "answer_type": "direct",
+      "answer_text": "Flint Archive is located in Westport.",
+      "confidence": "verified",
+      "explanation": "Explanation: Direct Factual Retrieval.\n- Question: \"Where is Flint Archive located?\"\n- Answer: \"Flint Archive is located in Westport.\"\n- Method: Direct lookup from the Knowledge Base without deductive rule execution.\n- Supporting Ground Fact: Fact #1 (Flint Archive, located in, Westport)\n- Source Provenance:\n  - Document #1 (challenge-06.docx): \"Flint Archive | located in | Westport\" (Fact #1)",
+      "supporting_fact_ids": [
+        1
+      ],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [
+        {
+          "fact_id": 1,
+          "document_id": 1,
+          "filename": "challenge-06.docx",
+          "subject": "Flint Archive",
+          "predicate": "located in",
+          "object": "Westport",
+          "source_sentence": "Flint Archive | located in | Westport",
+          "sentence_index": 1
+        }
+      ],
+      "sources": [
+        {
+          "document_id": 1,
+          "filename": "challenge-06.docx",
+          "source_sentence": "Flint Archive | located in | Westport",
+          "fact_id": 1
+        }
+      ],
+      "query_info": {
+        "category": "location",
+        "expected_answer_field": "object",
+        "subject": "Flint Archive",
+        "predicate": "located in",
+        "object": null,
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 53.78
+    }
+  },
+  {
+    "document": "challenge-07.txt",
+    "upload": "success",
+    "expected": [
+      [
+        "Iris Vale",
+        "works at",
+        "Fen College"
+      ],
+      [
+        "Vera Moss",
+        "works at",
+        "Pine College"
+      ]
+    ],
+    "actual": [
+      [
+        "Iris Vale",
+        "works at",
+        "Fen College"
+      ],
+      [
+        "Vera Moss",
+        "works at",
+        "Pine College"
+      ]
+    ],
+    "question": "Where does Vera Moss work?",
+    "status": "answered",
+    "values": "Pine College",
+    "evidence": "2",
+    "response": {
+      "status": "success",
+      "question": "Where does Vera Moss work?",
+      "answer_status": "answered",
+      "answer_type": "direct",
+      "answer_text": "Vera Moss works at Pine College.",
+      "confidence": "verified",
+      "explanation": "Explanation: Direct Factual Retrieval.\n- Question: \"Where does Vera Moss work?\"\n- Answer: \"Vera Moss works at Pine College.\"\n- Method: Direct lookup from the Knowledge Base without deductive rule execution.\n- Supporting Ground Fact: Fact #2 (Vera Moss, works at, Pine College)\n- Source Provenance:\n  - Document #1 (challenge-07.txt): \"Vera Moss works at Pine College.\" (Fact #2)",
+      "supporting_fact_ids": [
+        2
+      ],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [
+        {
+          "fact_id": 2,
+          "document_id": 1,
+          "filename": "challenge-07.txt",
+          "subject": "Vera Moss",
+          "predicate": "works at",
+          "object": "Pine College",
+          "source_sentence": "Vera Moss works at Pine College.",
+          "sentence_index": 1
+        }
+      ],
+      "sources": [
+        {
+          "document_id": 1,
+          "filename": "challenge-07.txt",
+          "source_sentence": "Vera Moss works at Pine College.",
+          "fact_id": 2
+        }
+      ],
+      "query_info": {
+        "category": "employment",
+        "expected_answer_field": "object",
+        "subject": "Vera Moss",
+        "predicate": "works at",
+        "object": null,
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 113.9
+    }
+  },
+  {
+    "document": "challenge-08.pdf",
+    "upload": "success",
+    "expected": [
+      [
+        "Copperfield",
+        "borders",
+        "Alderwick"
+      ]
+    ],
+    "actual": [
+      [
+        "Copperfield",
+        "borders",
+        "Alderwick"
+      ]
+    ],
+    "question": "Does Alderwick border Copperfield?",
+    "status": "answered",
+    "values": "yes",
+    "evidence": "1",
+    "response": {
+      "status": "success",
+      "question": "Does Alderwick border Copperfield?",
+      "answer_status": "answered",
+      "answer_type": "inferred",
+      "answer_text": "Yes, Alderwick borders Copperfield.",
+      "confidence": "deduced",
+      "explanation": "Explanation: Symbolic Deductive Inference.\n- Question: \"Does Alderwick border Copperfield?\"\n- Answer: \"Yes, Alderwick borders Copperfield.\"\n- Method: Multi-hop symbolic reasoning using deductive production rules.\n- Logic Mode: Boolean proposition deductively proven from verified premises.\n- Applied Inference Rule(s):\n  - Rule R4 (Border Symmetry Rule): If entity X borders entity Y, then Y borders X (geographic adjacency is symmetric).\n- Step-by-Step Reasoning Chain:\n  Step 1: Applied Rule DIRECT_LOOKUP (DIRECT_LOOKUP) using premise fact(s) [1] -> Derived Fact #1: (Copperfield, borders, Alderwick).\n  Step 2: Applied Rule R4 (Border Symmetry Rule) using premise fact(s) [1] -> Derived Fact #proof_Alderwick_borders_Copperfield: (Alderwick, borders, Copperfield).\n- Ground Premise Fact IDs: [1]\n- Source Provenance:\n  - Document #1 (challenge-08.pdf): \"Copperfield borders Alderwick.\" (Fact #1)",
+      "supporting_fact_ids": [
+        1
+      ],
+      "applied_rule_ids": [
+        "R4"
+      ],
+      "applied_rule_names": [
+        "Border Symmetry Rule"
+      ],
+      "supporting_facts": [
+        {
+          "fact_id": 1,
+          "document_id": 1,
+          "filename": "challenge-08.pdf",
+          "subject": "Copperfield",
+          "predicate": "borders",
+          "object": "Alderwick",
+          "source_sentence": "Copperfield borders Alderwick.",
+          "sentence_index": 0
+        }
+      ],
+      "sources": [
+        {
+          "document_id": 1,
+          "filename": "challenge-08.pdf",
+          "source_sentence": "Copperfield borders Alderwick.",
+          "fact_id": 1
+        }
+      ],
+      "query_info": {
+        "category": "border",
+        "expected_answer_field": "boolean",
+        "subject": "Alderwick",
+        "predicate": "borders",
+        "object": "Copperfield",
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 86.13
+    }
+  },
+  {
+    "document": "challenge-09.docx",
+    "upload": "success",
+    "expected": [],
+    "actual": [],
+    "question": "What is the capital of Wickland?",
+    "status": "unknown",
+    "values": "",
+    "evidence": "",
+    "response": {
+      "status": "success",
+      "question": "What is the capital of Wickland?",
+      "answer_status": "unknown",
+      "answer_type": "none",
+      "answer_text": "I could not find sufficient information in the knowledge base to answer this question.",
+      "confidence": "none",
+      "explanation": "Explanation: Knowledge Base Insufficiency.\n- Status: No matching ground facts or valid deductive inference chains were found for \"What is the capital of Wickland?\".\n- Open-World Assumption (OWA): The knowledge base represents an incomplete record of world knowledge. The system reports 'unknown' rather than hallucinating an answer.\n- Supporting Evidence: 0 facts matched; 0 inference rules fired.",
+      "supporting_fact_ids": [],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [],
+      "sources": [],
+      "query_info": {
+        "category": "capital",
+        "expected_answer_field": "subject",
+        "subject": null,
+        "predicate": "capital of",
+        "object": "Wickland",
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 38.73
+    }
+  },
+  {
+    "document": "challenge-10.txt",
+    "upload": "success",
+    "expected": [
+      [
+        "survey",
+        "measured",
+        "a drop of four metres"
+      ]
+    ],
+    "actual": [],
+    "question": "Why did the water level fall?",
+    "status": "unsupported",
+    "values": "",
+    "evidence": "",
+    "response": {
+      "status": "success",
+      "question": "Why did the water level fall?",
+      "answer_status": "unsupported",
+      "answer_type": "none",
+      "answer_text": "This question format is not currently supported by DocuMind AI.",
+      "confidence": "none",
+      "explanation": "Explanation: Unsupported Question Format.\n- Status: The question could not be processed because its syntactic structure or relation type is not supported by DocuMind AI's deterministic factual grammar.\n- Parser Note: Question pattern is unsupported or unrecognized.\n- Preserved Query: \"Why did the water level fall?\"\n- Supported Relation Categories: Capital, Location, Establishment, Creator/Author, Part-Whole, Border/Adjacency, Production, Identity, and Classification.\n- Integrity Guarantee: In compliance with classical symbolic AI constraints, no answer, rule, or source citation has been fabricated.",
+      "supporting_fact_ids": [],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [],
+      "sources": [],
+      "query_info": {
+        "category": "unsupported",
+        "expected_answer_field": "object",
+        "subject": null,
+        "predicate": null,
+        "object": null,
+        "parsing_status": "unsupported"
+      },
+      "execution_time_ms": 0.19
+    }
+  },
+  {
+    "document": "challenge-11.pdf",
+    "upload": "success",
+    "expected": [
+      [
+        "Oriel",
+        "part of",
+        "Finch"
+      ],
+      [
+        "Finch",
+        "part of",
+        "Oriel"
+      ]
+    ],
+    "actual": [
+      [
+        "Oriel",
+        "part of",
+        "Finch"
+      ],
+      [
+        "Finch",
+        "part of",
+        "Oriel"
+      ]
+    ],
+    "question": "Is Oriel located in Ashland?",
+    "status": "unknown",
+    "values": "",
+    "evidence": "",
+    "response": {
+      "status": "success",
+      "question": "Is Oriel located in Ashland?",
+      "answer_status": "unknown",
+      "answer_type": "none",
+      "answer_text": "I could not find sufficient information in the knowledge base to answer this question.",
+      "confidence": "none",
+      "explanation": "Explanation: Knowledge Base Insufficiency.\n- Status: No matching ground facts or valid deductive inference chains were found for \"Is Oriel located in Ashland?\".\n- Query Type: Boolean Verification.\n- Open-World Assumption (OWA): In classical logic, the absence of proof is not proof of negation. The system does not assume 'No' simply because the assertion is unrecorded.\n- Conclusion: The queried relationship is neither proven nor disproven; it is unrecorded in the knowledge base.",
+      "supporting_fact_ids": [],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [],
+      "sources": [],
+      "query_info": {
+        "category": "location",
+        "expected_answer_field": "boolean",
+        "subject": "Oriel",
+        "predicate": "located in",
+        "object": "Ashland",
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 85.75
+    }
+  },
+  {
+    "document": "challenge-12.docx",
+    "upload": "success",
+    "expected": [
+      [
+        "Willow",
+        "located in",
+        "Larch"
+      ],
+      [
+        "Larch",
+        "located in",
+        "Kestrel"
+      ]
+    ],
+    "actual": [
+      [
+        "Willow",
+        "located in",
+        "Larch"
+      ],
+      [
+        "Larch",
+        "located in",
+        "Kestrel"
+      ]
+    ],
+    "question": "Is Willow located in Kestrel?",
+    "status": "answered",
+    "values": "yes",
+    "evidence": "2+3",
+    "response": {
+      "status": "success",
+      "question": "Is Willow located in Kestrel?",
+      "answer_status": "answered",
+      "answer_type": "inferred",
+      "answer_text": "Yes, Willow is located in Kestrel.",
+      "confidence": "deduced",
+      "explanation": "Explanation: Symbolic Deductive Inference.\n- Question: \"Is Willow located in Kestrel?\"\n- Answer: \"Yes, Willow is located in Kestrel.\"\n- Method: Multi-hop symbolic reasoning using deductive production rules.\n- Logic Mode: Boolean proposition deductively proven from verified premises.\n- Applied Inference Rule(s):\n  - Rule R2 (Location Transitivity Rule): If entity X is located in region Y, and Y is located in region Z, then X is located in Z.\n- Step-by-Step Reasoning Chain:\n  Step 1: Applied Rule DIRECT_LOOKUP (DIRECT_LOOKUP) using premise fact(s) [1] -> Derived Fact #1: (Willow, located in, Larch).\n  Step 2: Applied Rule DIRECT_LOOKUP (DIRECT_LOOKUP) using premise fact(s) [2] -> Derived Fact #2: (Larch, located in, Kestrel).\n  Step 3: Applied Rule R2 (Location Transitivity Rule) using premise fact(s) [1, 2] -> Derived Fact #proof_Willow_located in_Kestrel: (Willow, located in, Kestrel).\n- Ground Premise Fact IDs: [1, 2]\n- Source Provenance:\n  - Document #1 (challenge-12.docx): \"Willow is located in Larch.\" (Fact #1)\n  - Document #1 (challenge-12.docx): \"Larch is located in Kestrel.\" (Fact #2)",
+      "supporting_fact_ids": [
+        1,
+        2
+      ],
+      "applied_rule_ids": [
+        "R2"
+      ],
+      "applied_rule_names": [
+        "Location Transitivity Rule"
+      ],
+      "supporting_facts": [
+        {
+          "fact_id": 1,
+          "document_id": 1,
+          "filename": "challenge-12.docx",
+          "subject": "Willow",
+          "predicate": "located in",
+          "object": "Larch",
+          "source_sentence": "Willow is located in Larch.",
+          "sentence_index": 1
+        },
+        {
+          "fact_id": 2,
+          "document_id": 1,
+          "filename": "challenge-12.docx",
+          "subject": "Larch",
+          "predicate": "located in",
+          "object": "Kestrel",
+          "source_sentence": "Larch is located in Kestrel.",
+          "sentence_index": 2
+        }
+      ],
+      "sources": [
+        {
+          "document_id": 1,
+          "filename": "challenge-12.docx",
+          "source_sentence": "Willow is located in Larch.",
+          "fact_id": 1
+        },
+        {
+          "document_id": 1,
+          "filename": "challenge-12.docx",
+          "source_sentence": "Larch is located in Kestrel.",
+          "fact_id": 2
+        }
+      ],
+      "query_info": {
+        "category": "location",
+        "expected_answer_field": "boolean",
+        "subject": "Willow",
+        "predicate": "located in",
+        "object": "Kestrel",
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 137.51
+    }
+  },
+  {
+    "document": "challenge-13.txt",
+    "upload": "success",
+    "expected": [
+      [
+        "Raven Mill",
+        "produces",
+        "linen"
+      ],
+      [
+        "Ochre Mill",
+        "produces",
+        "silk"
+      ]
+    ],
+    "actual": [
+      [
+        "Raven Mill",
+        "produces",
+        "linen"
+      ]
+    ],
+    "question": "What does Raven Mill produce?",
+    "status": "answered",
+    "values": "linen",
+    "evidence": "1",
+    "response": {
+      "status": "success",
+      "question": "What does Raven Mill produce?",
+      "answer_status": "answered",
+      "answer_type": "direct",
+      "answer_text": "Raven Mill produces linen.",
+      "confidence": "verified",
+      "explanation": "Explanation: Direct Factual Retrieval.\n- Question: \"What does Raven Mill produce?\"\n- Answer: \"Raven Mill produces linen.\"\n- Method: Direct lookup from the Knowledge Base without deductive rule execution.\n- Supporting Ground Fact: Fact #1 (Raven Mill, produces, linen)\n- Source Provenance:\n  - Document #1 (challenge-13.txt): \"Raven Mill produces linen.\" (Fact #1)",
+      "supporting_fact_ids": [
+        1
+      ],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [
+        {
+          "fact_id": 1,
+          "document_id": 1,
+          "filename": "challenge-13.txt",
+          "subject": "Raven Mill",
+          "predicate": "produces",
+          "object": "linen",
+          "source_sentence": "Raven Mill produces linen.",
+          "sentence_index": 0
+        }
+      ],
+      "sources": [
+        {
+          "document_id": 1,
+          "filename": "challenge-13.txt",
+          "source_sentence": "Raven Mill produces linen.",
+          "fact_id": 1
+        }
+      ],
+      "query_info": {
+        "category": "production",
+        "expected_answer_field": "object",
+        "subject": "Raven Mill",
+        "predicate": "produces",
+        "object": null,
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 86.42
+    }
+  },
+  {
+    "document": "challenge-14.pdf",
+    "upload": "success",
+    "expected": [],
+    "actual": [],
+    "question": "What does Fir Island produce?",
+    "status": "unknown",
+    "values": "",
+    "evidence": "",
+    "response": {
+      "status": "success",
+      "question": "What does Fir Island produce?",
+      "answer_status": "unknown",
+      "answer_type": "none",
+      "answer_text": "I could not find sufficient information in the knowledge base to answer this question.",
+      "confidence": "none",
+      "explanation": "Explanation: Knowledge Base Insufficiency.\n- Status: No matching ground facts or valid deductive inference chains were found for \"What does Fir Island produce?\".\n- Open-World Assumption (OWA): The knowledge base represents an incomplete record of world knowledge. The system reports 'unknown' rather than hallucinating an answer.\n- Supporting Evidence: 0 facts matched; 0 inference rules fired.",
+      "supporting_fact_ids": [],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [],
+      "sources": [],
+      "query_info": {
+        "category": "production",
+        "expected_answer_field": "object",
+        "subject": "Fir Island",
+        "predicate": "produces",
+        "object": null,
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 42.81
+    }
+  },
+  {
+    "document": "challenge-15.docx",
+    "upload": "success",
+    "expected": [
+      [
+        "June Bay",
+        "is a",
+        "harbour"
+      ],
+      [
+        "June Hill",
+        "is a",
+        "ridge"
+      ]
+    ],
+    "actual": [
+      [
+        "June Bay",
+        "is a",
+        "harbour"
+      ],
+      [
+        "June Hill",
+        "is a",
+        "ridge"
+      ]
+    ],
+    "question": "What is June Hill?",
+    "status": "answered",
+    "values": "ridge",
+    "evidence": "1",
+    "response": {
+      "status": "success",
+      "question": "What is June Hill?",
+      "answer_status": "answered",
+      "answer_type": "direct",
+      "answer_text": "June Hill is a ridge.",
+      "confidence": "verified",
+      "explanation": "Explanation: Direct Factual Retrieval.\n- Question: \"What is June Hill?\"\n- Answer: \"June Hill is a ridge.\"\n- Method: Direct lookup from the Knowledge Base without deductive rule execution.\n- Supporting Ground Fact: Fact #2 (June Hill, is a, ridge)\n- Source Provenance:\n  - Document #1 (challenge-15.docx): \"June Bay is a harbour, whereas June Hill is a ridge.\" (Fact #2)",
+      "supporting_fact_ids": [
+        2
+      ],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [
+        {
+          "fact_id": 2,
+          "document_id": 1,
+          "filename": "challenge-15.docx",
+          "subject": "June Hill",
+          "predicate": "is a",
+          "object": "ridge",
+          "source_sentence": "June Bay is a harbour, whereas June Hill is a ridge.",
+          "sentence_index": 0
+        }
+      ],
+      "sources": [
+        {
+          "document_id": 1,
+          "filename": "challenge-15.docx",
+          "source_sentence": "June Bay is a harbour, whereas June Hill is a ridge.",
+          "fact_id": 2
+        }
+      ],
+      "query_info": {
+        "category": "classification",
+        "expected_answer_field": "object",
+        "subject": "June Hill",
+        "predicate": "is a",
+        "object": null,
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 121.39
+    }
+  },
+  {
+    "document": "challenge-16.txt",
+    "upload": "success",
+    "expected": [],
+    "actual": [],
+    "question": "What is the capital of Thistle?",
+    "status": "unknown",
+    "values": "",
+    "evidence": "",
+    "response": {
+      "status": "success",
+      "question": "What is the capital of Thistle?",
+      "answer_status": "unknown",
+      "answer_type": "none",
+      "answer_text": "I could not find sufficient information in the knowledge base to answer this question.",
+      "confidence": "none",
+      "explanation": "Explanation: Knowledge Base Insufficiency.\n- Status: No matching ground facts or valid deductive inference chains were found for \"What is the capital of Thistle?\".\n- Open-World Assumption (OWA): The knowledge base represents an incomplete record of world knowledge. The system reports 'unknown' rather than hallucinating an answer.\n- Supporting Evidence: 0 facts matched; 0 inference rules fired.",
+      "supporting_fact_ids": [],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [],
+      "sources": [],
+      "query_info": {
+        "category": "capital",
+        "expected_answer_field": "subject",
+        "subject": null,
+        "predicate": "capital of",
+        "object": "Thistle",
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 69.79
+    }
+  },
+  {
+    "document": "challenge-17.pdf",
+    "upload": "success",
+    "expected": [
+      [
+        "membrane",
+        "admitted",
+        "water"
+      ],
+      [
+        "membrane",
+        "excluded",
+        "dye"
+      ]
+    ],
+    "actual": [],
+    "question": "Why did the membrane exclude dye?",
+    "status": "unsupported",
+    "values": "",
+    "evidence": "",
+    "response": {
+      "status": "success",
+      "question": "Why did the membrane exclude dye?",
+      "answer_status": "unsupported",
+      "answer_type": "none",
+      "answer_text": "This question format is not currently supported by DocuMind AI.",
+      "confidence": "none",
+      "explanation": "Explanation: Unsupported Question Format.\n- Status: The question could not be processed because its syntactic structure or relation type is not supported by DocuMind AI's deterministic factual grammar.\n- Parser Note: Question pattern is unsupported or unrecognized.\n- Preserved Query: \"Why did the membrane exclude dye?\"\n- Supported Relation Categories: Capital, Location, Establishment, Creator/Author, Part-Whole, Border/Adjacency, Production, Identity, and Classification.\n- Integrity Guarantee: In compliance with classical symbolic AI constraints, no answer, rule, or source citation has been fabricated.",
+      "supporting_fact_ids": [],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [],
+      "sources": [],
+      "query_info": {
+        "category": "unsupported",
+        "expected_answer_field": "object",
+        "subject": null,
+        "predicate": null,
+        "object": null,
+        "parsing_status": "unsupported"
+      },
+      "execution_time_ms": 0.33
+    }
+  },
+  {
+    "document": "challenge-18.docx",
+    "upload": "success",
+    "expected": [
+      [
+        "Lena Pike",
+        "lives in",
+        "Otter Bay"
+      ]
+    ],
+    "actual": [
+      [
+        "Lena Pike",
+        "lives in",
+        "Otter Bay"
+      ]
+    ],
+    "question": "Where does Lena Pike live?",
+    "status": "answered",
+    "values": "Otter Bay",
+    "evidence": "1",
+    "response": {
+      "status": "success",
+      "question": "Where does Lena Pike live?",
+      "answer_status": "answered",
+      "answer_type": "direct",
+      "answer_text": "Lena Pike lives in Otter Bay.",
+      "confidence": "verified",
+      "explanation": "Explanation: Direct Factual Retrieval.\n- Question: \"Where does Lena Pike live?\"\n- Answer: \"Lena Pike lives in Otter Bay.\"\n- Method: Direct lookup from the Knowledge Base without deductive rule execution.\n- Supporting Ground Fact: Fact #1 (Lena Pike, lives in, Otter Bay)\n- Source Provenance:\n  - Document #1 (challenge-18.docx): \"Lena Pike lives in Otter Bay.\" (Fact #1)",
+      "supporting_fact_ids": [
+        1
+      ],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [
+        {
+          "fact_id": 1,
+          "document_id": 1,
+          "filename": "challenge-18.docx",
+          "subject": "Lena Pike",
+          "predicate": "lives in",
+          "object": "Otter Bay",
+          "source_sentence": "Lena Pike lives in Otter Bay.",
+          "sentence_index": 0
+        }
+      ],
+      "sources": [
+        {
+          "document_id": 1,
+          "filename": "challenge-18.docx",
+          "source_sentence": "Lena Pike lives in Otter Bay.",
+          "fact_id": 1
+        }
+      ],
+      "query_info": {
+        "category": "residence",
+        "expected_answer_field": "object",
+        "subject": "Lena Pike",
+        "predicate": "lives in",
+        "object": null,
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 144.1
+    }
+  },
+  {
+    "document": "challenge-19.txt",
+    "upload": "success",
+    "expected": [
+      [
+        "Basalt",
+        "is a",
+        "rock"
+      ]
+    ],
+    "actual": [
+      [
+        "Basalt",
+        "is a",
+        "rock"
+      ]
+    ],
+    "question": "Where is Basalt located?",
+    "status": "unknown",
+    "values": "",
+    "evidence": "",
+    "response": {
+      "status": "success",
+      "question": "Where is Basalt located?",
+      "answer_status": "unknown",
+      "answer_type": "none",
+      "answer_text": "I could not find sufficient information in the knowledge base to answer this question.",
+      "confidence": "none",
+      "explanation": "Explanation: Knowledge Base Insufficiency.\n- Status: No matching ground facts or valid deductive inference chains were found for \"Where is Basalt located?\".\n- Open-World Assumption (OWA): The knowledge base represents an incomplete record of world knowledge. The system reports 'unknown' rather than hallucinating an answer.\n- Supporting Evidence: 0 facts matched; 0 inference rules fired.",
+      "supporting_fact_ids": [],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [],
+      "sources": [],
+      "query_info": {
+        "category": "location",
+        "expected_answer_field": "object",
+        "subject": "Basalt",
+        "predicate": "located in",
+        "object": null,
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 82.92
+    }
+  },
+  {
+    "document": "challenge-20.pdf",
+    "upload": "success",
+    "expected": [
+      [
+        "old map",
+        "names as capital of Elm",
+        "Sedge"
+      ],
+      [
+        "new map",
+        "names as capital of Elm",
+        "Rush"
+      ]
+    ],
+    "actual": [],
+    "question": "What is the capital of Elm?",
+    "status": "unknown",
+    "values": "",
+    "evidence": "",
+    "response": {
+      "status": "success",
+      "question": "What is the capital of Elm?",
+      "answer_status": "unknown",
+      "answer_type": "none",
+      "answer_text": "I could not find sufficient information in the knowledge base to answer this question.",
+      "confidence": "none",
+      "explanation": "Explanation: Knowledge Base Insufficiency.\n- Status: No matching ground facts or valid deductive inference chains were found for \"What is the capital of Elm?\".\n- Open-World Assumption (OWA): The knowledge base represents an incomplete record of world knowledge. The system reports 'unknown' rather than hallucinating an answer.\n- Supporting Evidence: 0 facts matched; 0 inference rules fired.",
+      "supporting_fact_ids": [],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [],
+      "sources": [],
+      "query_info": {
+        "category": "capital",
+        "expected_answer_field": "subject",
+        "subject": null,
+        "predicate": "capital of",
+        "object": "Elm",
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 69.76
+    }
+  },
+  {
+    "document": "challenge-21.txt",
+    "upload": "success",
+    "expected": [
+      [
+        "best performing models",
+        "connect",
+        "encoder and decoder through an attention mechanism"
+      ]
+    ],
+    "actual": [],
+    "question": "What do the best performing models connect?",
+    "status": "answered",
+    "values": "encoder+decoder",
+    "evidence": "1",
+    "response": {
+      "status": "success",
+      "question": "What do the best performing models connect?",
+      "answer_status": "unsupported",
+      "answer_type": "none",
+      "answer_text": "This question format is not currently supported by DocuMind AI.",
+      "confidence": "none",
+      "explanation": "Explanation: Unsupported Question Format.\n- Status: The question could not be processed because its syntactic structure or relation type is not supported by DocuMind AI's deterministic factual grammar.\n- Parser Note: Question pattern is unsupported or unrecognized.\n- Preserved Query: \"What do the best performing models connect?\"\n- Supported Relation Categories: Capital, Location, Establishment, Creator/Author, Part-Whole, Border/Adjacency, Production, Identity, and Classification.\n- Integrity Guarantee: In compliance with classical symbolic AI constraints, no answer, rule, or source citation has been fabricated.",
+      "supporting_fact_ids": [],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [],
+      "sources": [],
+      "query_info": {
+        "category": "unsupported",
+        "expected_answer_field": "object",
+        "subject": null,
+        "predicate": null,
+        "object": null,
+        "parsing_status": "unsupported"
+      },
+      "execution_time_ms": 0.34
+    }
+  },
+  {
+    "document": "challenge-22.docx",
+    "upload": "success",
+    "expected": [
+      [
+        "Tree boosting",
+        "is a",
+        "machine learning method"
+      ]
+    ],
+    "actual": [
+      [
+        "Tree boosting",
+        "is a",
+        "highly effective and widely used machine learning method"
+      ]
+    ],
+    "question": "What is tree boosting?",
+    "status": "answered",
+    "values": "machine learning method",
+    "evidence": "1",
+    "response": {
+      "status": "success",
+      "question": "What is tree boosting?",
+      "answer_status": "answered",
+      "answer_type": "direct",
+      "answer_text": "Tree boosting is a highly effective and widely used machine learning method.",
+      "confidence": "verified",
+      "explanation": "Explanation: Direct Factual Retrieval.\n- Question: \"What is tree boosting?\"\n- Answer: \"Tree boosting is a highly effective and widely used machine learning method.\"\n- Method: Direct lookup from the Knowledge Base without deductive rule execution.\n- Supporting Ground Fact: Fact #1 (Tree boosting, is a, highly effective and widely used machine learning method)\n- Source Provenance:\n  - Document #1 (challenge-22.docx): \"Tree boosting is a highly effective and widely used machine learning method.\" (Fact #1)",
+      "supporting_fact_ids": [
+        1
+      ],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [
+        {
+          "fact_id": 1,
+          "document_id": 1,
+          "filename": "challenge-22.docx",
+          "subject": "Tree boosting",
+          "predicate": "is a",
+          "object": "highly effective and widely used machine learning method",
+          "source_sentence": "Tree boosting is a highly effective and widely used machine learning method.",
+          "sentence_index": 0
+        }
+      ],
+      "sources": [
+        {
+          "document_id": 1,
+          "filename": "challenge-22.docx",
+          "source_sentence": "Tree boosting is a highly effective and widely used machine learning method.",
+          "fact_id": 1
+        }
+      ],
+      "query_info": {
+        "category": "classification",
+        "expected_answer_field": "object",
+        "subject": "tree boosting",
+        "predicate": "is a",
+        "object": null,
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 124.99
+    }
+  },
+  {
+    "document": "challenge-23.pdf",
+    "upload": "success",
+    "expected": [
+      [
+        "deeper neural networks",
+        "are",
+        "more difficult to train"
+      ]
+    ],
+    "actual": [],
+    "question": "What is more difficult to train?",
+    "status": "answered",
+    "values": "deeper neural networks",
+    "evidence": "1",
+    "response": {
+      "status": "success",
+      "question": "What is more difficult to train?",
+      "answer_status": "unknown",
+      "answer_type": "none",
+      "answer_text": "I could not find sufficient information in the knowledge base to answer this question.",
+      "confidence": "none",
+      "explanation": "Explanation: Knowledge Base Insufficiency.\n- Status: No matching ground facts or valid deductive inference chains were found for \"What is more difficult to train?\".\n- Open-World Assumption (OWA): The knowledge base represents an incomplete record of world knowledge. The system reports 'unknown' rather than hallucinating an answer.\n- Supporting Evidence: 0 facts matched; 0 inference rules fired.",
+      "supporting_fact_ids": [],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [],
+      "sources": [],
+      "query_info": {
+        "category": "classification",
+        "expected_answer_field": "object",
+        "subject": "more difficult to train",
+        "predicate": "is a",
+        "object": null,
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 92.06
+    }
+  },
+  {
+    "document": "challenge-24.txt",
+    "upload": "success",
+    "expected": [
+      [
+        "Nina Reed",
+        "is a",
+        "professor"
+      ],
+      [
+        "Maya West",
+        "is a",
+        "professor"
+      ]
+    ],
+    "actual": [
+      [
+        "Nina Reed",
+        "is a",
+        "professor"
+      ],
+      [
+        "Maya West",
+        "is a",
+        "professor"
+      ]
+    ],
+    "question": "Where does Maya West live?",
+    "status": "unknown",
+    "values": "",
+    "evidence": "",
+    "response": {
+      "status": "success",
+      "question": "Where does Maya West live?",
+      "answer_status": "unknown",
+      "answer_type": "none",
+      "answer_text": "I could not find sufficient information in the knowledge base to answer this question.",
+      "confidence": "none",
+      "explanation": "Explanation: Knowledge Base Insufficiency.\n- Status: No matching ground facts or valid deductive inference chains were found for \"Where does Maya West live?\".\n- Open-World Assumption (OWA): The knowledge base represents an incomplete record of world knowledge. The system reports 'unknown' rather than hallucinating an answer.\n- Supporting Evidence: 0 facts matched; 0 inference rules fired.",
+      "supporting_fact_ids": [],
+      "applied_rule_ids": [],
+      "applied_rule_names": [],
+      "supporting_facts": [],
+      "sources": [],
+      "query_info": {
+        "category": "residence",
+        "expected_answer_field": "object",
+        "subject": "Maya West",
+        "predicate": "lives in",
+        "object": null,
+        "parsing_status": "success"
+      },
+      "execution_time_ms": 118.26
+    }
+  }
+]

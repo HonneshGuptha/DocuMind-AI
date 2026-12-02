@@ -136,24 +136,31 @@ http://127.0.0.1:5000
 ```
 
 ### 7. Run Verification Tests
-To verify project initialization and configurations:
+To verify unit, integration, property/fuzz, and audit regression tests:
 ```bash
-python -m unittest discover tests
+.\venv\Scripts\python.exe -m pytest -v
+```
+To run the 149-document automated benchmark suite (TXT/DOCX/PDF across dev and independent holdout splits):
+```bash
+.\venv\Scripts\python.exe tests/corpus/run_corpus_benchmark.py --split both --tag verify
 ```
 
 ---
 
-## 📋 Architectural Subsystems Roadmap
+## 📋 Architectural Subsystems & Supported Capabilities
 
 1. **Document Processor (`modules/document_processor`):**
-   Reads uploaded PDFs, DOCXs, and TXTs, converting document pages into clean raw text streams while filtering encoding artifacts.
-2. **Knowledge Base (`modules/knowledge_base`):**
-   Parses raw text into structured `(subject, predicate, object)` triples, manages database schema, indexes entities, and stores fact relations.
+   Reads uploaded `.pdf` (via PyMuPDF embedded text streams), `.docx` (preserving reading order across paragraphs and tables via `python-docx`), and `.txt` files. Scanned image-only PDFs without embedded text are not OCR'd.
+2. **Knowledge Base & Deterministic Fact Extraction (`modules/knowledge_base`):**
+   - Normalizes wrapped lines, protects initials/abbreviations/decimals (`Dr. A. P. J. Abdul Kalam`, `99.4%`, `v1.05`), decomposes compound/appositives/relative/coordinate clauses, parses `Entity | Relation | Target` table rows, and skips negated or speculative statements cleanly with extraction diagnostics.
+   - Canonical predicates: `capital of`, `located in`, `is a city in`, `is a state in`, `is a country in`, `part of`, `borders`, `produces`, `established in`, `founded in`, `developed by` (passive and active), `has name`, `lives in`, `works at`, `studies at`, `belongs to`, `is a`, and `has`.
+   - Stores normalized facts and entities in SQLite3 (WAL mode, parameterized SQL queries).
 3. **Question Processor (`modules/question_processor`):**
-   Determines query type (fact retrieval, entity check, relationship query) through deterministic rules and regex token matching.
+   Deterministically classifies and parses WH-queries (`Who`, `What`, `Where`, `When`, `Which country/continent/state/city`) and boolean/passive verification queries (`Is X ...?`, `Does X ...?`, `Was X developed/founded ...?`, `Did X develop Y?`) across 9 supported categories using exact/canonical retrieval.
 4. **Reasoning Engine (`modules/reasoning_engine`):**
-   Applies logical rules (e.g., transitive, symmetric, inverse properties) to deduce implicit facts using forward and backward chaining.
-5. **Answer Generator (`modules/answer_generator`):**
-   Maps inferred and retrieved triples directly into user-friendly response templates.
+   - Canonical textbook rules `R1`–`R4` (`Capital Location`, `Location Transitivity`, `Part-Whole Transitivity`, `Border Symmetry`) plus extended symbolic rules `R5`–`R11` (`City/State/Country Location`, `City-State`/`State-Continent Location`, `Located-Capital Transitivity`, and `Possession Transitivity`).
+   - Bounded forward chaining (deductive closure) and two-pass goal-directed backward chaining with strict cycle termination under Open-World Assumption (unproven -> `unknown`).
+5. **Answer Generator & Explainability (`modules/answer_generator`, `modules/export_service.py`):**
+   Renders template-based answers, conflict reports, human-readable reasoning timelines, full proof explanations, JSON exports, and multi-page PyMuPDF PDF dossiers (`docs/audit/` contains the complete verification suite).
 6. **Evaluation (`modules/evaluation`):**
-   Tests query accuracy, precision, recall, and execution time across benchmark question-document pairs.
+   Built-in 21-case benchmark suite plus the 149-document / 1,294-fact / 844-QA validation harness in `tests/corpus/`.

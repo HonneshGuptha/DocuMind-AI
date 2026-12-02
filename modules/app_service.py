@@ -23,8 +23,9 @@ from werkzeug.utils import secure_filename
 from modules.document_processor import extract_document, DocumentContent
 from modules.knowledge_base.database import init_db
 from modules.knowledge_base.models import Fact as KBF, DocumentRecord
-from modules.knowledge_base.repository import KnowledgeBaseRepository
+from modules.knowledge_base.repository import KnowledgeBaseRepository, _FACT_SELECT_COLS
 from modules.knowledge_base.entity_registry import GLOBAL_ENTITY_REGISTRY
+from modules.knowledge_base.relationship_registry import GLOBAL_RELATIONSHIP_REGISTRY
 from modules.question_processor.classifier import QuestionClassifier
 from modules.question_processor.parser import QuestionParser
 from modules.question_processor.query_models import StructuredQuery, RetrievalResult
@@ -69,7 +70,7 @@ def normalize_filename(filename: Optional[str]) -> str:
     return name
 
 
-def entity_matches_scope(entity_name: str, scope: str, kb_facts: List[Any], entity_reg) -> bool:
+def entity_matches_scope(entity_name: str, scope: str, kb_facts: List[Any], entity_reg, _visited: Optional[set] = None) -> bool:
     """
     Deterministically check whether an entity matches a requested geographical scope
     (country, continent, state, city) using canonical registry types, standard ontology,
@@ -79,6 +80,12 @@ def entity_matches_scope(entity_name: str, scope: str, kb_facts: List[Any], enti
         return False
     norm = entity_reg.normalize_name(entity_name)
     scope = scope.lower().strip()
+    if _visited is None:
+        _visited = set()
+    state_key = (norm, scope)
+    if state_key in _visited:
+        return False
+    _visited = _visited | {state_key}
 
     # 1. Canonical entity registry lookup
     if norm in entity_reg._name_to_id:
@@ -89,7 +96,7 @@ def entity_matches_scope(entity_name: str, scope: str, kb_facts: List[Any], enti
 
     # 2. Standard geographic continents ontology
     if scope == 'continent':
-        if norm in {'asia', 'africa', 'europe', 'north america', 'south america', 'australia', 'antarctica'}:
+        if norm in {'asia', 'africa', 'europe', 'north america', 'south america', 'australia', 'antarctica', 'oceania'}:
             return True
 
     # 3. Dynamic relational deduction from knowledge base facts
@@ -113,6 +120,9 @@ def entity_matches_scope(entity_name: str, scope: str, kb_facts: List[Any], enti
             # "Y is a country in Z" -> Z is a Continent
             if f_p == 'is a country in' and f_o == norm_ent:
                 return True
+            # "Country located in Z" -> Z is a Continent
+            if f_p == 'located in' and f_o == norm_ent and entity_matches_scope(f.subject, 'country', kb_facts, entity_reg, _visited):
+                return True
             # "Z is a continent in W" -> Z is a Continent
             if f_p == 'is a continent in' and f_s == norm_ent:
                 return True
@@ -133,7 +143,7 @@ def entity_matches_scope(entity_name: str, scope: str, kb_facts: List[Any], enti
             # "X is a city in Y" -> X is a City
             if f_p == 'is a city in' and f_s == norm_ent:
                 return True
-            if f_p == 'is a' and f_s == norm_ent and f_o == 'city':
+            if f_p == 'is a' and f_s == norm_ent and f_o in ('city', 'capital city', 'coastal city'):
                 return True
 
     return False
@@ -184,8 +194,7 @@ class DocuMindService:
         conn = self.repo._get_connection()
         try:
             cursor = conn.execute(
-                "SELECT fact_id, document_id, subject, predicate, object, source_sentence, sentence_index "
-                "FROM facts WHERE fact_id = ?",
+                f"SELECT {_FACT_SELECT_COLS} FROM facts WHERE fact_id = ?",
                 (fact_id,)
             )
             row = cursor.fetchone()
@@ -385,9 +394,17 @@ class DocuMindService:
             }
 
         # 8. Extract Document Text via Module 1
+        def _cleanup_failed_upload():
+            try:
+                if os.path.exists(destination_path):
+                    os.remove(destination_path)
+            except Exception:
+                pass
+
         try:
             extracted = extract_document(destination_path)
         except Exception as e:
+            _cleanup_failed_upload()
             doc_id = self.repo.add_document(
                 filename=sanitized_name,
                 file_format=ext,
@@ -402,6 +419,7 @@ class DocuMindService:
 
         # 9. Handle extraction failures & scanned PDFs
         if extracted.status != 'success':
+            _cleanup_failed_upload()
             doc_id = self.repo.add_document(
                 filename=sanitized_name,
                 file_format=extracted.format or ext,
@@ -416,6 +434,7 @@ class DocuMindService:
 
         # Detect scanned/image-only PDF with zero text
         if extracted.format == 'pdf' and (not extracted.raw_text or not extracted.raw_text.strip()):
+            _cleanup_failed_upload()
             doc_id = self.repo.add_document(
                 filename=sanitized_name,
                 file_format='pdf',
@@ -429,6 +448,7 @@ class DocuMindService:
             }
 
         if not extracted.raw_text or not extracted.raw_text.strip():
+            _cleanup_failed_upload()
             doc_id = self.repo.add_document(
                 filename=sanitized_name,
                 file_format=extracted.format,
@@ -445,17 +465,37 @@ class DocuMindService:
         # Use clean sanitized filename in database records
         extracted.filename = sanitized_name
         doc_id, facts = self.repo.store_document_content(extracted)
+        diagnostics = dict(getattr(self.repo.fact_extractor, 'last_diagnostics', {}) or {})
         word_count = len(extracted.raw_text.split()) if extracted.raw_text else 0
+
+        warning_msg = None
+        total_sents = diagnostics.get('total_sentences', 0)
+        skipped_sents = diagnostics.get('skipped_sentences', 0)
+        if len(facts) == 0 and total_sents > 0:
+            warning_msg = (
+                f"No supported factual triples could be extracted from {total_sents} sentence(s). "
+                "Content may be outside the supported symbolic grammar, negated, or speculative."
+            )
+        elif total_sents > 0 and skipped_sents > 0:
+            warning_msg = (
+                f"{skipped_sents} of {total_sents} sentence(s) did not match supported factual patterns and were skipped."
+            )
+
+        msg = f"Successfully processed '{sanitized_name}' ({extracted.char_count} chars, {word_count} words). Extracted {len(facts)} knowledge facts."
+        if len(facts) == 0 and warning_msg:
+            msg = f"Processed '{sanitized_name}' ({extracted.char_count} chars, {word_count} words). Extracted 0 knowledge facts. {warning_msg}"
 
         return {
             'status': 'success',
-            'message': f"Successfully processed '{sanitized_name}' ({extracted.char_count} chars, {word_count} words). Extracted {len(facts)} knowledge facts.",
+            'message': msg,
+            'warning': warning_msg,
             'document_id': doc_id,
             'filename': sanitized_name,
             'file_format': extracted.format,
             'char_count': extracted.char_count,
             'word_count': word_count,
             'facts_extracted': len(facts),
+            'extraction_diagnostics': diagnostics,
             'extracted_facts': [
                 {
                     'fact_id': f.fact_id,
@@ -579,15 +619,10 @@ class DocuMindService:
         # Determine explicit geographical query scope (country / continent / state / city)
         orig_q = (query.original_question or "").lower()
         target_scope = None
-        if query.question_type in ('location', 'classification') or 'where' in orig_q or 'which' in orig_q:
-            if re.search(r'\bcountry\b', orig_q):
-                target_scope = 'country'
-            elif re.search(r'\bcontinent\b', orig_q):
-                target_scope = 'continent'
-            elif re.search(r'\bstate\b|\bprovince\b', orig_q):
-                target_scope = 'state'
-            elif re.search(r'\bcity\b', orig_q):
-                target_scope = 'city'
+        scope_match = re.search(r'\b(?:which|what)\s+(country|continent|state|province|city)\b', orig_q)
+        if scope_match:
+            sc = scope_match.group(1)
+            target_scope = 'state' if sc == 'province' else sc
 
         # If a specific geographical scope was explicitly requested, direct facts must satisfy it.
         # Otherwise, direct facts are deferred in favor of hierarchical deduction.
@@ -606,36 +641,48 @@ class DocuMindService:
         if query.expected_answer_field == 'boolean':
             # Boolean queries: verify if proposition holds directly or deduce via backward chaining
             if not direct_facts and eff_subject and query.predicate and query.object:
-                goal = (eff_subject, query.predicate, query.object)
                 wm = WorkingMemory()
                 wm.load_from_kb_facts(all_kb_facts)
-                proof = backward_chain(goal, wm, rules=get_all_rules(include_extended=True))
-                if proof.is_proven:
-                    reasoning_result = proof
+                subj_cands = list(GLOBAL_ENTITY_REGISTRY.get_all_aliases(eff_subject))
+                obj_cands = list(GLOBAL_ENTITY_REGISTRY.get_all_aliases(query.object))
+                for sc in subj_cands:
+                    for oc in obj_cands:
+                        goal = (sc, query.predicate, oc)
+                        proof = backward_chain(goal, wm, rules=get_all_rules(include_extended=True))
+                        if proof.is_proven:
+                            reasoning_result = proof
+                            break
+                    if reasoning_result:
+                        break
         elif len(direct_facts) == 0:
             # WH-questions: no direct facts found; discover derived conclusions via forward chaining
             # on an isolated temporary working memory
             temp_wm = WorkingMemory()
             temp_wm.load_from_kb_facts(all_kb_facts)
-            fc_res = forward_chain(temp_wm, rules=get_all_rules(include_extended=True))
+            fc_res = forward_chain(temp_wm, rules=get_all_rules(include_extended=True), max_iterations=12, max_facts=500)
 
-            # Find matching inferred facts matching the query constraints
+            # Find matching inferred facts strictly matching the query's requested predicate
             matching_inferred = []
+            query_pred_low = (query.predicate or '').strip().lower()
+            query_canon_pred = GLOBAL_RELATIONSHIP_REGISTRY.get_canonical_predicate(query_pred_low)
+            subj_aliases = {s.strip().lower() for s in GLOBAL_ENTITY_REGISTRY.get_all_aliases(eff_subject)} if eff_subject else set()
+            obj_aliases = {o.strip().lower() for o in GLOBAL_ENTITY_REGISTRY.get_all_aliases(query.object)} if query.object else set()
+
             for inf in fc_res.inferred_facts:
                 inf_s = inf.subject.strip().lower()
                 inf_p = inf.predicate.strip().lower()
+                inf_canon_p = GLOBAL_RELATIONSHIP_REGISTRY.get_canonical_predicate(inf_p)
                 inf_o = inf.object.strip().lower()
 
-                subj_match = False
-                if eff_subject:
-                    subj_match = (inf_s == eff_subject.strip().lower())
+                pred_match = (inf_p == query_pred_low or inf_canon_p == query_canon_pred)
+                if not pred_match:
+                    continue
 
                 if eff_subject and query.predicate:
-                    if subj_match and (inf_p == query.predicate.strip().lower() or inf_p == 'located in'):
+                    if inf_s in subj_aliases:
                         matching_inferred.append(inf)
                 elif query.predicate and query.object:
-                    if (inf_p == query.predicate.strip().lower() and
-                        inf_o == query.object.strip().lower()):
+                    if inf_o in obj_aliases:
                         matching_inferred.append(inf)
 
             goal: Optional[Tuple[str, str, str]] = None
@@ -648,11 +695,11 @@ class DocuMindService:
                         if entity_matches_scope(inf.object, target_scope, all_kb_facts, GLOBAL_ENTITY_REGISTRY):
                             selected_inf = inf
                             break
-
-                if not selected_inf:
+                else:
                     selected_inf = matching_inferred[0]
 
-                goal = (selected_inf.subject, selected_inf.predicate, selected_inf.object)
+                if selected_inf:
+                    goal = (selected_inf.subject, selected_inf.predicate, selected_inf.object)
 
             # If an inferred fact was discovered, prove it formally via backward chaining
             if goal:

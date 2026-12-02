@@ -11,6 +11,7 @@ verbatim raw extracted form for subsequent rule-based and symbolic parsing.
 
 import os
 import codecs
+import zipfile
 from dataclasses import dataclass, asdict
 from typing import Optional, Dict, Any
 from pathlib import Path
@@ -20,6 +21,9 @@ import docx  # python-docx
 
 
 SUPPORTED_EXTENSIONS = {'.pdf', '.docx', '.txt'}
+MAX_PDF_PAGES = 1000
+MAX_EXTRACTED_CHARS = 4_000_000
+MAX_DOCX_EXPANDED_BYTES = 64 * 1024 * 1024
 
 
 @dataclass
@@ -65,6 +69,8 @@ class PDFExtractor(BaseExtractor):
         try:
             doc = fitz.open(file_path)
             page_count = len(doc)
+            if not doc.is_pdf or page_count > MAX_PDF_PAGES:
+                raise ValueError("Invalid PDF format or page limit exceeded.")
 
             if page_count == 0:
                 return DocumentContent(
@@ -79,9 +85,13 @@ class PDFExtractor(BaseExtractor):
                 )
 
             extracted_pages = []
+            char_count = 0
             for page in doc:
                 text = page.get_text()
                 if text:
+                    char_count += len(text) + 1
+                    if char_count > MAX_EXTRACTED_CHARS:
+                        raise ValueError("PDF text limit exceeded.")
                     extracted_pages.append(text)
 
             raw_text = "\n".join(extracted_pages).strip()
@@ -134,21 +144,35 @@ class DOCXExtractor(BaseExtractor):
     def extract(self, file_path: str) -> DocumentContent:
         filename = os.path.basename(file_path)
         try:
+            with zipfile.ZipFile(file_path) as archive:
+                if sum(member.file_size for member in archive.infolist()) > MAX_DOCX_EXPANDED_BYTES:
+                    raise ValueError("Expanded DOCX exceeds the processing limit.")
             doc = docx.Document(file_path)
             extracted_elements = []
 
-            # 1. Extract paragraphs
-            for paragraph in doc.paragraphs:
-                text = paragraph.text.strip()
-                if text:
-                    extracted_elements.append(text)
+            # Walk body children in document order so paragraphs and tables retain sequence
+            para_map = {p._element: p for p in doc.paragraphs}
+            table_map = {t._element: t for t in doc.tables}
 
-            # 2. Extract tables (preserving row-level association)
-            for table in doc.tables:
-                for row in table.rows:
-                    row_cells = [cell.text.strip() for cell in row.cells if cell.text.strip()]
-                    if row_cells:
-                        extracted_elements.append(" | ".join(row_cells))
+            for child in doc.element.body.iterchildren():
+                if child in para_map:
+                    text = para_map[child].text.strip()
+                    if text:
+                        extracted_elements.append(text)
+                elif child in table_map:
+                    for row in table_map[child].rows:
+                        # Deduplicate horizontally merged cells while preserving cell order
+                        row_cells = []
+                        prev_tc = None
+                        for cell in row.cells:
+                            if cell._tc is prev_tc:
+                                continue
+                            prev_tc = cell._tc
+                            cell_txt = " ".join(cell.text.split()).strip()
+                            if cell_txt:
+                                row_cells.append(cell_txt)
+                        if row_cells:
+                            extracted_elements.append(" | ".join(row_cells))
 
             raw_text = "\n".join(extracted_elements).strip()
 

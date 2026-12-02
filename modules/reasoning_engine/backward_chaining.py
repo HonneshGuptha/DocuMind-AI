@@ -21,6 +21,7 @@ from .reasoning_models import Fact, InferenceRule, InferenceTrace, ReasoningResu
 from .working_memory import WorkingMemory
 from .rule_base import get_all_rules
 from .rule_matcher import is_variable, get_variable_name
+from .forward_chaining import ForwardChainer
 
 
 class ProofStatus(str):
@@ -119,6 +120,7 @@ class BackwardChainer:
         active_rules = list(rules) if rules is not None else self.rules
         norm_goal = self._normalize_goal(goal)
         self._evaluation_count = 0
+        self._derived_closure_cache: Optional[List[Fact]] = None
 
         if working_memory is None:
             return ProofResult(
@@ -256,60 +258,66 @@ class BackwardChainer:
         last_failure_reason = 'unproven'
 
         # 5. Search for inference rules whose conclusions unify with this goal
-        for rule in rules:
-            conc = rule.conclusion
-            if not isinstance(conc, (tuple, list)) or len(conc) != 3:
-                continue
-            r_s, r_p, r_o = conc
+        # Pass 1: Prefer direct ground-premise rule proofs (preserves R8/R10 specificity).
+        # Pass 2: Allow derived intermediate subgoals only if Pass 1 yields no proof.
+        for allow_derived in (False, True):
+            for rule in rules:
+                conc = rule.conclusion
+                if not isinstance(conc, (tuple, list)) or len(conc) != 3:
+                    continue
+                r_s, r_p, r_o = conc
 
-            # Check predicate match (case-insensitive)
-            if r_p.strip().lower() != g_pred.strip().lower():
-                continue
+                # Check predicate match (case-insensitive)
+                if r_p.strip().lower() != g_pred.strip().lower():
+                    continue
 
-            # Unify conclusion with goal to form initial bindings
-            init_bindings: Dict[str, str] = {}
-            if is_variable(r_s):
-                init_bindings[get_variable_name(r_s)] = g_subj
-            elif r_s.strip().lower() != g_subj.strip().lower():
-                continue
+                # Unify conclusion with goal to form initial bindings
+                init_bindings: Dict[str, str] = {}
+                if is_variable(r_s):
+                    init_bindings[get_variable_name(r_s)] = g_subj
+                elif r_s.strip().lower() != g_subj.strip().lower():
+                    continue
 
-            if is_variable(r_o):
-                init_bindings[get_variable_name(r_o)] = g_obj
-            elif r_o.strip().lower() != g_obj.strip().lower():
-                continue
+                if is_variable(r_o):
+                    init_bindings[get_variable_name(r_o)] = g_obj
+                elif r_o.strip().lower() != g_obj.strip().lower():
+                    continue
 
-            # Attempt to satisfy rule premises with initial bindings
-            premises = rule.premises if isinstance(rule.premises, list) else [rule.premises]
-            proof_ok, supp_facts, r_ids, trs, subg, reason = self._solve_premises(
-                premises=premises,
-                bindings=init_bindings,
-                working_memory=working_memory,
-                rules=rules,
-                active_goals=new_active,
-                current_depth=current_depth + 1
-            )
-            accumulated_subgoals.extend(subg)
-
-            if proof_ok:
-                derived_fact = Fact(
-                    subject=g_subj,
-                    predicate=g_pred,
-                    object=g_obj,
-                    fact_type='inferred',
-                    fact_id=f"proof_{g_subj}_{g_pred}_{g_obj}",
-                    source_sentence=f"Proven via backward chaining with Rule {rule.rule_id}"
+                # Attempt to satisfy rule premises with initial bindings
+                premises = rule.premises if isinstance(rule.premises, list) else [rule.premises]
+                proof_ok, supp_facts, r_ids, trs, subg, reason = self._solve_premises(
+                    premises=premises,
+                    bindings=init_bindings,
+                    working_memory=working_memory,
+                    rules=rules,
+                    active_goals=new_active,
+                    current_depth=current_depth + 1,
+                    allow_derived=allow_derived
                 )
-                rule_trace = InferenceTrace(
-                    derived_fact=derived_fact,
-                    applied_rule_id=rule.rule_id,
-                    supporting_fact_ids=[f.fact_id if f.fact_id is not None else f.triple for f in supp_facts],
-                    reasoning_method='backward_chaining',
-                    explanation=f"Proved goal ({g_subj} {g_pred} {g_obj}) using Rule {rule.rule_id}."
-                )
-                return True, False, supp_facts, r_ids + [rule.rule_id], trs + [rule_trace], accumulated_subgoals, 'proven'
-            else:
-                if reason in ('cycle_detected', 'max_depth_reached', 'max_evaluations_reached'):
-                    last_failure_reason = reason
+                accumulated_subgoals.extend(subg)
+
+                if proof_ok:
+                    derived_fact = Fact(
+                        subject=g_subj,
+                        predicate=g_pred,
+                        object=g_obj,
+                        fact_type='inferred',
+                        fact_id=f"proof_{g_subj}_{g_pred}_{g_obj}",
+                        source_sentence=f"Proven via backward chaining with Rule {rule.rule_id}"
+                    )
+                    rule_trace = InferenceTrace(
+                        derived_fact=derived_fact,
+                        applied_rule_id=rule.rule_id,
+                        supporting_fact_ids=[f.fact_id if f.fact_id is not None else f.triple for f in supp_facts],
+                        reasoning_method='backward_chaining',
+                        explanation=f"Proved goal ({g_subj} {g_pred} {g_obj}) using Rule {rule.rule_id}."
+                    )
+                    return True, False, supp_facts, r_ids + [rule.rule_id], trs + [rule_trace], accumulated_subgoals, 'proven'
+                else:
+                    if reason in ('cycle_detected', 'max_depth_reached', 'max_evaluations_reached'):
+                        last_failure_reason = reason
+            if last_failure_reason in ('cycle_detected', 'max_depth_reached', 'max_evaluations_reached'):
+                break
 
         return False, False, [], [], [], accumulated_subgoals, last_failure_reason
 
@@ -319,7 +327,8 @@ class BackwardChainer:
                         working_memory: WorkingMemory,
                         rules: List[InferenceRule],
                         active_goals: Set[Tuple[str, str, str]],
-                        current_depth: int) -> Tuple[bool, List[Fact], List[str], List[InferenceTrace], List[Tuple[str, str, str]], str]:
+                        current_depth: int,
+                        allow_derived: bool = False) -> Tuple[bool, List[Fact], List[str], List[InferenceTrace], List[Tuple[str, str, str]], str]:
         """
         Recursively solve a list of premises under current variable bindings.
         Handles both fully bound premises and premises with intermediate variables.
@@ -381,7 +390,8 @@ class BackwardChainer:
                 working_memory=working_memory,
                 rules=rules,
                 active_goals=active_goals,
-                current_depth=current_depth
+                current_depth=current_depth,
+                allow_derived=allow_derived
             )
             all_subgoals.extend(rem_subg)
 
@@ -416,13 +426,31 @@ class BackwardChainer:
                     working_memory=working_memory,
                     rules=rules,
                     active_goals=active_goals,
-                    current_depth=current_depth
+                    current_depth=current_depth,
+                    allow_derived=allow_derived
                 )
                 if rem_ok:
                     return True, [cand_fact] + rem_facts, rem_r_ids, [cand_trace] + rem_trs, [subgoal] + rem_subg, 'proven'
                 last_reason = reason
 
-            return False, [], [], [], [], last_reason
+            if not allow_derived:
+                return False, [], [], [], [], last_reason
+
+            # Fallback: if no direct ground link completed the proof, explore derived intermediate links
+            return self._solve_derived_intermediate(
+                bound_val=str(subj_val).strip(),
+                pred_val=pred_val,
+                var_name=var_name,
+                bind_subject=False,
+                ground_seen={c.object.strip().lower() for c in candidates},
+                remaining_premises=remaining_premises,
+                bindings=bindings,
+                working_memory=working_memory,
+                rules=rules,
+                active_goals=active_goals,
+                current_depth=current_depth,
+                last_reason=last_reason,
+            )
 
         # Case C: Object is bound, Subject is an unbound intermediate variable
         elif is_s_unbound and not is_o_unbound:
@@ -450,15 +478,122 @@ class BackwardChainer:
                     working_memory=working_memory,
                     rules=rules,
                     active_goals=active_goals,
-                    current_depth=current_depth
+                    current_depth=current_depth,
+                    allow_derived=allow_derived
                 )
                 if rem_ok:
                     return True, [cand_fact] + rem_facts, rem_r_ids, [cand_trace] + rem_trs, [subgoal] + rem_subg, 'proven'
                 last_reason = reason
 
-            return False, [], [], [], [], last_reason
+            if not allow_derived:
+                return False, [], [], [], [], last_reason
+
+            return self._solve_derived_intermediate(
+                bound_val=str(obj_val).strip(),
+                pred_val=pred_val,
+                var_name=var_name,
+                bind_subject=True,
+                ground_seen={c.subject.strip().lower() for c in candidates},
+                remaining_premises=remaining_premises,
+                bindings=bindings,
+                working_memory=working_memory,
+                rules=rules,
+                active_goals=active_goals,
+                current_depth=current_depth,
+                last_reason=last_reason,
+            )
 
         return False, [], [], [], [], 'unproven'
+
+    def _solve_derived_intermediate(
+        self,
+        bound_val: str,
+        pred_val: str,
+        var_name: str,
+        bind_subject: bool,
+        ground_seen: Set[str],
+        remaining_premises: List[Any],
+        bindings: Dict[str, str],
+        working_memory: WorkingMemory,
+        rules: List[InferenceRule],
+        active_goals: Set[Tuple[str, str, str]],
+        current_depth: int,
+        last_reason: str,
+    ) -> Tuple[bool, List[Fact], List[str], List[InferenceTrace], List[Tuple[str, str, str]], str]:
+        """Explore derived intermediate bindings via a read-only closure when ground lookups do not suffice."""
+        if last_reason in ('cycle_detected', 'max_depth_reached', 'max_evaluations_reached'):
+            return False, [], [], [], [], last_reason
+
+        derived_facts = self._get_derived_closure(working_memory, rules)
+        bound_low = bound_val.lower()
+        pred_low = pred_val.lower()
+
+        for d_fact in derived_facts:
+            if d_fact.predicate.strip().lower() != pred_low:
+                continue
+            if bind_subject:
+                if d_fact.object.strip().lower() != bound_low:
+                    continue
+                cand_val = d_fact.subject.strip()
+                subgoal = (cand_val, pred_val, bound_val)
+            else:
+                if d_fact.subject.strip().lower() != bound_low:
+                    continue
+                cand_val = d_fact.object.strip()
+                subgoal = (bound_val, pred_val, cand_val)
+
+            if cand_val.lower() in ground_seen or cand_val.lower() == bound_low:
+                continue
+            if (subgoal[0].lower(), pred_low, subgoal[2].lower()) in active_goals:
+                continue
+
+            ok, _, sub_facts, sub_r_ids, sub_trs, sub_subg, sub_reason = self._prove_recursive(
+                goal=subgoal,
+                working_memory=working_memory,
+                rules=rules,
+                active_goals=active_goals,
+                current_depth=current_depth
+            )
+            if not ok:
+                last_reason = sub_reason
+                continue
+
+            new_b = dict(bindings)
+            new_b[var_name] = cand_val
+            rem_ok, rem_facts, rem_r_ids, rem_trs, rem_subg, reason = self._solve_premises(
+                premises=remaining_premises,
+                bindings=new_b,
+                working_memory=working_memory,
+                rules=rules,
+                active_goals=active_goals,
+                current_depth=current_depth
+            )
+            if rem_ok:
+                return (
+                    True,
+                    sub_facts + rem_facts,
+                    sub_r_ids + rem_r_ids,
+                    sub_trs + rem_trs,
+                    [subgoal] + sub_subg + rem_subg,
+                    'proven'
+                )
+            last_reason = reason
+
+        return False, [], [], [], [], last_reason
+
+    def _get_derived_closure(self, working_memory: WorkingMemory, rules: List[InferenceRule]) -> List[Fact]:
+        """
+        Compute a transient read-only deductive closure over a fresh WorkingMemory clone
+        so multi-hop intermediate subgoals can be discovered without mutating WorkingMemory.
+        """
+        if self._derived_closure_cache is not None:
+            return self._derived_closure_cache
+        clone = WorkingMemory()
+        clone.add_facts(working_memory.get_all_facts())
+        fc = ForwardChainer(rules=rules, max_iterations=8, max_facts=300)
+        res = fc.run(clone)
+        self._derived_closure_cache = list(res.inferred_facts)
+        return self._derived_closure_cache
 
 
 def backward_chain(goal: Any,

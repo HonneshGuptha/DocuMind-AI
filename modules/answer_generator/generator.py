@@ -45,6 +45,8 @@ RULE_DISPLAY_NAMES = {
     'R9_STATE_CONTINENT_LOCATION': 'State-Continent Location Rule',
     'R10': 'City-Continent Location Rule',
     'R10_CITY_CONTINENT_LOCATION': 'City-Continent Location Rule',
+    'R11': 'Possession Transitivity Rule',
+    'R11_POSSESSION_TRANSITIVITY': 'Possession Transitivity Rule',
 }
 
 
@@ -245,6 +247,13 @@ class AnswerGenerator:
                 if obj.lower().startswith(('a ', 'an ')):
                     return f"Yes, {subj} is {obj}."
                 return f"Yes, {subj} is {article} {obj}."
+            elif pred.lower() in ('lives in', 'works at', 'studies at', 'belongs to', 'borders', 'produces', 'has'):
+                return f"Yes, {subj} {pred} {obj}."
+            elif pred.lower().endswith((' by', ' in')) and pred.lower() not in (
+                'located in', 'is a state in', 'is a city in', 'is a country in',
+                'is a province in', 'is a district in', 'is a territory in', 'is a continent in'
+            ):
+                return f"Yes, {subj} was {pred} {obj}."
             elif ' ' in pred and not pred.startswith(('is ', 'was ')):
                 return f"Yes, {subj} is {pred} {obj}."
             elif pred.startswith(('is ', 'was ')):
@@ -479,7 +488,11 @@ class AnswerGenerator:
                 conflict_items = []
                 for f in facts:
                     fid = getattr(f, 'fact_id', '?')
-                    conflict_items.append(f"{f.subject} was {f.predicate} {f.object} (Fact #{fid})")
+                    p_low = f.predicate.strip().lower()
+                    if p_low == 'capital of':
+                        conflict_items.append(f"{f.subject} is the capital of {f.object} (Fact #{fid})")
+                    else:
+                        conflict_items.append(f"{f.subject} was {f.predicate} {f.object} (Fact #{fid})")
                 return f"Conflicting information found in the knowledge base: {'; '.join(conflict_items)}."
 
         return None

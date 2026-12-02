@@ -387,9 +387,11 @@ class TestApplicationIntegration(unittest.TestCase):
         # Check production db path
         prod_db = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'database', 'documind.db'))
         if os.path.exists(prod_db):
-            from modules.knowledge_base.repository import KnowledgeBaseRepository
-            prod_repo = KnowledgeBaseRepository(prod_db)
-            prod_docs = [d.filename for d in prod_repo.get_all_documents()]
+            import sqlite3
+            from contextlib import closing
+            from pathlib import Path
+            with closing(sqlite3.connect(Path(prod_db).as_uri() + '?mode=ro', uri=True)) as conn:
+                prod_docs = [row[0] for row in conn.execute('SELECT filename FROM documents')]
             self.assertNotIn('isolated_test.txt', prod_docs)
 
     # --------------------------------------------------------------------------

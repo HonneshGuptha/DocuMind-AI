@@ -1,0 +1,25 @@
+# format; document text; asserted triples (~ separates fields, / separates triples); question; status; answer value; evidence sentences (one-based)
+txt;A line is breadthless length.;line~is~breadthless length;What is a line?;answered;breadthless length;1
+pdf;Under the revised charter, Cinder Quay is the capital of Grey Sound.;Cinder Quay~capital of~Grey Sound;What is the capital of Grey Sound?;answered;Cinder Quay;1
+docx;Morrow Press produces ink and paper.;Morrow Press~produces~ink/Morrow Press~produces~paper;What does Morrow Press produce?;answered;ink+paper;1
+txt;The committee cannot establish whether Bracken is located in Tawny Vale. The surviving field notes use the same abbreviation for two stations, and the pencilled correction in the margin is in a different hand from the labels on the original collection jars. No specimen can now be tied securely to either station.;;Where is Bracken located?;unknown;;
+pdf;According to a rejected hypothesis, Bell Pool produces methane. Later measurements failed to detect any methane.;;What does Bell Pool produce?;unknown;;
+docx;Depository register [TABLE] Flint Archive~located in~Westport;Flint Archive~located in~Westport;Where is Flint Archive located?;answered;Westport;1
+txt;Iris Vale works at Fen College. Vera Moss works at Pine College. After their joint appointment she moved to the coast.;Iris Vale~works at~Fen College/Vera Moss~works at~Pine College;Where does Vera Moss work?;answered;Pine College;2
+pdf;Copperfield borders Alderwick. The agreement concerns drainage alone.;Copperfield~borders~Alderwick;Does Alderwick border Copperfield?;answered;yes;1
+docx;No evidence suggests that Tern Point is the capital of Wickland.;;What is the capital of Wickland?;unknown;;
+txt;The survey measured a drop of four metres between the two ledges.;survey~measured~a drop of four metres;Why did the water level fall?;unsupported;;
+pdf;Oriel is part of Finch. Finch is part of Oriel. No external territory is named.;Oriel~part of~Finch/Finch~part of~Oriel;Is Oriel located in Ashland?;unknown;;
+docx;At dawn the observers compared their notebooks. Willow is located in Larch. Larch is located in Kestrel.;Willow~located in~Larch/Larch~located in~Kestrel;Is Willow located in Kestrel?;answered;yes;2+3
+txt;Raven Mill produces linen. Across the road, Ochre Mill produces silk.;Raven Mill~produces~linen/Ochre Mill~produces~silk;What does Raven Mill produce?;answered;linen;1
+pdf;Salt is not produced by Fir Island.;;What does Fir Island produce?;unknown;;
+docx;June Bay is a harbour, whereas June Hill is a ridge.;June Bay~is a~harbour/June Hill~is a~ridge;What is June Hill?;answered;ridge;1
+txt;Could Rose Port be the capital of Thistle? The minutes leave the question open.;;What is the capital of Thistle?;unknown;;
+pdf;During the trial, the membrane admitted water but excluded the dye.;membrane~admitted~water/membrane~excluded~dye;Why did the membrane exclude dye?;unsupported;;
+docx;Lena Pike lives in Otter Bay. Her sister declined to give an address.;Lena Pike~lives in~Otter Bay;Where does Lena Pike live?;answered;Otter Bay;1
+txt;Basalt is a rock. This observation gives no information about the location of the outcrop.;Basalt~is a~rock;Where is Basalt located?;unknown;;
+pdf;The old map names Sedge as the capital of Elm. The new map names Rush instead. Neither map bears a date.;old map~names as capital of Elm~Sedge/new map~names as capital of Elm~Rush;What is the capital of Elm?;unknown;;
+txt;The best performing models also connect the encoder and decoder through an attention mechanism.;best performing models~connect~encoder and decoder through an attention mechanism;What do the best performing models connect?;answered;encoder+decoder;1
+docx;Tree boosting is a highly effective and widely used machine learning method.;Tree boosting~is a~machine learning method;What is tree boosting?;answered;machine learning method;1
+pdf;Deeper neural networks are more difficult to train.;deeper neural networks~are~more difficult to train;What is more difficult to train?;answered;deeper neural networks;1
+txt;Nina Reed is a professor and Maya West is a professor. She lives in Driftwood.;Nina Reed~is a~professor/Maya West~is a~professor;Where does Maya West live?;unknown;;

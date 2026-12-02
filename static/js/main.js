@@ -274,6 +274,9 @@ function initFileUpload() {
                 refreshDashboardStats();
                 loadKnowledgeBaseFacts();
                 setMascotState('answered');
+            } else if (status === 200 && body.status === 'duplicate') {
+                renderUploadDuplicate(body);
+                setMascotState('answered');
             } else {
                 renderUploadError(body.message || 'Failed to process document.');
                 setMascotState('unsupported');
@@ -289,8 +292,16 @@ function initFileUpload() {
 
     function renderUploadSuccess(data) {
         if (uploadAlert) {
-            uploadAlert.className = 'alert-box alert-success';
-            uploadAlert.innerHTML = `<strong>Success!</strong> ${escapeHtml(data.message)}`;
+            const isEmptyYield = (data.facts_extracted === 0);
+            uploadAlert.className = isEmptyYield ? 'alert-box alert-warning' : 'alert-box alert-success';
+            const diag = data.extraction_diagnostics || {};
+            const diagLine = diag.total_sentences !== undefined
+                ? `<div style="margin-top:0.35rem;font-size:0.82rem;opacity:0.9;">Diagnostics: ${diag.matched_sentences || 0}/${diag.total_sentences} sentence(s) matched; ${diag.skipped_sentences || 0} skipped (${diag.negated_or_uncertain_skipped || 0} negated/speculative).</div>`
+                : '';
+            const warnLine = data.warning && !isEmptyYield
+                ? `<div style="margin-top:0.25rem;font-size:0.82rem;">Note: ${escapeHtml(data.warning)}</div>`
+                : '';
+            uploadAlert.innerHTML = `<strong>${isEmptyYield ? 'Notice:' : 'Success!'}</strong> ${escapeHtml(data.message)}${warnLine}${diagLine}`;
             uploadAlert.style.display = 'block';
         }
 
@@ -331,6 +342,21 @@ function initFileUpload() {
             uploadAlert.style.display = 'block';
         }
     }
+
+    function renderUploadDuplicate(data) {
+        if (uploadAlert) {
+            uploadAlert.className = 'alert-box alert-warning';
+            uploadAlert.innerHTML = `<strong>Duplicate Document:</strong> ${escapeHtml(data.message)}`;
+            uploadAlert.style.display = 'block';
+        }
+        renderUploadSuccess({
+            ...data,
+            message: data.message,
+            file_format: data.file_format || 'txt',
+            char_count: data.char_count || 0,
+            word_count: data.word_count || 0,
+        });
+    }
 }
 
 // =============================================================================
@@ -368,7 +394,7 @@ function loadKnowledgeBaseFacts() {
     const tbody = document.getElementById('kb-facts-tbody');
     if (badge) badge.textContent = 'Loading facts…';
 
-    fetch('/api/facts?limit=100')
+    fetch('/api/facts?limit=500')
         .then(res => res.json())
         .then(data => {
             if (data.status === 'success') {
@@ -376,7 +402,11 @@ function loadKnowledgeBaseFacts() {
                 if (typeof updateKbGraphFromFacts === 'function') {
                     updateKbGraphFromFacts(kbFactsCache);
                 }
-                if (badge) badge.textContent = `Total Facts: ${data.total_facts}`;
+                if (badge) {
+                    badge.textContent = data.total_facts > kbFactsCache.length
+                        ? `Showing ${kbFactsCache.length} of ${data.total_facts} Facts`
+                        : `Total Facts: ${data.total_facts}`;
+                }
                 if (tbody) {
                     tbody.innerHTML = '';
                     if (data.facts.length === 0) {
@@ -652,9 +682,15 @@ function buildReasoningTimeline(container, data) {
         step3.className = 'timeline-step active-rule-step';
         step3.setAttribute('data-step-num', '3');
         const rulesList = (data.applied_rule_ids || []).map((rid, i) => {
-            const rname = (data.applied_rule_names && data.applied_rule_names[i]) ? data.applied_rule_names[i] : rid;
-            return `<strong>${rid}</strong> (${rname})`;
+            const safeRid = escapeHtml(rid);
+            const rname = (data.applied_rule_names && data.applied_rule_names[i]) ? escapeHtml(data.applied_rule_names[i]) : safeRid;
+            return `<strong>${safeRid}</strong> (${rname})`;
         }).join(', ');
+
+        const safeRuleIdsText = escapeHtml((data.applied_rule_ids || []).join(', '));
+        const safePremisesText = (data.supporting_facts && data.supporting_facts.length > 0)
+            ? data.supporting_facts.map(f => `Premise #${escapeHtml(String(f.fact_id))}: (${escapeHtml(f.subject)}, ${escapeHtml(f.predicate)}, ${escapeHtml(f.object)})`).join(' &bull; ')
+            : 'Premises unified from relational storage';
 
         step3.innerHTML = `
             <div class="step-label-row">
@@ -665,12 +701,8 @@ function buildReasoningTimeline(container, data) {
                 Production rules fired: ${rulesList}.<br>
                 Goal proved via formal variable unification across ground premises in Working Memory.
                 <div class="rule-highlight-box">
-                    <span class="rule-name-tag">Active Inference Rule: ${(data.applied_rule_ids || []).join(', ')}</span>
-                    <span class="rule-binding-line">
-                        ${data.supporting_facts && data.supporting_facts.length > 0
-                            ? data.supporting_facts.map(f => `Premise #${f.fact_id}: (${f.subject}, ${f.predicate}, ${f.object})`).join(' &bull; ')
-                            : 'Premises unified from relational storage'}
-                    </span>
+                    <span class="rule-name-tag">Active Inference Rule: ${safeRuleIdsText}</span>
+                    <span class="rule-binding-line">${safePremisesText}</span>
                 </div>
             </div>
         `;
@@ -757,10 +789,14 @@ function loadQuestionHistory() {
                             <span class="history-a-text">${escapeHtml(item.answer_text || 'No answer')} &bull; <small class="text-muted">${escapeHtml(item.timestamp || '')}</small></span>
                         </div>
                         <div class="history-right-col">
-                            <span class="badge ${statusClass}">${item.answer_status}</span>
-                            <button class="btn btn-xs btn-outline" onclick="setQuery('${escapeHtml(item.question_text).replace(/'/g, "\\'")}')">Ask Again</button>
+                            <span class="badge ${statusClass}">${escapeHtml(item.answer_status)}</span>
+                            <button type="button" class="btn btn-xs btn-outline ask-again-btn">Ask Again</button>
                         </div>
                     `;
+                    const askAgainBtn = row.querySelector('.ask-again-btn');
+                    if (askAgainBtn) {
+                        askAgainBtn.addEventListener('click', () => setQuery(item.question_text));
+                    }
                     listEl.appendChild(row);
                 });
             }
@@ -862,23 +898,23 @@ function renderCasesTable(cases) {
         const rulesStr = (c.applied_rule_ids && c.applied_rule_ids.length > 0) ? c.applied_rule_ids.join(', ') : 'None';
 
         tr.innerHTML = `
-            <td><code class="code-id">${c.case_id}</code></td>
+            <td><code class="code-id">${escapeHtml(c.case_id)}</code></td>
             <td><span class="badge badge-neutral">${escapeHtml(c.category)}</span></td>
             <td><strong>${escapeHtml(c.question)}</strong></td>
-            <td><span class="badge badge-neutral">${c.actual_status}</span></td>
-            <td><span class="badge badge-neutral">${c.expected_status}</span></td>
-            <td><span class="predicate-badge">${rulesStr}</span></td>
-            <td><small class="text-muted">${c.execution_time_ms} ms</small></td>
+            <td><span class="badge badge-neutral">${escapeHtml(c.actual_status)}</span></td>
+            <td><span class="badge badge-neutral">${escapeHtml(c.expected_status)}</span></td>
+            <td><span class="predicate-badge">${escapeHtml(rulesStr)}</span></td>
+            <td><small class="text-muted">${escapeHtml(String(c.execution_time_ms))} ms</small></td>
             <td><span class="badge ${badgeClass}">${badgeText}</span></td>
         `;
         casesTbody.appendChild(tr);
     });
 }
 
-function filterEvalCases(filterType) {
+function filterEvalCases(filterType, btnEl) {
     document.querySelectorAll('.filter-btn-group .btn').forEach(b => b.classList.remove('active'));
-    if (event && event.target) {
-        event.target.classList.add('active');
+    if (btnEl) {
+        btnEl.classList.add('active');
     }
 
     if (filterType === 'pass') {
@@ -1269,9 +1305,11 @@ function copyDeductiveProof() {
         showGlobalToast('No deductive proof to copy', 'warning');
         return;
     }
-    const text = (lastAnswerData.explanation && lastAnswerData.explanation.full_report) 
-        ? lastAnswerData.explanation.full_report 
-        : (lastAnswerData.answer_text || 'No proof available.');
+    const text = (typeof lastAnswerData.explanation === 'string' && lastAnswerData.explanation)
+        ? lastAnswerData.explanation
+        : ((lastAnswerData.explanation && lastAnswerData.explanation.full_report)
+            ? lastAnswerData.explanation.full_report
+            : (lastAnswerData.answer_text || 'No proof available.'));
     navigator.clipboard.writeText(text).then(() => {
         const label = document.getElementById('copy-proof-label');
         if (label) {

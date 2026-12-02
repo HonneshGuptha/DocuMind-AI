@@ -1,0 +1,5 @@
+What is a knowledge graph that stores facts without rules.
+How is a parser implemented in Python.
+The economy is in turmoil while markets are in decline.
+She has been working on a long project.
+Everything is in progress today.

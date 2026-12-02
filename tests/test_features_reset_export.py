@@ -31,6 +31,7 @@ class TestFeaturesResetAndExport(unittest.TestCase):
         os.makedirs(self.upload_folder, exist_ok=True)
 
         class CustomTestConfig(TestingConfig):
+            OWNER_PASSWORD = 'test-only'
             DATABASE_PATH = self.db_path
             UPLOAD_FOLDER = self.upload_folder
             TESTING = True
@@ -38,7 +39,18 @@ class TestFeaturesResetAndExport(unittest.TestCase):
         self.config = CustomTestConfig
         self.app = create_app(CustomTestConfig)
         self.client = self.app.test_client()
+        self.client.environ_base['HTTP_AUTHORIZATION'] = 'Basic b3duZXI6dGVzdC1vbmx5'
         self.service = self.app.service
+
+    def test_owner_boundary(self):
+        anonymous = self.app.test_client()
+        self.assertEqual(self.client.post('/api/workspace/reset',
+                         headers={'Sec-Fetch-Site': 'cross-site'}).status_code, 403)
+        self.assertEqual(anonymous.post('/api/workspace/reset').status_code, 401)
+        self.app.config['PRIVATE_WORKSPACE'] = True
+        for path in ('/', '/api/export/json', '/api/export/pdf'):
+            self.assertEqual(anonymous.get(path).status_code, 401)
+            self.assertEqual(self.client.get(path).status_code, 200)
 
     def tearDown(self):
         import shutil

@@ -1,0 +1,3 @@
+1. Foundations of Computing and Institutions
+
+Alan Turing was a mathematician and computer scientist. The Turing Machine is a mathematical model, and it was invented by Alan Turing. University of Cambridge is located in Cambridge, while Cambridge is a city in England. England is a country in Europe. Ada Lovelace is a mathematician who wrote notes on the Analytical Engine; Charles Babbage invented "Analytical Engine".

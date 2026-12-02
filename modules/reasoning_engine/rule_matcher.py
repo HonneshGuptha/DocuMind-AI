@@ -160,11 +160,18 @@ class RuleMatcher:
         if not premises:
             return []
 
+        # Pre-index fact indices by lowercase predicate for fast deterministic lookup
+        pred_index: Dict[str, List[int]] = {}
+        for idx, fact in enumerate(fact_list):
+            p_key = fact.predicate.strip().lower()
+            pred_index.setdefault(p_key, []).append(idx)
+
         # Recursively search for satisfying fact combinations
         raw_matches: List[Tuple[Dict[str, str], List[Fact]]] = []
         self._find_matches_recursive(
             premises=premises,
             facts=fact_list,
+            pred_index=pred_index,
             current_bindings={},
             matched_facts=[],
             used_fact_indices=set(),
@@ -209,6 +216,7 @@ class RuleMatcher:
     def _find_matches_recursive(self,
                                 premises: List[Tuple[Any, Any, Any]],
                                 facts: List[Fact],
+                                pred_index: Dict[str, List[int]],
                                 current_bindings: Dict[str, str],
                                 matched_facts: List[Fact],
                                 used_fact_indices: Set[int],
@@ -225,7 +233,13 @@ class RuleMatcher:
         remaining_premises = premises[1:]
         p_sub, p_pred, p_obj = current_premise
 
-        for idx, fact in enumerate(facts):
+        if not is_variable(p_pred):
+            candidate_indices = pred_index.get(str(p_pred).strip().lower(), [])
+        else:
+            candidate_indices = range(len(facts))
+
+        for idx in candidate_indices:
+            fact = facts[idx]
             # A distinct premise should match a distinct fact in the chain
             if idx in used_fact_indices:
                 continue
@@ -249,6 +263,7 @@ class RuleMatcher:
             self._find_matches_recursive(
                 premises=remaining_premises,
                 facts=facts,
+                pred_index=pred_index,
                 current_bindings=b_obj,
                 matched_facts=matched_facts + [fact],
                 used_fact_indices=used_fact_indices | {idx},

@@ -11,6 +11,7 @@ All aliases and entity types are either explicitly asserted in documents or regi
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Tuple, Any
 import re
+import threading
 
 
 @dataclass
@@ -53,6 +54,7 @@ class EntityRegistry:
     """
 
     def __init__(self):
+        self._lock = threading.RLock()
         self._entities: Dict[str, Entity] = {}  # entity_id -> Entity
         self._name_to_id: Dict[str, str] = {}  # normalized_name -> entity_id
         self._load_initial_data()
@@ -81,42 +83,43 @@ class EntityRegistry:
         if not norm_canon:
             raise ValueError("Entity canonical name cannot be empty.")
 
-        # Check if already registered
-        if norm_canon in self._name_to_id:
-            existing_id = self._name_to_id[norm_canon]
-            entity = self._entities[existing_id]
-            if entity_type != "Unknown" and entity.entity_type == "Unknown":
-                entity.entity_type = entity_type
+        with self._lock:
+            # Check if already registered
+            if norm_canon in self._name_to_id:
+                existing_id = self._name_to_id[norm_canon]
+                entity = self._entities[existing_id]
+                if entity_type != "Unknown" and entity.entity_type == "Unknown":
+                    entity.entity_type = entity_type
+                if aliases:
+                    for a in aliases:
+                        entity.aliases.add(a)
+                        self._name_to_id[self.normalize_name(a)] = existing_id
+                return entity
+
+            eid = entity_id or f"ent:{re.sub(r'[^a-z0-9_]+', '_', norm_canon)}"
+            # Ensure unique ID
+            base_eid = eid
+            counter = 1
+            while eid in self._entities and self._entities[eid].canonical_name.lower() != canonical_name.lower():
+                eid = f"{base_eid}_{counter}"
+                counter += 1
+
+            entity = Entity(
+                entity_id=eid,
+                canonical_name=canonical_name.strip(),
+                entity_type=entity_type,
+                aliases=set(aliases or [])
+            )
+            self._entities[eid] = entity
+            self._name_to_id[norm_canon] = eid
+
             if aliases:
                 for a in aliases:
-                    entity.aliases.add(a)
-                    self._name_to_id[self.normalize_name(a)] = existing_id
+                    norm_a = self.normalize_name(a)
+                    if norm_a:
+                        self._name_to_id[norm_a] = eid
+
             return entity
-
-        eid = entity_id or f"ent:{re.sub(r'[^a-z0-9_]+', '_', norm_canon)}"
-        # Ensure unique ID
-        base_eid = eid
-        counter = 1
-        while eid in self._entities and self._entities[eid].canonical_name.lower() != canonical_name.lower():
-            eid = f"{base_eid}_{counter}"
-            counter += 1
-
-        entity = Entity(
-            entity_id=eid,
-            canonical_name=canonical_name.strip(),
-            entity_type=entity_type,
-            aliases=set(aliases or [])
-        )
-        self._entities[eid] = entity
-        self._name_to_id[norm_canon] = eid
-
-        if aliases:
-            for a in aliases:
-                norm_a = self.normalize_name(a)
-                if norm_a:
-                    self._name_to_id[norm_a] = eid
-
-        return entity
 
     def resolve_entity(self, name: str) -> Optional[Entity]:
         """
@@ -126,10 +129,11 @@ class EntityRegistry:
         if not name:
             return None
         norm = self.normalize_name(name)
-        eid = self._name_to_id.get(norm)
-        if eid and eid in self._entities:
-            return self._entities[eid]
-        return None
+        with self._lock:
+            eid = self._name_to_id.get(norm)
+            if eid and eid in self._entities:
+                return self._entities[eid]
+            return None
 
     def get_canonical_name(self, name: str) -> str:
         """Return the canonical name of an entity if known, else return original stripped name."""

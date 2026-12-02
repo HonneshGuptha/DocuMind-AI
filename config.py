@@ -17,15 +17,18 @@ class Config:
     SECRET_KEY = os.environ.get('SECRET_KEY', 'documind-ai-dev-secret-key-2026')
     
     # Storage paths
-    UPLOAD_FOLDER = os.path.join(BASE_DIR, 'uploads')
-    DATABASE_PATH = os.path.join(BASE_DIR, 'database', 'documind.db')
+    DATA_DIR = os.environ.get('DOCUMIND_DATA_DIR', BASE_DIR)
+    UPLOAD_FOLDER = os.path.join(DATA_DIR, 'uploads')
+    DATABASE_PATH = os.path.join(DATA_DIR, 'database', 'documind.db')
+    OWNER_PASSWORD = os.environ.get('DOCUMIND_OWNER_PASSWORD')
+    PRIVATE_WORKSPACE = bool(os.environ.get('RENDER') or OWNER_PASSWORD)
     
     # File upload restrictions
     ALLOWED_EXTENSIONS = {'pdf', 'docx', 'txt'}
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16 MB maximum file size
     
     # Application settings
-    DEBUG = True
+    DEBUG = False
     TESTING = False
 
 
@@ -37,4 +40,4 @@ class DevelopmentConfig(Config):
 class TestingConfig(Config):
     """Testing environment configuration."""
     TESTING = True
-    DATABASE_PATH = os.path.join(BASE_DIR, 'database', 'test_documind.db')
+    DATABASE_PATH = os.path.join(Config.DATA_DIR, 'database', 'test_documind.db')

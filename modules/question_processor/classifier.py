@@ -31,6 +31,7 @@ class QuestionClassifier:
                 re.compile(r'^name\s+the\s+capital\s+(?:city\s+)?of\s+(?P<entity>.+?)\s*\?*$', re.IGNORECASE),
                 re.compile(r'^(?:what|which)\s+is\s+(?P<entity>[^?]+?)(?:\'s|s\')\s+capital\s*\?*$', re.IGNORECASE),
                 re.compile(r'^(?:what|which)\s+is\s+(?P<entity>.+?)\s+the\s+capital\s+of\s*\?*$', re.IGNORECASE),
+                re.compile(r'^is\s+(?P<e1>.+?)\s+(?:the\s+)?capital(?:\s+city)?\s+of\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
             ]
         ),
 
@@ -55,6 +56,8 @@ class QuestionClassifier:
                 re.compile(r'^where\s+(?:does|is)\s+(?P<entity>.+?)\s+(?:live|reside|residing|stay|staying)\s*\?*$', re.IGNORECASE),
                 re.compile(r'^in\s+which\s+(?:city|place)\s+(?:do\s+i|does\s+(?P<entity>.+?))\s+(?:live|reside)\s*\?*$', re.IGNORECASE),
                 re.compile(r'^who\s+(?:lives|resides|stays)\s+in\s+(?P<entity>.+?)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^does\s+(?P<e1>.+?)\s+(?:live|reside|stay)\s+in\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^do\s+i\s+(?:live|reside|stay)\s+in\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
             ]
         ),
 
@@ -66,6 +69,8 @@ class QuestionClassifier:
                 re.compile(r'^where\s+(?:does|is)\s+(?P<entity>.+?)\s+(?:work|working|employed)\s*\?*$', re.IGNORECASE),
                 re.compile(r'^who\s+(?:works|is\s+employed)\s+(?:at|for|in)\s+(?P<entity>.+?)\s*\?*$', re.IGNORECASE),
                 re.compile(r'^which\s+company\s+(?:do\s+i|does\s+(?P<entity>.+?))\s+work\s+(?:at|for)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^does\s+(?P<e1>.+?)\s+work\s+(?:at|for|in)\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^do\s+i\s+work\s+(?:at|for|in)\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
             ]
         ),
 
@@ -81,6 +86,8 @@ class QuestionClassifier:
                 re.compile(r'^(?:what|which)\s+is\s+(?P<entity>[^?]+?)(?:\'s|s\')\s+(?:college|university|school)\s*\?*$', re.IGNORECASE),
                 re.compile(r'^who\s+(?:studies|is\s+enrolled)\s+(?:at|in)\s+(?P<entity>.+?)\s*\?*$', re.IGNORECASE),
                 re.compile(r'^who\s+attends\s+(?P<entity>.+?)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^does\s+(?P<e1>.+?)\s+(?:study\s+at|attend)\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^do\s+i\s+(?:study\s+at|attend)\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
             ]
         ),
 
@@ -116,8 +123,8 @@ class QuestionClassifier:
         (
             'establishment',
             [
-                re.compile(r'^(?:when|(?:in\s+)?(?:what|which)\s+year)\s+was\s+(?P<entity>.+?)\s+(?:founded|established|created|built)\s*\?*$', re.IGNORECASE),
-                re.compile(r'^when\s+was\s+(?P<entity>.+?)\s+started\s*\?*$', re.IGNORECASE),
+                re.compile(r'^(?:when|(?:in\s+)?(?:what|which)\s+year)\s+was\s+(?P<entity>.+?)\s+(?:founded|established|created|built|started)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^was\s+(?P<e1>.+?)\s+(?:founded|established|created|built|started)\s+in\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
             ]
         ),
 
@@ -128,6 +135,8 @@ class QuestionClassifier:
                 re.compile(r'^who\s+(?:developed|invented|authored|created|wrote|discovered)\s+(?P<entity>.+?)\s*\?*$', re.IGNORECASE),
                 re.compile(r'^who\s+was\s+(?P<entity>.+?)\s+(?:developed|invented|authored|created|written|discovered)\s+by\s*\?*$', re.IGNORECASE),
                 re.compile(r'^who\s+is\s+the\s+(?:creator|author|developer|inventor|discoverer)\s+of\s+(?P<entity>.+?)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^was\s+(?P<e1>.+?)\s+(?:developed|invented|authored|created|written|discovered)\s+by\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^did\s+(?P<e2>.+?)\s+(?:develop|invent|author|create|write|discover)\s+(?P<e1>.+?)\s*\?*$', re.IGNORECASE),
             ]
         ),
 
@@ -147,7 +156,7 @@ class QuestionClassifier:
             [
                 re.compile(r'^(?:what|which(?:\s+country|\s+state|\s+place)?)\s+does\s+(?P<entity>.+?)\s+(?:border|neighbor)\s*\?*$', re.IGNORECASE),
                 re.compile(r'^(?:what|which(?:\s+countries|\s+states)?)\s+border\s+(?P<entity>.+?)\s*\?*$', re.IGNORECASE),
-                re.compile(r'^does\s+(?P<e1>.+?)\s+border\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^does\s+(?P<e1>.+?)\s+(?:border|neighbor)\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
             ]
         ),
 
@@ -156,7 +165,9 @@ class QuestionClassifier:
             'production',
             [
                 re.compile(r'^(?:what|which\s+goods?|which\s+products?)\s+does\s+(?P<entity>.+?)\s+(?:produce|manufacture)\s*\?*$', re.IGNORECASE),
-                re.compile(r'^what\s+is\s+produced\s+by\s+(?P<entity>.+?)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^what\s+is\s+(?:produced|manufactured)\s+by\s+(?P<entity>.+?)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^does\s+(?P<e1>.+?)\s+(?:produce|manufacture)\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^is\s+(?P<e2>.+?)\s+(?:produced|manufactured)\s+by\s+(?P<e1>.+?)\s*\?*$', re.IGNORECASE),
             ]
         ),
 
@@ -180,7 +191,7 @@ class QuestionClassifier:
                 re.compile(r'^what\s+is\s+(?:a|an)\s+(?P<entity>.+?)\s*\?*$', re.IGNORECASE),
                 re.compile(r'^what\s+is\s+(?P<entity>.+?)\s*\?*$', re.IGNORECASE),
                 re.compile(r'^am\s+i\s+(?:a|an)\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
-                re.compile(r'^is\s+(?P<e1>.+?)\s+a\s+(?P<e2>(?:state|city|country|province|continent)\s+in\s+.+?)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^is\s+(?P<e1>.+?)\s+a\s+(?P<e2>(?:state|city|country|province|district|territory|continent)\s+in\s+.+?)\s*\?*$', re.IGNORECASE),
                 re.compile(r'^is\s+(?P<e1>.+?)\s+(?:located|situated)\s+in\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
                 re.compile(r'^is\s+(?P<e1>.+?)\s+in\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
                 re.compile(r'^does\s+(?P<e1>.+?)\s+belong\s+to\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),

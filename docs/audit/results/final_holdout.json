@@ -1,0 +1,6810 @@
+{
+  "summary": {
+    "split": "holdout",
+    "document_count": 45,
+    "total_expected_facts": 394,
+    "total_extracted_facts": 397,
+    "true_positives": 394,
+    "false_positives": 3,
+    "false_negatives": 0,
+    "extraction_precision": 99.24,
+    "extraction_recall": 100.0,
+    "extraction_f1": 99.62,
+    "oversized_objects": 0,
+    "question_word_subjects": 0,
+    "duplicate_facts": 0,
+    "format_parity_groups": 5,
+    "format_parity_matches": 5,
+    "format_parity_rate": 100.0,
+    "total_qa_cases": 256,
+    "qa_passed": 256,
+    "qa_accuracy": 100.0,
+    "query_parse_accuracy": 100.0,
+    "provenance_accuracy": 100.0,
+    "inference_total": 72,
+    "inference_passed": 72,
+    "inference_accuracy": 100.0,
+    "deterministic": true,
+    "total_elapsed_ms": 21406.94,
+    "peak_memory_mb": 1.88
+  },
+  "documents": [
+    {
+      "doc_key": "hold_parity_00_txt",
+      "filename": "hold_parity_00_txt.txt",
+      "format": "txt",
+      "domain": "holdout_parity",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 11,
+      "tp": 10,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9091,
+      "recall": 1.0,
+      "f1": 0.9524,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 22.35,
+      "avg_qa_ms": 86.33,
+      "missing_facts": [],
+      "spurious_facts": [
+        [
+          "aurelia500",
+          "is a",
+          "major administrative hub"
+        ]
+      ]
+    },
+    {
+      "doc_key": "hold_parity_00_docx",
+      "filename": "hold_parity_00_docx.docx",
+      "format": "docx",
+      "domain": "holdout_parity",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 11,
+      "tp": 10,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9091,
+      "recall": 1.0,
+      "f1": 0.9524,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 47.64,
+      "avg_qa_ms": 80.28,
+      "missing_facts": [],
+      "spurious_facts": [
+        [
+          "aurelia500",
+          "is a",
+          "major administrative hub"
+        ]
+      ]
+    },
+    {
+      "doc_key": "hold_parity_00_pdf",
+      "filename": "hold_parity_00_pdf.pdf",
+      "format": "pdf",
+      "domain": "holdout_parity",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 11,
+      "tp": 10,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9091,
+      "recall": 1.0,
+      "f1": 0.9524,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 45.43,
+      "avg_qa_ms": 93.08,
+      "missing_facts": [],
+      "spurious_facts": [
+        [
+          "aurelia500",
+          "is a",
+          "major administrative hub"
+        ]
+      ]
+    },
+    {
+      "doc_key": "hold_parity_01_txt",
+      "filename": "hold_parity_01_txt.txt",
+      "format": "txt",
+      "domain": "holdout_parity",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 18.93,
+      "avg_qa_ms": 58.61,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_parity_01_docx",
+      "filename": "hold_parity_01_docx.docx",
+      "format": "docx",
+      "domain": "holdout_parity",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 56.55,
+      "avg_qa_ms": 60.28,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_parity_01_pdf",
+      "filename": "hold_parity_01_pdf.pdf",
+      "format": "pdf",
+      "domain": "holdout_parity",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 30.56,
+      "avg_qa_ms": 81.07,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_parity_02_txt",
+      "filename": "hold_parity_02_txt.txt",
+      "format": "txt",
+      "domain": "holdout_parity",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 47.63,
+      "avg_qa_ms": 132.59,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_parity_02_docx",
+      "filename": "hold_parity_02_docx.docx",
+      "format": "docx",
+      "domain": "holdout_parity",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 89.81,
+      "avg_qa_ms": 117.54,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_parity_02_pdf",
+      "filename": "hold_parity_02_pdf.pdf",
+      "format": "pdf",
+      "domain": "holdout_parity",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 63.15,
+      "avg_qa_ms": 176.45,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_parity_03_txt",
+      "filename": "hold_parity_03_txt.txt",
+      "format": "txt",
+      "domain": "holdout_parity",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 35.83,
+      "avg_qa_ms": 105.35,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_parity_03_docx",
+      "filename": "hold_parity_03_docx.docx",
+      "format": "docx",
+      "domain": "holdout_parity",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 69.09,
+      "avg_qa_ms": 75.39,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_parity_03_pdf",
+      "filename": "hold_parity_03_pdf.pdf",
+      "format": "pdf",
+      "domain": "holdout_parity",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 35.41,
+      "avg_qa_ms": 78.72,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_parity_04_txt",
+      "filename": "hold_parity_04_txt.txt",
+      "format": "txt",
+      "domain": "holdout_parity",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 24.48,
+      "avg_qa_ms": 58.88,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_parity_04_docx",
+      "filename": "hold_parity_04_docx.docx",
+      "format": "docx",
+      "domain": "holdout_parity",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 60.12,
+      "avg_qa_ms": 52.41,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_parity_04_pdf",
+      "filename": "hold_parity_04_pdf.pdf",
+      "format": "pdf",
+      "domain": "holdout_parity",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 25.33,
+      "avg_qa_ms": 69.23,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_00",
+      "filename": "hold_doc_00.txt",
+      "format": "txt",
+      "domain": "holdout_geography",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 17.91,
+      "avg_qa_ms": 56.77,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_01",
+      "filename": "hold_doc_01.docx",
+      "format": "docx",
+      "domain": "holdout_cs",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 60.83,
+      "avg_qa_ms": 39.97,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_02",
+      "filename": "hold_doc_02.pdf",
+      "format": "pdf",
+      "domain": "holdout_profile",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 23.73,
+      "avg_qa_ms": 51.23,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_03",
+      "filename": "hold_doc_03.txt",
+      "format": "txt",
+      "domain": "holdout_science",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 13.05,
+      "avg_qa_ms": 61.34,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_04",
+      "filename": "hold_doc_04.docx",
+      "format": "docx",
+      "domain": "holdout_pronoun_table",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 52.55,
+      "avg_qa_ms": 88.95,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_05",
+      "filename": "hold_doc_05.pdf",
+      "format": "pdf",
+      "domain": "holdout_conflict",
+      "upload_status": "success",
+      "expected_count": 5,
+      "extracted_count": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 4,
+      "qa_passed": 4,
+      "ingest_ms": 20.72,
+      "avg_qa_ms": 44.35,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_06",
+      "filename": "hold_doc_06.txt",
+      "format": "txt",
+      "domain": "holdout_geography",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 20.89,
+      "avg_qa_ms": 47.85,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_07",
+      "filename": "hold_doc_07.docx",
+      "format": "docx",
+      "domain": "holdout_cs",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 40.53,
+      "avg_qa_ms": 43.18,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_08",
+      "filename": "hold_doc_08.pdf",
+      "format": "pdf",
+      "domain": "holdout_profile",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 31.4,
+      "avg_qa_ms": 98.66,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_09",
+      "filename": "hold_doc_09.txt",
+      "format": "txt",
+      "domain": "holdout_science",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 23.81,
+      "avg_qa_ms": 106.05,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_10",
+      "filename": "hold_doc_10.docx",
+      "format": "docx",
+      "domain": "holdout_pronoun_table",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 129.39,
+      "avg_qa_ms": 78.73,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_11",
+      "filename": "hold_doc_11.pdf",
+      "format": "pdf",
+      "domain": "holdout_conflict",
+      "upload_status": "success",
+      "expected_count": 5,
+      "extracted_count": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 4,
+      "qa_passed": 4,
+      "ingest_ms": 27.05,
+      "avg_qa_ms": 77.18,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_12",
+      "filename": "hold_doc_12.txt",
+      "format": "txt",
+      "domain": "holdout_geography",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 29.24,
+      "avg_qa_ms": 63.79,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_13",
+      "filename": "hold_doc_13.docx",
+      "format": "docx",
+      "domain": "holdout_cs",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 153.0,
+      "avg_qa_ms": 68.14,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_14",
+      "filename": "hold_doc_14.pdf",
+      "format": "pdf",
+      "domain": "holdout_profile",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 30.59,
+      "avg_qa_ms": 65.27,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_15",
+      "filename": "hold_doc_15.txt",
+      "format": "txt",
+      "domain": "holdout_science",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 19.31,
+      "avg_qa_ms": 68.37,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_16",
+      "filename": "hold_doc_16.docx",
+      "format": "docx",
+      "domain": "holdout_pronoun_table",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 74.19,
+      "avg_qa_ms": 48.15,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_17",
+      "filename": "hold_doc_17.pdf",
+      "format": "pdf",
+      "domain": "holdout_conflict",
+      "upload_status": "success",
+      "expected_count": 5,
+      "extracted_count": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 4,
+      "qa_passed": 4,
+      "ingest_ms": 21.39,
+      "avg_qa_ms": 44.55,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_18",
+      "filename": "hold_doc_18.txt",
+      "format": "txt",
+      "domain": "holdout_geography",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 16.81,
+      "avg_qa_ms": 46.78,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_19",
+      "filename": "hold_doc_19.docx",
+      "format": "docx",
+      "domain": "holdout_cs",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 46.32,
+      "avg_qa_ms": 34.75,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_20",
+      "filename": "hold_doc_20.pdf",
+      "format": "pdf",
+      "domain": "holdout_profile",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 23.62,
+      "avg_qa_ms": 51.9,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_21",
+      "filename": "hold_doc_21.txt",
+      "format": "txt",
+      "domain": "holdout_science",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 15.01,
+      "avg_qa_ms": 55.89,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_22",
+      "filename": "hold_doc_22.docx",
+      "format": "docx",
+      "domain": "holdout_pronoun_table",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 46.89,
+      "avg_qa_ms": 71.97,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_23",
+      "filename": "hold_doc_23.pdf",
+      "format": "pdf",
+      "domain": "holdout_conflict",
+      "upload_status": "success",
+      "expected_count": 5,
+      "extracted_count": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 4,
+      "qa_passed": 4,
+      "ingest_ms": 17.91,
+      "avg_qa_ms": 38.55,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_24",
+      "filename": "hold_doc_24.txt",
+      "format": "txt",
+      "domain": "holdout_geography",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 14.77,
+      "avg_qa_ms": 44.73,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_25",
+      "filename": "hold_doc_25.docx",
+      "format": "docx",
+      "domain": "holdout_cs",
+      "upload_status": "success",
+      "expected_count": 8,
+      "extracted_count": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 50.47,
+      "avg_qa_ms": 30.7,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_doc_26",
+      "filename": "hold_doc_26.pdf",
+      "format": "pdf",
+      "domain": "holdout_profile",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 6,
+      "qa_passed": 6,
+      "ingest_ms": 23.76,
+      "avg_qa_ms": 60.44,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_real_txt",
+      "filename": "hold_real_txt.txt",
+      "format": "txt",
+      "domain": "holdout_realistic",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 4,
+      "qa_passed": 4,
+      "ingest_ms": 34.92,
+      "avg_qa_ms": 51.16,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_real_docx",
+      "filename": "hold_real_docx.docx",
+      "format": "docx",
+      "domain": "holdout_realistic",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 4,
+      "qa_passed": 4,
+      "ingest_ms": 60.44,
+      "avg_qa_ms": 53.83,
+      "missing_facts": [],
+      "spurious_facts": []
+    },
+    {
+      "doc_key": "hold_real_pdf",
+      "filename": "hold_real_pdf.pdf",
+      "format": "pdf",
+      "domain": "holdout_realistic",
+      "upload_status": "success",
+      "expected_count": 10,
+      "extracted_count": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "oversized_count": 0,
+      "question_subject_count": 0,
+      "duplicate_count": 0,
+      "qa_total": 4,
+      "qa_passed": 4,
+      "ingest_ms": 23.91,
+      "avg_qa_ms": 58.14,
+      "missing_facts": [],
+      "spurious_facts": []
+    }
+  ],
+  "qa_results": [
+    {
+      "doc_key": "hold_parity_00_txt",
+      "format": "txt",
+      "question": "What is the capital of Valoria500?",
+      "category": "capital",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "The capital of Valoria500 is Aurelia500.",
+      "expected_contains": [
+        "Aurelia500"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 48.83
+    },
+    {
+      "doc_key": "hold_parity_00_txt",
+      "format": "txt",
+      "question": "Where is Aurelia500 located?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Aurelia500 is located in Nordland500.",
+      "expected_contains": [
+        "Nordland500"
+      ],
+      "applied_rule_ids": [
+        "R1"
+      ],
+      "supporting_fact_ids": [
+        1,
+        4
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 75.4
+    },
+    {
+      "doc_key": "hold_parity_00_txt",
+      "format": "txt",
+      "question": "Which continent is Meridian500 located in?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Meridian500 is located in Solaria.",
+      "expected_contains": [
+        "Solaria"
+      ],
+      "applied_rule_ids": [
+        "R10"
+      ],
+      "supporting_fact_ids": [
+        7,
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 103.49
+    },
+    {
+      "doc_key": "hold_parity_00_txt",
+      "format": "txt",
+      "question": "Does Oakhaven500 border Nordland500?",
+      "category": "border",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Oakhaven500 borders Nordland500.",
+      "expected_contains": [
+        "Yes",
+        "Oakhaven500",
+        "Nordland500"
+      ],
+      "applied_rule_ids": [
+        "R4"
+      ],
+      "supporting_fact_ids": [
+        10
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 151.13
+    },
+    {
+      "doc_key": "hold_parity_00_txt",
+      "format": "txt",
+      "question": "What does Valoria500 produce?",
+      "category": "production",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Valoria500 produces wheat.",
+      "expected_contains": [
+        "wheat"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        9
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 61.56
+    },
+    {
+      "doc_key": "hold_parity_00_txt",
+      "format": "txt",
+      "question": "Does Nordland500 border Wakanda?",
+      "category": "border",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 77.57
+    },
+    {
+      "doc_key": "hold_parity_00_docx",
+      "format": "docx",
+      "question": "What is the capital of Valoria500?",
+      "category": "capital",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "The capital of Valoria500 is Aurelia500.",
+      "expected_contains": [
+        "Aurelia500"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 47.59
+    },
+    {
+      "doc_key": "hold_parity_00_docx",
+      "format": "docx",
+      "question": "Where is Aurelia500 located?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Aurelia500 is located in Nordland500.",
+      "expected_contains": [
+        "Nordland500"
+      ],
+      "applied_rule_ids": [
+        "R1"
+      ],
+      "supporting_fact_ids": [
+        1,
+        4
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 64.84
+    },
+    {
+      "doc_key": "hold_parity_00_docx",
+      "format": "docx",
+      "question": "Which continent is Meridian500 located in?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Meridian500 is located in Solaria.",
+      "expected_contains": [
+        "Solaria"
+      ],
+      "applied_rule_ids": [
+        "R10"
+      ],
+      "supporting_fact_ids": [
+        7,
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 59.07
+    },
+    {
+      "doc_key": "hold_parity_00_docx",
+      "format": "docx",
+      "question": "Does Oakhaven500 border Nordland500?",
+      "category": "border",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Oakhaven500 borders Nordland500.",
+      "expected_contains": [
+        "Yes",
+        "Oakhaven500",
+        "Nordland500"
+      ],
+      "applied_rule_ids": [
+        "R4"
+      ],
+      "supporting_fact_ids": [
+        10
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 112.55
+    },
+    {
+      "doc_key": "hold_parity_00_docx",
+      "format": "docx",
+      "question": "What does Valoria500 produce?",
+      "category": "production",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Valoria500 produces wheat.",
+      "expected_contains": [
+        "wheat"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        9
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 78.27
+    },
+    {
+      "doc_key": "hold_parity_00_docx",
+      "format": "docx",
+      "question": "Does Nordland500 border Wakanda?",
+      "category": "border",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 119.37
+    },
+    {
+      "doc_key": "hold_parity_00_pdf",
+      "format": "pdf",
+      "question": "What is the capital of Valoria500?",
+      "category": "capital",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "The capital of Valoria500 is Aurelia500.",
+      "expected_contains": [
+        "Aurelia500"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 96.32
+    },
+    {
+      "doc_key": "hold_parity_00_pdf",
+      "format": "pdf",
+      "question": "Where is Aurelia500 located?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Aurelia500 is located in Nordland500.",
+      "expected_contains": [
+        "Nordland500"
+      ],
+      "applied_rule_ids": [
+        "R1"
+      ],
+      "supporting_fact_ids": [
+        1,
+        4
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 114.77
+    },
+    {
+      "doc_key": "hold_parity_00_pdf",
+      "format": "pdf",
+      "question": "Which continent is Meridian500 located in?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Meridian500 is located in Solaria.",
+      "expected_contains": [
+        "Solaria"
+      ],
+      "applied_rule_ids": [
+        "R10"
+      ],
+      "supporting_fact_ids": [
+        7,
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 81.41
+    },
+    {
+      "doc_key": "hold_parity_00_pdf",
+      "format": "pdf",
+      "question": "Does Oakhaven500 border Nordland500?",
+      "category": "border",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Oakhaven500 borders Nordland500.",
+      "expected_contains": [
+        "Yes",
+        "Oakhaven500",
+        "Nordland500"
+      ],
+      "applied_rule_ids": [
+        "R4"
+      ],
+      "supporting_fact_ids": [
+        10
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 102.4
+    },
+    {
+      "doc_key": "hold_parity_00_pdf",
+      "format": "pdf",
+      "question": "What does Valoria500 produce?",
+      "category": "production",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Valoria500 produces wheat.",
+      "expected_contains": [
+        "wheat"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        9
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 68.09
+    },
+    {
+      "doc_key": "hold_parity_00_pdf",
+      "format": "pdf",
+      "question": "Does Nordland500 border Wakanda?",
+      "category": "border",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 95.47
+    },
+    {
+      "doc_key": "hold_parity_01_txt",
+      "format": "txt",
+      "question": "What is DataFlowX501?",
+      "category": "classification",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "DataFlowX501 is a query language.",
+      "expected_contains": [
+        "query language"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 69.15
+    },
+    {
+      "doc_key": "hold_parity_01_txt",
+      "format": "txt",
+      "question": "Who developed DataFlowX501?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "DataFlowX501 was developed by Prof. Elena Vance.",
+      "expected_contains": [
+        "Prof. Elena Vance"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 51.41
+    },
+    {
+      "doc_key": "hold_parity_01_txt",
+      "format": "txt",
+      "question": "When was DataFlowX501 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "DataFlowX501 was established in 1988.",
+      "expected_contains": [
+        "1988"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 61.77
+    },
+    {
+      "doc_key": "hold_parity_01_txt",
+      "format": "txt",
+      "question": "Is ParserUnit501 a part of DatabaseSystem501?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, ParserUnit501 is part of DatabaseSystem501.",
+      "expected_contains": [
+        "Yes",
+        "ParserUnit501",
+        "DatabaseSystem501"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 111.68
+    },
+    {
+      "doc_key": "hold_parity_01_txt",
+      "format": "txt",
+      "question": "Who is Prof. Elena Vance?",
+      "category": "identity",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Prof. Elena Vance is a computer scientist.",
+      "expected_contains": [
+        "computer scientist"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6,
+        7,
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 48.68
+    },
+    {
+      "doc_key": "hold_parity_01_txt",
+      "format": "txt",
+      "question": "Why was DataFlowX501 created?",
+      "category": "unsupported",
+      "expected_status": "unsupported",
+      "actual_status": "unsupported",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "This question format is not currently supported by DocuMind AI.",
+      "expected_contains": [
+        "not currently supported"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 8.98
+    },
+    {
+      "doc_key": "hold_parity_01_docx",
+      "format": "docx",
+      "question": "What is DataFlowX501?",
+      "category": "classification",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "DataFlowX501 is a query language.",
+      "expected_contains": [
+        "query language"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 53.76
+    },
+    {
+      "doc_key": "hold_parity_01_docx",
+      "format": "docx",
+      "question": "Who developed DataFlowX501?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "DataFlowX501 was developed by Prof. Elena Vance.",
+      "expected_contains": [
+        "Prof. Elena Vance"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 57.21
+    },
+    {
+      "doc_key": "hold_parity_01_docx",
+      "format": "docx",
+      "question": "When was DataFlowX501 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "DataFlowX501 was established in 1988.",
+      "expected_contains": [
+        "1988"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 54.31
+    },
+    {
+      "doc_key": "hold_parity_01_docx",
+      "format": "docx",
+      "question": "Is ParserUnit501 a part of DatabaseSystem501?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, ParserUnit501 is part of DatabaseSystem501.",
+      "expected_contains": [
+        "Yes",
+        "ParserUnit501",
+        "DatabaseSystem501"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 116.55
+    },
+    {
+      "doc_key": "hold_parity_01_docx",
+      "format": "docx",
+      "question": "Who is Prof. Elena Vance?",
+      "category": "identity",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Prof. Elena Vance is a computer scientist.",
+      "expected_contains": [
+        "computer scientist"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6,
+        7,
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 62.97
+    },
+    {
+      "doc_key": "hold_parity_01_docx",
+      "format": "docx",
+      "question": "Why was DataFlowX501 created?",
+      "category": "unsupported",
+      "expected_status": "unsupported",
+      "actual_status": "unsupported",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "This question format is not currently supported by DocuMind AI.",
+      "expected_contains": [
+        "not currently supported"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 16.89
+    },
+    {
+      "doc_key": "hold_parity_01_pdf",
+      "format": "pdf",
+      "question": "What is DataFlowX501?",
+      "category": "classification",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "DataFlowX501 is a query language.",
+      "expected_contains": [
+        "query language"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 95.53
+    },
+    {
+      "doc_key": "hold_parity_01_pdf",
+      "format": "pdf",
+      "question": "Who developed DataFlowX501?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "DataFlowX501 was developed by Prof. Elena Vance.",
+      "expected_contains": [
+        "Prof. Elena Vance"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 63.15
+    },
+    {
+      "doc_key": "hold_parity_01_pdf",
+      "format": "pdf",
+      "question": "When was DataFlowX501 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "DataFlowX501 was established in 1988.",
+      "expected_contains": [
+        "1988"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 62.05
+    },
+    {
+      "doc_key": "hold_parity_01_pdf",
+      "format": "pdf",
+      "question": "Is ParserUnit501 a part of DatabaseSystem501?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, ParserUnit501 is part of DatabaseSystem501.",
+      "expected_contains": [
+        "Yes",
+        "ParserUnit501",
+        "DatabaseSystem501"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 179.73
+    },
+    {
+      "doc_key": "hold_parity_01_pdf",
+      "format": "pdf",
+      "question": "Who is Prof. Elena Vance?",
+      "category": "identity",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Prof. Elena Vance is a computer scientist.",
+      "expected_contains": [
+        "computer scientist"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6,
+        7,
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 72.91
+    },
+    {
+      "doc_key": "hold_parity_01_pdf",
+      "format": "pdf",
+      "question": "Why was DataFlowX501 created?",
+      "category": "unsupported",
+      "expected_status": "unsupported",
+      "actual_status": "unsupported",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "This question format is not currently supported by DocuMind AI.",
+      "expected_contains": [
+        "not currently supported"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 13.04
+    },
+    {
+      "doc_key": "hold_parity_02_txt",
+      "format": "txt",
+      "question": "Who am I?",
+      "category": "name",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Your name is Liam Patel 502.",
+      "expected_contains": [
+        "Liam Patel 502"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 109.83
+    },
+    {
+      "doc_key": "hold_parity_02_txt",
+      "format": "txt",
+      "question": "Where does Liam Patel 502 live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Liam Patel 502 lives in Austin.",
+      "expected_contains": [
+        "Austin"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 110.02
+    },
+    {
+      "doc_key": "hold_parity_02_txt",
+      "format": "txt",
+      "question": "Who works at Orbital Dynamics 502?",
+      "category": "employment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Liam Patel 502 works at Orbital Dynamics 502.",
+      "expected_contains": [
+        "Liam Patel 502"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 121.77
+    },
+    {
+      "doc_key": "hold_parity_02_txt",
+      "format": "txt",
+      "question": "When was UT Austin 502 founded?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "UT Austin 502 was founded in 1883.",
+      "expected_contains": [
+        "1883"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        4
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 111.23
+    },
+    {
+      "doc_key": "hold_parity_02_txt",
+      "format": "txt",
+      "question": "Which country does Austin belong to?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Austin is located in United States.",
+      "expected_contains": [
+        "United States"
+      ],
+      "applied_rule_ids": [
+        "R8"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 111.14
+    },
+    {
+      "doc_key": "hold_parity_02_txt",
+      "format": "txt",
+      "question": "Does Liam Patel 502 have probe cable?",
+      "category": "possession",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Liam Patel 502 has probe cable.",
+      "expected_contains": [
+        "Yes",
+        "Liam Patel 502",
+        "probe cable"
+      ],
+      "applied_rule_ids": [
+        "R11"
+      ],
+      "supporting_fact_ids": [
+        9,
+        10
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 231.58
+    },
+    {
+      "doc_key": "hold_parity_02_docx",
+      "format": "docx",
+      "question": "Who am I?",
+      "category": "name",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Your name is Liam Patel 502.",
+      "expected_contains": [
+        "Liam Patel 502"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 139.84
+    },
+    {
+      "doc_key": "hold_parity_02_docx",
+      "format": "docx",
+      "question": "Where does Liam Patel 502 live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Liam Patel 502 lives in Austin.",
+      "expected_contains": [
+        "Austin"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 111.33
+    },
+    {
+      "doc_key": "hold_parity_02_docx",
+      "format": "docx",
+      "question": "Who works at Orbital Dynamics 502?",
+      "category": "employment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Liam Patel 502 works at Orbital Dynamics 502.",
+      "expected_contains": [
+        "Liam Patel 502"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 110.11
+    },
+    {
+      "doc_key": "hold_parity_02_docx",
+      "format": "docx",
+      "question": "When was UT Austin 502 founded?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "UT Austin 502 was founded in 1883.",
+      "expected_contains": [
+        "1883"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        4
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 74.6
+    },
+    {
+      "doc_key": "hold_parity_02_docx",
+      "format": "docx",
+      "question": "Which country does Austin belong to?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Austin is located in United States.",
+      "expected_contains": [
+        "United States"
+      ],
+      "applied_rule_ids": [
+        "R8"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 86.42
+    },
+    {
+      "doc_key": "hold_parity_02_docx",
+      "format": "docx",
+      "question": "Does Liam Patel 502 have probe cable?",
+      "category": "possession",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Liam Patel 502 has probe cable.",
+      "expected_contains": [
+        "Yes",
+        "Liam Patel 502",
+        "probe cable"
+      ],
+      "applied_rule_ids": [
+        "R11"
+      ],
+      "supporting_fact_ids": [
+        9,
+        10
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 182.95
+    },
+    {
+      "doc_key": "hold_parity_02_pdf",
+      "format": "pdf",
+      "question": "Who am I?",
+      "category": "name",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Your name is Liam Patel 502.",
+      "expected_contains": [
+        "Liam Patel 502"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 150.91
+    },
+    {
+      "doc_key": "hold_parity_02_pdf",
+      "format": "pdf",
+      "question": "Where does Liam Patel 502 live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Liam Patel 502 lives in Austin.",
+      "expected_contains": [
+        "Austin"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 168.78
+    },
+    {
+      "doc_key": "hold_parity_02_pdf",
+      "format": "pdf",
+      "question": "Who works at Orbital Dynamics 502?",
+      "category": "employment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Liam Patel 502 works at Orbital Dynamics 502.",
+      "expected_contains": [
+        "Liam Patel 502"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 197.15
+    },
+    {
+      "doc_key": "hold_parity_02_pdf",
+      "format": "pdf",
+      "question": "When was UT Austin 502 founded?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "UT Austin 502 was founded in 1883.",
+      "expected_contains": [
+        "1883"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        4
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 124.2
+    },
+    {
+      "doc_key": "hold_parity_02_pdf",
+      "format": "pdf",
+      "question": "Which country does Austin belong to?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Austin is located in United States.",
+      "expected_contains": [
+        "United States"
+      ],
+      "applied_rule_ids": [
+        "R8"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 141.56
+    },
+    {
+      "doc_key": "hold_parity_02_pdf",
+      "format": "pdf",
+      "question": "Does Liam Patel 502 have probe cable?",
+      "category": "possession",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Liam Patel 502 has probe cable.",
+      "expected_contains": [
+        "Yes",
+        "Liam Patel 502",
+        "probe cable"
+      ],
+      "applied_rule_ids": [
+        "R11"
+      ],
+      "supporting_fact_ids": [
+        9,
+        10
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 276.1
+    },
+    {
+      "doc_key": "hold_parity_03_txt",
+      "format": "txt",
+      "question": "What is AtmosGrid-503?",
+      "category": "classification",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "AtmosGrid-503 is a weather model.",
+      "expected_contains": [
+        "weather model"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 121.23
+    },
+    {
+      "doc_key": "hold_parity_03_txt",
+      "format": "txt",
+      "question": "Who developed AtmosGrid-503?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "AtmosGrid-503 was developed by Dr. E. V. Morales.",
+      "expected_contains": [
+        "Dr. E. V. Morales"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 78.42
+    },
+    {
+      "doc_key": "hold_parity_03_txt",
+      "format": "txt",
+      "question": "When was AtmosGrid-503 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "AtmosGrid-503 was established in 2016.",
+      "expected_contains": [
+        "2016"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 63.39
+    },
+    {
+      "doc_key": "hold_parity_03_txt",
+      "format": "txt",
+      "question": "Is FluxSolver-503 a part of ForecastPlatform-503?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, FluxSolver-503 is part of ForecastPlatform-503.",
+      "expected_contains": [
+        "Yes",
+        "FluxSolver-503",
+        "ForecastPlatform-503"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 134.57
+    },
+    {
+      "doc_key": "hold_parity_03_txt",
+      "format": "txt",
+      "question": "Which country is Madrid located in?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Madrid is located in Spain.",
+      "expected_contains": [
+        "Spain"
+      ],
+      "applied_rule_ids": [
+        "R8"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 71.03
+    },
+    {
+      "doc_key": "hold_parity_03_txt",
+      "format": "txt",
+      "question": "Does AtmosGrid-503 have wireless radio?",
+      "category": "possession",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 163.48
+    },
+    {
+      "doc_key": "hold_parity_03_docx",
+      "format": "docx",
+      "question": "What is AtmosGrid-503?",
+      "category": "classification",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "AtmosGrid-503 is a weather model.",
+      "expected_contains": [
+        "weather model"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 86.37
+    },
+    {
+      "doc_key": "hold_parity_03_docx",
+      "format": "docx",
+      "question": "Who developed AtmosGrid-503?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "AtmosGrid-503 was developed by Dr. E. V. Morales.",
+      "expected_contains": [
+        "Dr. E. V. Morales"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 66.17
+    },
+    {
+      "doc_key": "hold_parity_03_docx",
+      "format": "docx",
+      "question": "When was AtmosGrid-503 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "AtmosGrid-503 was established in 2016.",
+      "expected_contains": [
+        "2016"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 55.88
+    },
+    {
+      "doc_key": "hold_parity_03_docx",
+      "format": "docx",
+      "question": "Is FluxSolver-503 a part of ForecastPlatform-503?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, FluxSolver-503 is part of ForecastPlatform-503.",
+      "expected_contains": [
+        "Yes",
+        "FluxSolver-503",
+        "ForecastPlatform-503"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 79.46
+    },
+    {
+      "doc_key": "hold_parity_03_docx",
+      "format": "docx",
+      "question": "Which country is Madrid located in?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Madrid is located in Spain.",
+      "expected_contains": [
+        "Spain"
+      ],
+      "applied_rule_ids": [
+        "R8"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 62.99
+    },
+    {
+      "doc_key": "hold_parity_03_docx",
+      "format": "docx",
+      "question": "Does AtmosGrid-503 have wireless radio?",
+      "category": "possession",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 101.47
+    },
+    {
+      "doc_key": "hold_parity_03_pdf",
+      "format": "pdf",
+      "question": "What is AtmosGrid-503?",
+      "category": "classification",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "AtmosGrid-503 is a weather model.",
+      "expected_contains": [
+        "weather model"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 62.15
+    },
+    {
+      "doc_key": "hold_parity_03_pdf",
+      "format": "pdf",
+      "question": "Who developed AtmosGrid-503?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "AtmosGrid-503 was developed by Dr. E. V. Morales.",
+      "expected_contains": [
+        "Dr. E. V. Morales"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 47.38
+    },
+    {
+      "doc_key": "hold_parity_03_pdf",
+      "format": "pdf",
+      "question": "When was AtmosGrid-503 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "AtmosGrid-503 was established in 2016.",
+      "expected_contains": [
+        "2016"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 48.06
+    },
+    {
+      "doc_key": "hold_parity_03_pdf",
+      "format": "pdf",
+      "question": "Is FluxSolver-503 a part of ForecastPlatform-503?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, FluxSolver-503 is part of ForecastPlatform-503.",
+      "expected_contains": [
+        "Yes",
+        "FluxSolver-503",
+        "ForecastPlatform-503"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 116.26
+    },
+    {
+      "doc_key": "hold_parity_03_pdf",
+      "format": "pdf",
+      "question": "Which country is Madrid located in?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Madrid is located in Spain.",
+      "expected_contains": [
+        "Spain"
+      ],
+      "applied_rule_ids": [
+        "R8"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 107.21
+    },
+    {
+      "doc_key": "hold_parity_03_pdf",
+      "format": "pdf",
+      "question": "Does AtmosGrid-503 have wireless radio?",
+      "category": "possession",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 91.23
+    },
+    {
+      "doc_key": "hold_parity_04_txt",
+      "format": "txt",
+      "question": "Who is Dr. Clara Vance 504?",
+      "category": "identity",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Clara Vance 504 is a physicist.",
+      "expected_contains": [
+        "physicist"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 50.83
+    },
+    {
+      "doc_key": "hold_parity_04_txt",
+      "format": "txt",
+      "question": "Where does Dr. Clara Vance 504 live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Clara Vance 504 lives in Zurich.",
+      "expected_contains": [
+        "Zurich"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 56.73
+    },
+    {
+      "doc_key": "hold_parity_04_txt",
+      "format": "txt",
+      "question": "Where does Dr. Clara Vance 504 work?",
+      "category": "employment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Clara Vance 504 works at CERN.",
+      "expected_contains": [
+        "CERN"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 54.94
+    },
+    {
+      "doc_key": "hold_parity_04_txt",
+      "format": "txt",
+      "question": "Who developed RelativityKit504?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "RelativityKit504 was developed by Dr. Clara Vance 504.",
+      "expected_contains": [
+        "Dr. Clara Vance 504"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 54.34
+    },
+    {
+      "doc_key": "hold_parity_04_txt",
+      "format": "txt",
+      "question": "When was RelativityKit504 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "RelativityKit504 was established in 1996.",
+      "expected_contains": [
+        "1996"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 55.51
+    },
+    {
+      "doc_key": "hold_parity_04_txt",
+      "format": "txt",
+      "question": "Is PhotonDetector504 a part of RelativityKit504?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, PhotonDetector504 is part of RelativityKit504.",
+      "expected_contains": [
+        "Yes",
+        "PhotonDetector504",
+        "RelativityKit504"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 80.92
+    },
+    {
+      "doc_key": "hold_parity_04_docx",
+      "format": "docx",
+      "question": "Who is Dr. Clara Vance 504?",
+      "category": "identity",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Clara Vance 504 is a physicist.",
+      "expected_contains": [
+        "physicist"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 50.13
+    },
+    {
+      "doc_key": "hold_parity_04_docx",
+      "format": "docx",
+      "question": "Where does Dr. Clara Vance 504 live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Clara Vance 504 lives in Zurich.",
+      "expected_contains": [
+        "Zurich"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 52.76
+    },
+    {
+      "doc_key": "hold_parity_04_docx",
+      "format": "docx",
+      "question": "Where does Dr. Clara Vance 504 work?",
+      "category": "employment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Clara Vance 504 works at CERN.",
+      "expected_contains": [
+        "CERN"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 64.42
+    },
+    {
+      "doc_key": "hold_parity_04_docx",
+      "format": "docx",
+      "question": "Who developed RelativityKit504?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "RelativityKit504 was developed by Dr. Clara Vance 504.",
+      "expected_contains": [
+        "Dr. Clara Vance 504"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 46.88
+    },
+    {
+      "doc_key": "hold_parity_04_docx",
+      "format": "docx",
+      "question": "When was RelativityKit504 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "RelativityKit504 was established in 1996.",
+      "expected_contains": [
+        "1996"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 44.72
+    },
+    {
+      "doc_key": "hold_parity_04_docx",
+      "format": "docx",
+      "question": "Is PhotonDetector504 a part of RelativityKit504?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, PhotonDetector504 is part of RelativityKit504.",
+      "expected_contains": [
+        "Yes",
+        "PhotonDetector504",
+        "RelativityKit504"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 55.53
+    },
+    {
+      "doc_key": "hold_parity_04_pdf",
+      "format": "pdf",
+      "question": "Who is Dr. Clara Vance 504?",
+      "category": "identity",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Clara Vance 504 is a physicist.",
+      "expected_contains": [
+        "physicist"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 45.11
+    },
+    {
+      "doc_key": "hold_parity_04_pdf",
+      "format": "pdf",
+      "question": "Where does Dr. Clara Vance 504 live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Clara Vance 504 lives in Zurich.",
+      "expected_contains": [
+        "Zurich"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 50.74
+    },
+    {
+      "doc_key": "hold_parity_04_pdf",
+      "format": "pdf",
+      "question": "Where does Dr. Clara Vance 504 work?",
+      "category": "employment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Clara Vance 504 works at CERN.",
+      "expected_contains": [
+        "CERN"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 57.91
+    },
+    {
+      "doc_key": "hold_parity_04_pdf",
+      "format": "pdf",
+      "question": "Who developed RelativityKit504?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "RelativityKit504 was developed by Dr. Clara Vance 504.",
+      "expected_contains": [
+        "Dr. Clara Vance 504"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 42.38
+    },
+    {
+      "doc_key": "hold_parity_04_pdf",
+      "format": "pdf",
+      "question": "When was RelativityKit504 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "RelativityKit504 was established in 1996.",
+      "expected_contains": [
+        "1996"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 58.3
+    },
+    {
+      "doc_key": "hold_parity_04_pdf",
+      "format": "pdf",
+      "question": "Is PhotonDetector504 a part of RelativityKit504?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, PhotonDetector504 is part of RelativityKit504.",
+      "expected_contains": [
+        "Yes",
+        "PhotonDetector504",
+        "RelativityKit504"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 160.94
+    },
+    {
+      "doc_key": "hold_doc_00",
+      "format": "txt",
+      "question": "What is the capital of Valoria600?",
+      "category": "capital",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "The capital of Valoria600 is Aurelia600.",
+      "expected_contains": [
+        "Aurelia600"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 35.03
+    },
+    {
+      "doc_key": "hold_doc_00",
+      "format": "txt",
+      "question": "Where is Aurelia600 located?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Aurelia600 is located in Nordland600.",
+      "expected_contains": [
+        "Nordland600"
+      ],
+      "applied_rule_ids": [
+        "R1"
+      ],
+      "supporting_fact_ids": [
+        1,
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 60.2
+    },
+    {
+      "doc_key": "hold_doc_00",
+      "format": "txt",
+      "question": "Which continent is Meridian600 located in?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Meridian600 is located in Solaria.",
+      "expected_contains": [
+        "Solaria"
+      ],
+      "applied_rule_ids": [
+        "R10"
+      ],
+      "supporting_fact_ids": [
+        6,
+        3,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 50.54
+    },
+    {
+      "doc_key": "hold_doc_00",
+      "format": "txt",
+      "question": "Does Oakhaven600 border Nordland600?",
+      "category": "border",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Oakhaven600 borders Nordland600.",
+      "expected_contains": [
+        "Yes",
+        "Oakhaven600",
+        "Nordland600"
+      ],
+      "applied_rule_ids": [
+        "R4"
+      ],
+      "supporting_fact_ids": [
+        9
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 74.47
+    },
+    {
+      "doc_key": "hold_doc_00",
+      "format": "txt",
+      "question": "What does Valoria600 produce?",
+      "category": "production",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Valoria600 produces wheat.",
+      "expected_contains": [
+        "wheat"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 47.2
+    },
+    {
+      "doc_key": "hold_doc_00",
+      "format": "txt",
+      "question": "Does Nordland600 border Wakanda?",
+      "category": "border",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 73.16
+    },
+    {
+      "doc_key": "hold_doc_01",
+      "format": "docx",
+      "question": "What is DataFlowX601?",
+      "category": "classification",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "DataFlowX601 is a query language.",
+      "expected_contains": [
+        "query language"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 62.26
+    },
+    {
+      "doc_key": "hold_doc_01",
+      "format": "docx",
+      "question": "Who developed DataFlowX601?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "DataFlowX601 was developed by Prof. Elena Vance.",
+      "expected_contains": [
+        "Prof. Elena Vance"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 51.16
+    },
+    {
+      "doc_key": "hold_doc_01",
+      "format": "docx",
+      "question": "When was DataFlowX601 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "DataFlowX601 was established in 1988.",
+      "expected_contains": [
+        "1988"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 37.32
+    },
+    {
+      "doc_key": "hold_doc_01",
+      "format": "docx",
+      "question": "Is ParserUnit601 a part of DatabaseSystem601?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, ParserUnit601 is part of DatabaseSystem601.",
+      "expected_contains": [
+        "Yes",
+        "ParserUnit601",
+        "DatabaseSystem601"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 56.48
+    },
+    {
+      "doc_key": "hold_doc_01",
+      "format": "docx",
+      "question": "Who is Prof. Elena Vance?",
+      "category": "identity",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Prof. Elena Vance is a computer scientist.",
+      "expected_contains": [
+        "computer scientist"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6,
+        7,
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 26.63
+    },
+    {
+      "doc_key": "hold_doc_01",
+      "format": "docx",
+      "question": "Why was DataFlowX601 created?",
+      "category": "unsupported",
+      "expected_status": "unsupported",
+      "actual_status": "unsupported",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "This question format is not currently supported by DocuMind AI.",
+      "expected_contains": [
+        "not currently supported"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 5.97
+    },
+    {
+      "doc_key": "hold_doc_02",
+      "format": "pdf",
+      "question": "Who am I?",
+      "category": "name",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Your name is Liam Patel 602.",
+      "expected_contains": [
+        "Liam Patel 602"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 43.2
+    },
+    {
+      "doc_key": "hold_doc_02",
+      "format": "pdf",
+      "question": "Where does Liam Patel 602 live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Liam Patel 602 lives in Austin.",
+      "expected_contains": [
+        "Austin"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 42.2
+    },
+    {
+      "doc_key": "hold_doc_02",
+      "format": "pdf",
+      "question": "Who works at Orbital Dynamics 602?",
+      "category": "employment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Liam Patel 602 works at Orbital Dynamics 602.",
+      "expected_contains": [
+        "Liam Patel 602"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 44.1
+    },
+    {
+      "doc_key": "hold_doc_02",
+      "format": "pdf",
+      "question": "When was UT Austin 602 founded?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "UT Austin 602 was founded in 1883.",
+      "expected_contains": [
+        "1883"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        4
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 33.56
+    },
+    {
+      "doc_key": "hold_doc_02",
+      "format": "pdf",
+      "question": "Which country does Austin belong to?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Austin is located in United States.",
+      "expected_contains": [
+        "United States"
+      ],
+      "applied_rule_ids": [
+        "R8"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 41.84
+    },
+    {
+      "doc_key": "hold_doc_02",
+      "format": "pdf",
+      "question": "Does Liam Patel 602 have probe cable?",
+      "category": "possession",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Liam Patel 602 has probe cable.",
+      "expected_contains": [
+        "Yes",
+        "Liam Patel 602",
+        "probe cable"
+      ],
+      "applied_rule_ids": [
+        "R11"
+      ],
+      "supporting_fact_ids": [
+        9,
+        10
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 102.5
+    },
+    {
+      "doc_key": "hold_doc_03",
+      "format": "txt",
+      "question": "What is HydroTurbine-4-603?",
+      "category": "classification",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "HydroTurbine-4-603 is an energy generator.",
+      "expected_contains": [
+        "energy generator"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 55.34
+    },
+    {
+      "doc_key": "hold_doc_03",
+      "format": "txt",
+      "question": "Who developed HydroTurbine-4-603?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "HydroTurbine-4-603 was developed by Dr. R. T. Novak.",
+      "expected_contains": [
+        "Dr. R. T. Novak"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 51.75
+    },
+    {
+      "doc_key": "hold_doc_03",
+      "format": "txt",
+      "question": "When was HydroTurbine-4-603 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "HydroTurbine-4-603 was established in 2011.",
+      "expected_contains": [
+        "2011"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 40.97
+    },
+    {
+      "doc_key": "hold_doc_03",
+      "format": "txt",
+      "question": "Is RotorBlade-603 a part of PowerStation-603?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, RotorBlade-603 is part of PowerStation-603.",
+      "expected_contains": [
+        "Yes",
+        "RotorBlade-603",
+        "PowerStation-603"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 60.62
+    },
+    {
+      "doc_key": "hold_doc_03",
+      "format": "txt",
+      "question": "Which country is Graz located in?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Graz is located in Austria.",
+      "expected_contains": [
+        "Austria"
+      ],
+      "applied_rule_ids": [
+        "R8"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 55.93
+    },
+    {
+      "doc_key": "hold_doc_03",
+      "format": "txt",
+      "question": "Does HydroTurbine-4-603 have wireless radio?",
+      "category": "possession",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 103.44
+    },
+    {
+      "doc_key": "hold_doc_04",
+      "format": "docx",
+      "question": "Who is Dr. Clara Vance 604?",
+      "category": "identity",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Clara Vance 604 is a physicist.",
+      "expected_contains": [
+        "physicist"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 81.15
+    },
+    {
+      "doc_key": "hold_doc_04",
+      "format": "docx",
+      "question": "Where does Dr. Clara Vance 604 live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Clara Vance 604 lives in Zurich.",
+      "expected_contains": [
+        "Zurich"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 94.87
+    },
+    {
+      "doc_key": "hold_doc_04",
+      "format": "docx",
+      "question": "Where does Dr. Clara Vance 604 work?",
+      "category": "employment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Clara Vance 604 works at CERN.",
+      "expected_contains": [
+        "CERN"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 105.42
+    },
+    {
+      "doc_key": "hold_doc_04",
+      "format": "docx",
+      "question": "Who developed RelativityKit604?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "RelativityKit604 was developed by Dr. Clara Vance 604.",
+      "expected_contains": [
+        "Dr. Clara Vance 604"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 83.39
+    },
+    {
+      "doc_key": "hold_doc_04",
+      "format": "docx",
+      "question": "When was RelativityKit604 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "RelativityKit604 was established in 1996.",
+      "expected_contains": [
+        "1996"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 60.65
+    },
+    {
+      "doc_key": "hold_doc_04",
+      "format": "docx",
+      "question": "Is PhotonDetector604 a part of RelativityKit604?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, PhotonDetector604 is part of RelativityKit604.",
+      "expected_contains": [
+        "Yes",
+        "PhotonDetector604",
+        "RelativityKit604"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 108.22
+    },
+    {
+      "doc_key": "hold_doc_05",
+      "format": "pdf",
+      "question": "What is the capital of Caelum605?",
+      "category": "capital",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Conflicting information found in the knowledge base: Lyra605 is the capital of Caelum605 (Fact #1); Astron605 is the capital of Caelum605 (Fact #3).",
+      "expected_contains": [
+        "Conflicting information",
+        "Lyra605",
+        "Astron605"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1,
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 34.55
+    },
+    {
+      "doc_key": "hold_doc_05",
+      "format": "pdf",
+      "question": "When was Academy Caelum605 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Conflicting information found in the knowledge base: Academy Caelum605 was established in 1890 (Fact #4); Academy Caelum605 was established in 1894 (Fact #5).",
+      "expected_contains": [
+        "Conflicting information",
+        "1890",
+        "1894"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 42.73
+    },
+    {
+      "doc_key": "hold_doc_05",
+      "format": "pdf",
+      "question": "What is Pluto?",
+      "category": "classification",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 47.83
+    },
+    {
+      "doc_key": "hold_doc_05",
+      "format": "pdf",
+      "question": "What is Atlantis?",
+      "category": "classification",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 52.28
+    },
+    {
+      "doc_key": "hold_doc_06",
+      "format": "txt",
+      "question": "What is the capital of Windmere606?",
+      "category": "capital",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "The capital of Windmere606 is Zephria606.",
+      "expected_contains": [
+        "Zephria606"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 35.23
+    },
+    {
+      "doc_key": "hold_doc_06",
+      "format": "txt",
+      "question": "Where is Zephria606 located?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Zephria606 is located in Sandvale606.",
+      "expected_contains": [
+        "Sandvale606"
+      ],
+      "applied_rule_ids": [
+        "R1"
+      ],
+      "supporting_fact_ids": [
+        1,
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 55.9
+    },
+    {
+      "doc_key": "hold_doc_06",
+      "format": "txt",
+      "question": "Which continent is Suncrest606 located in?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Suncrest606 is located in Meridion.",
+      "expected_contains": [
+        "Meridion"
+      ],
+      "applied_rule_ids": [
+        "R10"
+      ],
+      "supporting_fact_ids": [
+        6,
+        3,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 47.01
+    },
+    {
+      "doc_key": "hold_doc_06",
+      "format": "txt",
+      "question": "Does Ashford606 border Sandvale606?",
+      "category": "border",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Ashford606 borders Sandvale606.",
+      "expected_contains": [
+        "Yes",
+        "Ashford606",
+        "Sandvale606"
+      ],
+      "applied_rule_ids": [
+        "R4"
+      ],
+      "supporting_fact_ids": [
+        9
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 58.71
+    },
+    {
+      "doc_key": "hold_doc_06",
+      "format": "txt",
+      "question": "What does Windmere606 produce?",
+      "category": "production",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Windmere606 produces spices.",
+      "expected_contains": [
+        "spices"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 33.93
+    },
+    {
+      "doc_key": "hold_doc_06",
+      "format": "txt",
+      "question": "Does Sandvale606 border Wakanda?",
+      "category": "border",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 56.31
+    },
+    {
+      "doc_key": "hold_doc_07",
+      "format": "docx",
+      "question": "What is AstroCalc607?",
+      "category": "classification",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "AstroCalc607 is an astronomy toolkit.",
+      "expected_contains": [
+        "astronomy toolkit"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 52.71
+    },
+    {
+      "doc_key": "hold_doc_07",
+      "format": "docx",
+      "question": "Who developed AstroCalc607?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "AstroCalc607 was developed by Dr. Hannah Becker.",
+      "expected_contains": [
+        "Dr. Hannah Becker"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 49.94
+    },
+    {
+      "doc_key": "hold_doc_07",
+      "format": "docx",
+      "question": "When was AstroCalc607 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "AstroCalc607 was established in 1999.",
+      "expected_contains": [
+        "1999"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 36.24
+    },
+    {
+      "doc_key": "hold_doc_07",
+      "format": "docx",
+      "question": "Is OrbitSolver607 a part of SpaceObservatory607?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, OrbitSolver607 is part of SpaceObservatory607.",
+      "expected_contains": [
+        "Yes",
+        "OrbitSolver607",
+        "SpaceObservatory607"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 67.83
+    },
+    {
+      "doc_key": "hold_doc_07",
+      "format": "docx",
+      "question": "Who is Dr. Hannah Becker?",
+      "category": "identity",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Hannah Becker is a computer scientist.",
+      "expected_contains": [
+        "computer scientist"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6,
+        7,
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 46.2
+    },
+    {
+      "doc_key": "hold_doc_07",
+      "format": "docx",
+      "question": "Why was AstroCalc607 created?",
+      "category": "unsupported",
+      "expected_status": "unsupported",
+      "actual_status": "unsupported",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "This question format is not currently supported by DocuMind AI.",
+      "expected_contains": [
+        "not currently supported"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 6.14
+    },
+    {
+      "doc_key": "hold_doc_08",
+      "format": "pdf",
+      "question": "Who am I?",
+      "category": "name",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Your name is Lucas Silva 608.",
+      "expected_contains": [
+        "Lucas Silva 608"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 95.2
+    },
+    {
+      "doc_key": "hold_doc_08",
+      "format": "pdf",
+      "question": "Where does Lucas Silva 608 live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Lucas Silva 608 lives in Campinas.",
+      "expected_contains": [
+        "Campinas"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 102.59
+    },
+    {
+      "doc_key": "hold_doc_08",
+      "format": "pdf",
+      "question": "Who works at PetroBio 608?",
+      "category": "employment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Lucas Silva 608 works at PetroBio 608.",
+      "expected_contains": [
+        "Lucas Silva 608"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 102.8
+    },
+    {
+      "doc_key": "hold_doc_08",
+      "format": "pdf",
+      "question": "When was UNICAMP 608 founded?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "UNICAMP 608 was founded in 1966.",
+      "expected_contains": [
+        "1966"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        4
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 74.01
+    },
+    {
+      "doc_key": "hold_doc_08",
+      "format": "pdf",
+      "question": "Which country does Campinas belong to?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Campinas is located in Brazil.",
+      "expected_contains": [
+        "Brazil"
+      ],
+      "applied_rule_ids": [
+        "R8"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 68.61
+    },
+    {
+      "doc_key": "hold_doc_08",
+      "format": "pdf",
+      "question": "Does Lucas Silva 608 have rotor?",
+      "category": "possession",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Lucas Silva 608 has rotor.",
+      "expected_contains": [
+        "Yes",
+        "Lucas Silva 608",
+        "rotor"
+      ],
+      "applied_rule_ids": [
+        "R11"
+      ],
+      "supporting_fact_ids": [
+        9,
+        10
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 148.77
+    },
+    {
+      "doc_key": "hold_doc_09",
+      "format": "txt",
+      "question": "What is HydroTurbine-4-609?",
+      "category": "classification",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "HydroTurbine-4-609 is an energy generator.",
+      "expected_contains": [
+        "energy generator"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 75.57
+    },
+    {
+      "doc_key": "hold_doc_09",
+      "format": "txt",
+      "question": "Who developed HydroTurbine-4-609?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "HydroTurbine-4-609 was developed by Dr. R. T. Novak.",
+      "expected_contains": [
+        "Dr. R. T. Novak"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 73.8
+    },
+    {
+      "doc_key": "hold_doc_09",
+      "format": "txt",
+      "question": "When was HydroTurbine-4-609 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "HydroTurbine-4-609 was established in 2011.",
+      "expected_contains": [
+        "2011"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 74.27
+    },
+    {
+      "doc_key": "hold_doc_09",
+      "format": "txt",
+      "question": "Is RotorBlade-609 a part of PowerStation-609?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, RotorBlade-609 is part of PowerStation-609.",
+      "expected_contains": [
+        "Yes",
+        "RotorBlade-609",
+        "PowerStation-609"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 130.61
+    },
+    {
+      "doc_key": "hold_doc_09",
+      "format": "txt",
+      "question": "Which country is Graz located in?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Graz is located in Austria.",
+      "expected_contains": [
+        "Austria"
+      ],
+      "applied_rule_ids": [
+        "R8"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 105.19
+    },
+    {
+      "doc_key": "hold_doc_09",
+      "format": "txt",
+      "question": "Does HydroTurbine-4-609 have wireless radio?",
+      "category": "possession",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 176.86
+    },
+    {
+      "doc_key": "hold_doc_10",
+      "format": "docx",
+      "question": "Who is Dr. Meera Krishnan 610?",
+      "category": "identity",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Meera Krishnan 610 is a biologist.",
+      "expected_contains": [
+        "biologist"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 66.33
+    },
+    {
+      "doc_key": "hold_doc_10",
+      "format": "docx",
+      "question": "Where does Dr. Meera Krishnan 610 live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Meera Krishnan 610 lives in Chennai.",
+      "expected_contains": [
+        "Chennai"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 83.09
+    },
+    {
+      "doc_key": "hold_doc_10",
+      "format": "docx",
+      "question": "Where does Dr. Meera Krishnan 610 work?",
+      "category": "employment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Meera Krishnan 610 works at BioGenome.",
+      "expected_contains": [
+        "BioGenome"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 83.0
+    },
+    {
+      "doc_key": "hold_doc_10",
+      "format": "docx",
+      "question": "Who developed GeneTracer610?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "GeneTracer610 was developed by Dr. Meera Krishnan 610.",
+      "expected_contains": [
+        "Dr. Meera Krishnan 610"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 78.02
+    },
+    {
+      "doc_key": "hold_doc_10",
+      "format": "docx",
+      "question": "When was GeneTracer610 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "GeneTracer610 was established in 2010.",
+      "expected_contains": [
+        "2010"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 58.56
+    },
+    {
+      "doc_key": "hold_doc_10",
+      "format": "docx",
+      "question": "Is SequencerChip610 a part of GeneTracer610?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, SequencerChip610 is part of GeneTracer610.",
+      "expected_contains": [
+        "Yes",
+        "SequencerChip610",
+        "GeneTracer610"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 103.39
+    },
+    {
+      "doc_key": "hold_doc_11",
+      "format": "pdf",
+      "question": "What is the capital of Tundra611?",
+      "category": "capital",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Conflicting information found in the knowledge base: Kora611 is the capital of Tundra611 (Fact #1); Zephyr611 is the capital of Tundra611 (Fact #3).",
+      "expected_contains": [
+        "Conflicting information",
+        "Kora611",
+        "Zephyr611"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1,
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 69.44
+    },
+    {
+      "doc_key": "hold_doc_11",
+      "format": "pdf",
+      "question": "When was Academy Tundra611 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Conflicting information found in the knowledge base: Academy Tundra611 was established in 1922 (Fact #4); Academy Tundra611 was established in 1925 (Fact #5).",
+      "expected_contains": [
+        "Conflicting information",
+        "1922",
+        "1925"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 86.49
+    },
+    {
+      "doc_key": "hold_doc_11",
+      "format": "pdf",
+      "question": "What is Pluto?",
+      "category": "classification",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 90.23
+    },
+    {
+      "doc_key": "hold_doc_11",
+      "format": "pdf",
+      "question": "What is Atlantis?",
+      "category": "classification",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 62.57
+    },
+    {
+      "doc_key": "hold_doc_12",
+      "format": "txt",
+      "question": "What is the capital of Highland612?",
+      "category": "capital",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "The capital of Highland612 is Kestrelia612.",
+      "expected_contains": [
+        "Kestrelia612"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 60.34
+    },
+    {
+      "doc_key": "hold_doc_12",
+      "format": "txt",
+      "question": "Where is Kestrelia612 located?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Kestrelia612 is located in Eastreach612.",
+      "expected_contains": [
+        "Eastreach612"
+      ],
+      "applied_rule_ids": [
+        "R1"
+      ],
+      "supporting_fact_ids": [
+        1,
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 51.6
+    },
+    {
+      "doc_key": "hold_doc_12",
+      "format": "txt",
+      "question": "Which continent is Portsmouth612 located in?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Portsmouth612 is located in Thalassia.",
+      "expected_contains": [
+        "Thalassia"
+      ],
+      "applied_rule_ids": [
+        "R10"
+      ],
+      "supporting_fact_ids": [
+        6,
+        3,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 45.77
+    },
+    {
+      "doc_key": "hold_doc_12",
+      "format": "txt",
+      "question": "Does Greendale612 border Eastreach612?",
+      "category": "border",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Greendale612 borders Eastreach612.",
+      "expected_contains": [
+        "Yes",
+        "Greendale612",
+        "Eastreach612"
+      ],
+      "applied_rule_ids": [
+        "R4"
+      ],
+      "supporting_fact_ids": [
+        9
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 81.75
+    },
+    {
+      "doc_key": "hold_doc_12",
+      "format": "txt",
+      "question": "What does Highland612 produce?",
+      "category": "production",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Highland612 produces timber.",
+      "expected_contains": [
+        "timber"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 49.16
+    },
+    {
+      "doc_key": "hold_doc_12",
+      "format": "txt",
+      "question": "Does Eastreach612 border Wakanda?",
+      "category": "border",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 94.11
+    },
+    {
+      "doc_key": "hold_doc_13",
+      "format": "docx",
+      "question": "What is VectorFree613?",
+      "category": "classification",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "VectorFree613 is a symbolic engine.",
+      "expected_contains": [
+        "symbolic engine"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 99.86
+    },
+    {
+      "doc_key": "hold_doc_13",
+      "format": "docx",
+      "question": "Who developed VectorFree613?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "VectorFree613 was developed by Dr. Clara Lind.",
+      "expected_contains": [
+        "Dr. Clara Lind"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 106.83
+    },
+    {
+      "doc_key": "hold_doc_13",
+      "format": "docx",
+      "question": "When was VectorFree613 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "VectorFree613 was established in 2004.",
+      "expected_contains": [
+        "2004"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 106.62
+    },
+    {
+      "doc_key": "hold_doc_13",
+      "format": "docx",
+      "question": "Is TripleStore613 a part of SemanticWorkspace613?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, TripleStore613 is part of SemanticWorkspace613.",
+      "expected_contains": [
+        "Yes",
+        "TripleStore613",
+        "SemanticWorkspace613"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 54.8
+    },
+    {
+      "doc_key": "hold_doc_13",
+      "format": "docx",
+      "question": "Who is Dr. Clara Lind?",
+      "category": "identity",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Clara Lind is a computer scientist.",
+      "expected_contains": [
+        "computer scientist"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6,
+        7,
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 34.08
+    },
+    {
+      "doc_key": "hold_doc_13",
+      "format": "docx",
+      "question": "Why was VectorFree613 created?",
+      "category": "unsupported",
+      "expected_status": "unsupported",
+      "actual_status": "unsupported",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "This question format is not currently supported by DocuMind AI.",
+      "expected_contains": [
+        "not currently supported"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 6.62
+    },
+    {
+      "doc_key": "hold_doc_14",
+      "format": "pdf",
+      "question": "Who am I?",
+      "category": "name",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Your name is Noah Weber 614.",
+      "expected_contains": [
+        "Noah Weber 614"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 58.58
+    },
+    {
+      "doc_key": "hold_doc_14",
+      "format": "pdf",
+      "question": "Where does Noah Weber 614 live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Noah Weber 614 lives in Munich.",
+      "expected_contains": [
+        "Munich"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 65.66
+    },
+    {
+      "doc_key": "hold_doc_14",
+      "format": "pdf",
+      "question": "Who works at Bavaria Optics 614?",
+      "category": "employment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Noah Weber 614 works at Bavaria Optics 614.",
+      "expected_contains": [
+        "Noah Weber 614"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 87.24
+    },
+    {
+      "doc_key": "hold_doc_14",
+      "format": "pdf",
+      "question": "When was TU Munich 614 founded?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "TU Munich 614 was founded in 1868.",
+      "expected_contains": [
+        "1868"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        4
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 54.68
+    },
+    {
+      "doc_key": "hold_doc_14",
+      "format": "pdf",
+      "question": "Which country does Munich belong to?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Munich is located in Germany.",
+      "expected_contains": [
+        "Germany"
+      ],
+      "applied_rule_ids": [
+        "R8"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 45.8
+    },
+    {
+      "doc_key": "hold_doc_14",
+      "format": "pdf",
+      "question": "Does Noah Weber 614 have laser diode?",
+      "category": "possession",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Noah Weber 614 has laser diode.",
+      "expected_contains": [
+        "Yes",
+        "Noah Weber 614",
+        "laser diode"
+      ],
+      "applied_rule_ids": [
+        "R11"
+      ],
+      "supporting_fact_ids": [
+        9,
+        10
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 79.64
+    },
+    {
+      "doc_key": "hold_doc_15",
+      "format": "txt",
+      "question": "What is HydroTurbine-4-615?",
+      "category": "classification",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "HydroTurbine-4-615 is an energy generator.",
+      "expected_contains": [
+        "energy generator"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 54.34
+    },
+    {
+      "doc_key": "hold_doc_15",
+      "format": "txt",
+      "question": "Who developed HydroTurbine-4-615?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "HydroTurbine-4-615 was developed by Dr. R. T. Novak.",
+      "expected_contains": [
+        "Dr. R. T. Novak"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 47.87
+    },
+    {
+      "doc_key": "hold_doc_15",
+      "format": "txt",
+      "question": "When was HydroTurbine-4-615 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "HydroTurbine-4-615 was established in 2011.",
+      "expected_contains": [
+        "2011"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 45.1
+    },
+    {
+      "doc_key": "hold_doc_15",
+      "format": "txt",
+      "question": "Is RotorBlade-615 a part of PowerStation-615?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, RotorBlade-615 is part of PowerStation-615.",
+      "expected_contains": [
+        "Yes",
+        "RotorBlade-615",
+        "PowerStation-615"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 81.92
+    },
+    {
+      "doc_key": "hold_doc_15",
+      "format": "txt",
+      "question": "Which country is Graz located in?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Graz is located in Austria.",
+      "expected_contains": [
+        "Austria"
+      ],
+      "applied_rule_ids": [
+        "R8"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 78.53
+    },
+    {
+      "doc_key": "hold_doc_15",
+      "format": "txt",
+      "question": "Does HydroTurbine-4-615 have wireless radio?",
+      "category": "possession",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 102.46
+    },
+    {
+      "doc_key": "hold_doc_16",
+      "format": "docx",
+      "question": "Who is Dr. Clara Vance 616?",
+      "category": "identity",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Clara Vance 616 is a physicist.",
+      "expected_contains": [
+        "physicist"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 44.16
+    },
+    {
+      "doc_key": "hold_doc_16",
+      "format": "docx",
+      "question": "Where does Dr. Clara Vance 616 live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Clara Vance 616 lives in Zurich.",
+      "expected_contains": [
+        "Zurich"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 56.27
+    },
+    {
+      "doc_key": "hold_doc_16",
+      "format": "docx",
+      "question": "Where does Dr. Clara Vance 616 work?",
+      "category": "employment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Clara Vance 616 works at CERN.",
+      "expected_contains": [
+        "CERN"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 59.34
+    },
+    {
+      "doc_key": "hold_doc_16",
+      "format": "docx",
+      "question": "Who developed RelativityKit616?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "RelativityKit616 was developed by Dr. Clara Vance 616.",
+      "expected_contains": [
+        "Dr. Clara Vance 616"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 45.7
+    },
+    {
+      "doc_key": "hold_doc_16",
+      "format": "docx",
+      "question": "When was RelativityKit616 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "RelativityKit616 was established in 1996.",
+      "expected_contains": [
+        "1996"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 33.42
+    },
+    {
+      "doc_key": "hold_doc_16",
+      "format": "docx",
+      "question": "Is PhotonDetector616 a part of RelativityKit616?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, PhotonDetector616 is part of RelativityKit616.",
+      "expected_contains": [
+        "Yes",
+        "PhotonDetector616",
+        "RelativityKit616"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 50.0
+    },
+    {
+      "doc_key": "hold_doc_17",
+      "format": "pdf",
+      "question": "What is the capital of Caelum617?",
+      "category": "capital",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Conflicting information found in the knowledge base: Lyra617 is the capital of Caelum617 (Fact #1); Astron617 is the capital of Caelum617 (Fact #3).",
+      "expected_contains": [
+        "Conflicting information",
+        "Lyra617",
+        "Astron617"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1,
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 41.81
+    },
+    {
+      "doc_key": "hold_doc_17",
+      "format": "pdf",
+      "question": "When was Academy Caelum617 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Conflicting information found in the knowledge base: Academy Caelum617 was established in 1890 (Fact #4); Academy Caelum617 was established in 1894 (Fact #5).",
+      "expected_contains": [
+        "Conflicting information",
+        "1890",
+        "1894"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 49.2
+    },
+    {
+      "doc_key": "hold_doc_17",
+      "format": "pdf",
+      "question": "What is Pluto?",
+      "category": "classification",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 43.74
+    },
+    {
+      "doc_key": "hold_doc_17",
+      "format": "pdf",
+      "question": "What is Atlantis?",
+      "category": "classification",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 43.46
+    },
+    {
+      "doc_key": "hold_doc_18",
+      "format": "txt",
+      "question": "What is the capital of Ironhold618?",
+      "category": "capital",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "The capital of Ironhold618 is Drakonia618.",
+      "expected_contains": [
+        "Drakonia618"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 31.89
+    },
+    {
+      "doc_key": "hold_doc_18",
+      "format": "txt",
+      "question": "Where is Drakonia618 located?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Drakonia618 is located in Stormbay618.",
+      "expected_contains": [
+        "Stormbay618"
+      ],
+      "applied_rule_ids": [
+        "R1"
+      ],
+      "supporting_fact_ids": [
+        1,
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 54.32
+    },
+    {
+      "doc_key": "hold_doc_18",
+      "format": "txt",
+      "question": "Which continent is Goldcrest618 located in?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Goldcrest618 is located in Hyperia.",
+      "expected_contains": [
+        "Hyperia"
+      ],
+      "applied_rule_ids": [
+        "R10"
+      ],
+      "supporting_fact_ids": [
+        6,
+        3,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 47.54
+    },
+    {
+      "doc_key": "hold_doc_18",
+      "format": "txt",
+      "question": "Does Oakridge618 border Stormbay618?",
+      "category": "border",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Oakridge618 borders Stormbay618.",
+      "expected_contains": [
+        "Yes",
+        "Oakridge618",
+        "Stormbay618"
+      ],
+      "applied_rule_ids": [
+        "R4"
+      ],
+      "supporting_fact_ids": [
+        9
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 60.26
+    },
+    {
+      "doc_key": "hold_doc_18",
+      "format": "txt",
+      "question": "What does Ironhold618 produce?",
+      "category": "production",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Ironhold618 produces cocoa.",
+      "expected_contains": [
+        "cocoa"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 35.46
+    },
+    {
+      "doc_key": "hold_doc_18",
+      "format": "txt",
+      "question": "Does Stormbay618 border Wakanda?",
+      "category": "border",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 51.24
+    },
+    {
+      "doc_key": "hold_doc_19",
+      "format": "docx",
+      "question": "What is QuantumSym619?",
+      "category": "classification",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "QuantumSym619 is an algebra system.",
+      "expected_contains": [
+        "algebra system"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 42.49
+    },
+    {
+      "doc_key": "hold_doc_19",
+      "format": "docx",
+      "question": "Who developed QuantumSym619?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "QuantumSym619 was developed by Dr. Mei Lin.",
+      "expected_contains": [
+        "Dr. Mei Lin"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 36.99
+    },
+    {
+      "doc_key": "hold_doc_19",
+      "format": "docx",
+      "question": "When was QuantumSym619 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "QuantumSym619 was established in 2012.",
+      "expected_contains": [
+        "2012"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 37.01
+    },
+    {
+      "doc_key": "hold_doc_19",
+      "format": "docx",
+      "question": "Is MatrixSolver619 a part of MathWorkbench619?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, MatrixSolver619 is part of MathWorkbench619.",
+      "expected_contains": [
+        "Yes",
+        "MatrixSolver619",
+        "MathWorkbench619"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 54.71
+    },
+    {
+      "doc_key": "hold_doc_19",
+      "format": "docx",
+      "question": "Who is Dr. Mei Lin?",
+      "category": "identity",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Mei Lin is a computer scientist.",
+      "expected_contains": [
+        "computer scientist"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6,
+        7,
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 31.3
+    },
+    {
+      "doc_key": "hold_doc_19",
+      "format": "docx",
+      "question": "Why was QuantumSym619 created?",
+      "category": "unsupported",
+      "expected_status": "unsupported",
+      "actual_status": "unsupported",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "This question format is not currently supported by DocuMind AI.",
+      "expected_contains": [
+        "not currently supported"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 6.01
+    },
+    {
+      "doc_key": "hold_doc_20",
+      "format": "pdf",
+      "question": "Who am I?",
+      "category": "name",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Your name is Rohan Sharma 620.",
+      "expected_contains": [
+        "Rohan Sharma 620"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 45.84
+    },
+    {
+      "doc_key": "hold_doc_20",
+      "format": "pdf",
+      "question": "Where does Rohan Sharma 620 live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Rohan Sharma 620 lives in Mysore.",
+      "expected_contains": [
+        "Mysore"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 45.58
+    },
+    {
+      "doc_key": "hold_doc_20",
+      "format": "pdf",
+      "question": "Who works at Apex Labs 620?",
+      "category": "employment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Rohan Sharma 620 works at Apex Labs 620.",
+      "expected_contains": [
+        "Rohan Sharma 620"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 53.09
+    },
+    {
+      "doc_key": "hold_doc_20",
+      "format": "pdf",
+      "question": "When was Ramaiah Institute 620 founded?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Ramaiah Institute 620 was founded in 1998.",
+      "expected_contains": [
+        "1998"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        4
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 37.01
+    },
+    {
+      "doc_key": "hold_doc_20",
+      "format": "pdf",
+      "question": "Which country does Mysore belong to?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Mysore is located in India.",
+      "expected_contains": [
+        "India"
+      ],
+      "applied_rule_ids": [
+        "R8"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 43.08
+    },
+    {
+      "doc_key": "hold_doc_20",
+      "format": "pdf",
+      "question": "Does Rohan Sharma 620 have SSD drive?",
+      "category": "possession",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Rohan Sharma 620 has SSD drive.",
+      "expected_contains": [
+        "Yes",
+        "Rohan Sharma 620",
+        "SSD drive"
+      ],
+      "applied_rule_ids": [
+        "R11"
+      ],
+      "supporting_fact_ids": [
+        9,
+        10
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 86.83
+    },
+    {
+      "doc_key": "hold_doc_21",
+      "format": "txt",
+      "question": "What is HydroTurbine-4-621?",
+      "category": "classification",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "HydroTurbine-4-621 is an energy generator.",
+      "expected_contains": [
+        "energy generator"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 47.47
+    },
+    {
+      "doc_key": "hold_doc_21",
+      "format": "txt",
+      "question": "Who developed HydroTurbine-4-621?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "HydroTurbine-4-621 was developed by Dr. R. T. Novak.",
+      "expected_contains": [
+        "Dr. R. T. Novak"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 42.72
+    },
+    {
+      "doc_key": "hold_doc_21",
+      "format": "txt",
+      "question": "When was HydroTurbine-4-621 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "HydroTurbine-4-621 was established in 2011.",
+      "expected_contains": [
+        "2011"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 51.47
+    },
+    {
+      "doc_key": "hold_doc_21",
+      "format": "txt",
+      "question": "Is RotorBlade-621 a part of PowerStation-621?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, RotorBlade-621 is part of PowerStation-621.",
+      "expected_contains": [
+        "Yes",
+        "RotorBlade-621",
+        "PowerStation-621"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 68.46
+    },
+    {
+      "doc_key": "hold_doc_21",
+      "format": "txt",
+      "question": "Which country is Graz located in?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Graz is located in Austria.",
+      "expected_contains": [
+        "Austria"
+      ],
+      "applied_rule_ids": [
+        "R8"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 42.88
+    },
+    {
+      "doc_key": "hold_doc_21",
+      "format": "txt",
+      "question": "Does HydroTurbine-4-621 have wireless radio?",
+      "category": "possession",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 82.34
+    },
+    {
+      "doc_key": "hold_doc_22",
+      "format": "docx",
+      "question": "Who is Dr. Meera Krishnan 622?",
+      "category": "identity",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Meera Krishnan 622 is a biologist.",
+      "expected_contains": [
+        "biologist"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 56.53
+    },
+    {
+      "doc_key": "hold_doc_22",
+      "format": "docx",
+      "question": "Where does Dr. Meera Krishnan 622 live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Meera Krishnan 622 lives in Chennai.",
+      "expected_contains": [
+        "Chennai"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 75.48
+    },
+    {
+      "doc_key": "hold_doc_22",
+      "format": "docx",
+      "question": "Where does Dr. Meera Krishnan 622 work?",
+      "category": "employment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Meera Krishnan 622 works at BioGenome.",
+      "expected_contains": [
+        "BioGenome"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 78.68
+    },
+    {
+      "doc_key": "hold_doc_22",
+      "format": "docx",
+      "question": "Who developed GeneTracer622?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "GeneTracer622 was developed by Dr. Meera Krishnan 622.",
+      "expected_contains": [
+        "Dr. Meera Krishnan 622"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 64.85
+    },
+    {
+      "doc_key": "hold_doc_22",
+      "format": "docx",
+      "question": "When was GeneTracer622 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "GeneTracer622 was established in 2010.",
+      "expected_contains": [
+        "2010"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 59.73
+    },
+    {
+      "doc_key": "hold_doc_22",
+      "format": "docx",
+      "question": "Is SequencerChip622 a part of GeneTracer622?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, SequencerChip622 is part of GeneTracer622.",
+      "expected_contains": [
+        "Yes",
+        "SequencerChip622",
+        "GeneTracer622"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 96.58
+    },
+    {
+      "doc_key": "hold_doc_23",
+      "format": "pdf",
+      "question": "What is the capital of Tundra623?",
+      "category": "capital",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Conflicting information found in the knowledge base: Kora623 is the capital of Tundra623 (Fact #1); Zephyr623 is the capital of Tundra623 (Fact #3).",
+      "expected_contains": [
+        "Conflicting information",
+        "Kora623",
+        "Zephyr623"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1,
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 27.88
+    },
+    {
+      "doc_key": "hold_doc_23",
+      "format": "pdf",
+      "question": "When was Academy Tundra623 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Conflicting information found in the knowledge base: Academy Tundra623 was established in 1922 (Fact #4); Academy Tundra623 was established in 1925 (Fact #5).",
+      "expected_contains": [
+        "Conflicting information",
+        "1922",
+        "1925"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 40.5
+    },
+    {
+      "doc_key": "hold_doc_23",
+      "format": "pdf",
+      "question": "What is Pluto?",
+      "category": "classification",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 42.88
+    },
+    {
+      "doc_key": "hold_doc_23",
+      "format": "pdf",
+      "question": "What is Atlantis?",
+      "category": "classification",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 42.96
+    },
+    {
+      "doc_key": "hold_doc_24",
+      "format": "txt",
+      "question": "What is the capital of Sunland624?",
+      "category": "capital",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "The capital of Sunland624 is Osteria624.",
+      "expected_contains": [
+        "Osteria624"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 32.47
+    },
+    {
+      "doc_key": "hold_doc_24",
+      "format": "txt",
+      "question": "Where is Osteria624 located?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Osteria624 is located in Coastline624.",
+      "expected_contains": [
+        "Coastline624"
+      ],
+      "applied_rule_ids": [
+        "R1"
+      ],
+      "supporting_fact_ids": [
+        1,
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 46.05
+    },
+    {
+      "doc_key": "hold_doc_24",
+      "format": "txt",
+      "question": "Which continent is Fairview624 located in?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Fairview624 is located in Oceania.",
+      "expected_contains": [
+        "Oceania"
+      ],
+      "applied_rule_ids": [
+        "R10"
+      ],
+      "supporting_fact_ids": [
+        6,
+        3,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 52.31
+    },
+    {
+      "doc_key": "hold_doc_24",
+      "format": "txt",
+      "question": "Does Kingsford624 border Coastline624?",
+      "category": "border",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Kingsford624 borders Coastline624.",
+      "expected_contains": [
+        "Yes",
+        "Kingsford624",
+        "Coastline624"
+      ],
+      "applied_rule_ids": [
+        "R4"
+      ],
+      "supporting_fact_ids": [
+        9
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 51.9
+    },
+    {
+      "doc_key": "hold_doc_24",
+      "format": "txt",
+      "question": "What does Sunland624 produce?",
+      "category": "production",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Sunland624 produces coffee.",
+      "expected_contains": [
+        "coffee"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 27.17
+    },
+    {
+      "doc_key": "hold_doc_24",
+      "format": "txt",
+      "question": "Does Coastline624 border Wakanda?",
+      "category": "border",
+      "expected_status": "unknown",
+      "actual_status": "unknown",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "I could not find sufficient information in the knowledge base to answer this question.",
+      "expected_contains": [
+        "could not find"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 58.49
+    },
+    {
+      "doc_key": "hold_doc_25",
+      "format": "docx",
+      "question": "What is ChronoOS625?",
+      "category": "classification",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "ChronoOS625 is an operating system.",
+      "expected_contains": [
+        "operating system"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 40.94
+    },
+    {
+      "doc_key": "hold_doc_25",
+      "format": "docx",
+      "question": "Who developed ChronoOS625?",
+      "category": "creator",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "ChronoOS625 was developed by Dr. Nadia Petrova.",
+      "expected_contains": [
+        "Dr. Nadia Petrova"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 40.92
+    },
+    {
+      "doc_key": "hold_doc_25",
+      "format": "docx",
+      "question": "When was ChronoOS625 established?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "ChronoOS625 was established in 1991.",
+      "expected_contains": [
+        "1991"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 30.67
+    },
+    {
+      "doc_key": "hold_doc_25",
+      "format": "docx",
+      "question": "Is Scheduler625 a part of ServerArchitecture625?",
+      "category": "part_whole",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Scheduler625 is part of ServerArchitecture625.",
+      "expected_contains": [
+        "Yes",
+        "Scheduler625",
+        "ServerArchitecture625"
+      ],
+      "applied_rule_ids": [
+        "R3"
+      ],
+      "supporting_fact_ids": [
+        4,
+        5
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 40.31
+    },
+    {
+      "doc_key": "hold_doc_25",
+      "format": "docx",
+      "question": "Who is Dr. Nadia Petrova?",
+      "category": "identity",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Dr. Nadia Petrova is a computer scientist.",
+      "expected_contains": [
+        "computer scientist"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6,
+        7,
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 26.48
+    },
+    {
+      "doc_key": "hold_doc_25",
+      "format": "docx",
+      "question": "Why was ChronoOS625 created?",
+      "category": "unsupported",
+      "expected_status": "unsupported",
+      "actual_status": "unsupported",
+      "expected_type": "none",
+      "actual_type": "none",
+      "actual_answer": "This question format is not currently supported by DocuMind AI.",
+      "expected_contains": [
+        "not currently supported"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 4.87
+    },
+    {
+      "doc_key": "hold_doc_26",
+      "format": "pdf",
+      "question": "Who am I?",
+      "category": "name",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Your name is Ethan Brooks 626.",
+      "expected_contains": [
+        "Ethan Brooks 626"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        1
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 43.26
+    },
+    {
+      "doc_key": "hold_doc_26",
+      "format": "pdf",
+      "question": "Where does Ethan Brooks 626 live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Ethan Brooks 626 lives in Boston.",
+      "expected_contains": [
+        "Boston"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 55.08
+    },
+    {
+      "doc_key": "hold_doc_26",
+      "format": "pdf",
+      "question": "Who works at AeroCore 626?",
+      "category": "employment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Ethan Brooks 626 works at AeroCore 626.",
+      "expected_contains": [
+        "Ethan Brooks 626"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 59.88
+    },
+    {
+      "doc_key": "hold_doc_26",
+      "format": "pdf",
+      "question": "When was MIT 626 founded?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "MIT 626 was founded in 1861.",
+      "expected_contains": [
+        "1861"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        4
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 39.02
+    },
+    {
+      "doc_key": "hold_doc_26",
+      "format": "pdf",
+      "question": "Which country does Boston belong to?",
+      "category": "location",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Boston is located in United States.",
+      "expected_contains": [
+        "United States"
+      ],
+      "applied_rule_ids": [
+        "R8"
+      ],
+      "supporting_fact_ids": [
+        7,
+        8
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 45.76
+    },
+    {
+      "doc_key": "hold_doc_26",
+      "format": "pdf",
+      "question": "Does Ethan Brooks 626 have flight controller?",
+      "category": "possession",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Ethan Brooks 626 has flight controller.",
+      "expected_contains": [
+        "Yes",
+        "Ethan Brooks 626",
+        "flight controller"
+      ],
+      "applied_rule_ids": [
+        "R11"
+      ],
+      "supporting_fact_ids": [
+        9,
+        10
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 119.62
+    },
+    {
+      "doc_key": "hold_real_txt",
+      "format": "txt",
+      "question": "Where does Johannes Kepler live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Johannes Kepler lives in Prague.",
+      "expected_contains": [
+        "Prague"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 51.13
+    },
+    {
+      "doc_key": "hold_real_txt",
+      "format": "txt",
+      "question": "What is the capital of Czech Republic?",
+      "category": "capital",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "The capital of Czech Republic is Prague.",
+      "expected_contains": [
+        "Prague"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 33.49
+    },
+    {
+      "doc_key": "hold_real_txt",
+      "format": "txt",
+      "question": "Does Poland border Czech Republic?",
+      "category": "border",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Poland borders Czech Republic.",
+      "expected_contains": [
+        "Yes",
+        "Poland",
+        "Czech Republic"
+      ],
+      "applied_rule_ids": [
+        "R4"
+      ],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 77.1
+    },
+    {
+      "doc_key": "hold_real_txt",
+      "format": "txt",
+      "question": "When was University of Bologna founded?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "University of Bologna was founded in 1088.",
+      "expected_contains": [
+        "1088"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        7
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 42.92
+    },
+    {
+      "doc_key": "hold_real_docx",
+      "format": "docx",
+      "question": "Where does Johannes Kepler live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Johannes Kepler lives in Prague.",
+      "expected_contains": [
+        "Prague"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 61.89
+    },
+    {
+      "doc_key": "hold_real_docx",
+      "format": "docx",
+      "question": "What is the capital of Czech Republic?",
+      "category": "capital",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "The capital of Czech Republic is Prague.",
+      "expected_contains": [
+        "Prague"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 33.94
+    },
+    {
+      "doc_key": "hold_real_docx",
+      "format": "docx",
+      "question": "Does Poland border Czech Republic?",
+      "category": "border",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Poland borders Czech Republic.",
+      "expected_contains": [
+        "Yes",
+        "Poland",
+        "Czech Republic"
+      ],
+      "applied_rule_ids": [
+        "R4"
+      ],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 77.05
+    },
+    {
+      "doc_key": "hold_real_docx",
+      "format": "docx",
+      "question": "When was University of Bologna founded?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "University of Bologna was founded in 1088.",
+      "expected_contains": [
+        "1088"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        7
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 42.45
+    },
+    {
+      "doc_key": "hold_real_pdf",
+      "format": "pdf",
+      "question": "Where does Johannes Kepler live?",
+      "category": "residence",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "Johannes Kepler lives in Prague.",
+      "expected_contains": [
+        "Prague"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        2
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 55.26
+    },
+    {
+      "doc_key": "hold_real_pdf",
+      "format": "pdf",
+      "question": "What is the capital of Czech Republic?",
+      "category": "capital",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "The capital of Czech Republic is Prague.",
+      "expected_contains": [
+        "Prague"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        3
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 34.9
+    },
+    {
+      "doc_key": "hold_real_pdf",
+      "format": "pdf",
+      "question": "Does Poland border Czech Republic?",
+      "category": "border",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "inferred",
+      "actual_type": "inferred",
+      "actual_answer": "Yes, Poland borders Czech Republic.",
+      "expected_contains": [
+        "Yes",
+        "Poland",
+        "Czech Republic"
+      ],
+      "applied_rule_ids": [
+        "R4"
+      ],
+      "supporting_fact_ids": [
+        6
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 84.39
+    },
+    {
+      "doc_key": "hold_real_pdf",
+      "format": "pdf",
+      "question": "When was University of Bologna founded?",
+      "category": "establishment",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_type": "direct",
+      "actual_type": "direct",
+      "actual_answer": "University of Bologna was founded in 1088.",
+      "expected_contains": [
+        "1088"
+      ],
+      "applied_rule_ids": [],
+      "supporting_fact_ids": [
+        7
+      ],
+      "prov_ok": true,
+      "passed": true,
+      "latency_ms": 57.99
+    }
+  ]
+}

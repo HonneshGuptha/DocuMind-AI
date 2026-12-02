@@ -162,6 +162,21 @@ class QuestionParser:
     # --------------------------------------------------------------------------
 
     def _parse_capital(self, q: str, orig_q: str) -> StructuredQuery:
+        # Boolean: "Is Bangalore the capital of Karnataka?"
+        m_bool = re.match(r'^is\s+(?P<e1>.+?)\s+(?:the\s+)?capital(?:\s+city)?\s+of\s+(?P<e2>.+?)\s*\?*$', q, re.IGNORECASE)
+        if m_bool:
+            subj = clean_entity(m_bool.group('e1'))
+            obj = clean_entity(m_bool.group('e2'))
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='capital',
+                subject=subj,
+                predicate='capital of',
+                object=obj,
+                expected_answer_field='boolean',
+                parsing_status='success'
+            )
+
         # Pattern A: "What is Bangalore the capital of?" -> Subject: Bangalore, Pred: capital of, Target: object
         m_rev = re.match(r'^(?:what|which)\s+is\s+(?P<entity>.+?)\s+the\s+capital\s+of\s*\?*$', q, re.IGNORECASE)
         if m_rev:
@@ -259,6 +274,30 @@ class QuestionParser:
                 parsing_status='success'
             )
 
+        # Boolean: "Does Honnesh live in Bangalore?" / "Do I live in Bangalore?"
+        m_bool = re.match(r'^does\s+(?P<e1>.+?)\s+(?:live|reside|stay)\s+in\s+(?P<e2>.+?)\s*\?*$', q, re.IGNORECASE)
+        if m_bool:
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='residence',
+                subject=clean_entity(m_bool.group('e1')),
+                predicate='lives in',
+                object=clean_entity(m_bool.group('e2')),
+                expected_answer_field='boolean',
+                parsing_status='success'
+            )
+        m_bool_i = re.match(r'^do\s+i\s+(?:live|reside|stay)\s+in\s+(?P<e2>.+?)\s*\?*$', q, re.IGNORECASE)
+        if m_bool_i:
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='residence',
+                subject='Speaker',
+                predicate='lives in',
+                object=clean_entity(m_bool_i.group('e2')),
+                expected_answer_field='boolean',
+                parsing_status='success'
+            )
+
         return self._unsupported_query(orig_q, 'residence')
 
     def _parse_employment(self, q: str, orig_q: str) -> StructuredQuery:
@@ -290,6 +329,30 @@ class QuestionParser:
                 predicate='works at',
                 object=None,
                 expected_answer_field='object',
+                parsing_status='success'
+            )
+
+        # Boolean: "Does Honnesh work at KPMG?" / "Do I work at KPMG?"
+        m_bool = re.match(r'^does\s+(?P<e1>.+?)\s+work\s+(?:at|for|in)\s+(?P<e2>.+?)\s*\?*$', q, re.IGNORECASE)
+        if m_bool:
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='employment',
+                subject=clean_entity(m_bool.group('e1')),
+                predicate='works at',
+                object=clean_entity(m_bool.group('e2')),
+                expected_answer_field='boolean',
+                parsing_status='success'
+            )
+        m_bool_i = re.match(r'^do\s+i\s+work\s+(?:at|for|in)\s+(?P<e2>.+?)\s*\?*$', q, re.IGNORECASE)
+        if m_bool_i:
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='employment',
+                subject='Speaker',
+                predicate='works at',
+                object=clean_entity(m_bool_i.group('e2')),
+                expected_answer_field='boolean',
                 parsing_status='success'
             )
 
@@ -352,6 +415,30 @@ class QuestionParser:
                 predicate='studies at',
                 object=None,
                 expected_answer_field='object',
+                parsing_status='success'
+            )
+
+        # Boolean: "Does Honnesh study at RUAS?" / "Do I study at RUAS?"
+        m_bool = re.match(r'^does\s+(?P<e1>.+?)\s+(?:study\s+at|attend)\s+(?P<e2>.+?)\s*\?*$', q, re.IGNORECASE)
+        if m_bool:
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='education',
+                subject=clean_entity(m_bool.group('e1')),
+                predicate='studies at',
+                object=clean_entity(m_bool.group('e2')),
+                expected_answer_field='boolean',
+                parsing_status='success'
+            )
+        m_bool_i = re.match(r'^do\s+i\s+(?:study\s+at|attend)\s+(?P<e2>.+?)\s*\?*$', q, re.IGNORECASE)
+        if m_bool_i:
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='education',
+                subject='Speaker',
+                predicate='studies at',
+                object=clean_entity(m_bool_i.group('e2')),
+                expected_answer_field='boolean',
                 parsing_status='success'
             )
 
@@ -485,9 +572,22 @@ class QuestionParser:
         return self._unsupported_query(orig_q, 'possession')
 
     def _parse_establishment(self, q: str, orig_q: str) -> StructuredQuery:
-        m = re.match(r'^(?:when|(?:in\s+)?(?:what|which)\s+year)\s+was\s+(?P<entity>.+?)\s+(?P<action>founded|established|created|built)\s*\?*$', q, re.IGNORECASE)
-        if not m:
-            m = re.match(r'^when\s+was\s+(?P<entity>.+?)\s+started\s*\?*$', q, re.IGNORECASE)
+        m_bool = re.match(r'^was\s+(?P<e1>.+?)\s+(?P<action>founded|established|created|built|started)\s+in\s+(?P<e2>.+?)\s*\?*$', q, re.IGNORECASE)
+        if m_bool:
+            subj = clean_entity(m_bool.group('e1'))
+            obj = clean_entity(m_bool.group('e2'))
+            action = m_bool.group('action').lower()
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='establishment',
+                subject=subj,
+                predicate=f"{action} in",
+                object=obj,
+                expected_answer_field='boolean',
+                parsing_status='success'
+            )
+
+        m = re.match(r'^(?:when|(?:in\s+)?(?:what|which)\s+year)\s+was\s+(?P<entity>.+?)\s+(?P<action>founded|established|created|built|started)\s*\?*$', q, re.IGNORECASE)
 
         if m:
             subj = clean_entity(m.group('entity'))
@@ -505,6 +605,30 @@ class QuestionParser:
         return self._unsupported_query(orig_q, 'establishment')
 
     def _parse_creator(self, q: str, orig_q: str) -> StructuredQuery:
+        # Boolean: "Was Python developed by Guido?" / "Did Guido develop Python?"
+        m_bool = re.match(r'^was\s+(?P<e1>.+?)\s+(?P<action>developed|invented|authored|created|written|discovered)\s+by\s+(?P<e2>.+?)\s*\?*$', q, re.IGNORECASE)
+        if not m_bool:
+            m_bool = re.match(r'^did\s+(?P<e2>.+?)\s+(?P<action>develop|invent|author|create|write|discover)\s+(?P<e1>.+?)\s*\?*$', q, re.IGNORECASE)
+        if m_bool:
+            act = m_bool.group('action').lower()
+            act_map = {
+                'develop': 'developed by', 'developed': 'developed by',
+                'invent': 'invented by', 'invented': 'invented by',
+                'author': 'authored by', 'authored': 'authored by',
+                'write': 'written by', 'written': 'written by',
+                'discover': 'discovered by', 'discovered': 'discovered by',
+                'create': 'developed by', 'created': 'developed by',
+            }
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='creator',
+                subject=clean_entity(m_bool.group('e1')),
+                predicate=act_map.get(act, f"{act} by"),
+                object=clean_entity(m_bool.group('e2')),
+                expected_answer_field='boolean',
+                parsing_status='success'
+            )
+
         m = re.match(r'^who\s+(?P<action>developed|invented|authored|created|wrote|discovered)\s+(?P<entity>.+?)\s*\?*$', q, re.IGNORECASE)
         if not m:
             m = re.match(r'^who\s+was\s+(?P<entity>.+?)\s+(?P<action>developed|invented|authored|created|written|discovered)\s+by\s*\?*$', q, re.IGNORECASE)
@@ -616,9 +740,23 @@ class QuestionParser:
         return self._unsupported_query(orig_q, 'border')
 
     def _parse_production(self, q: str, orig_q: str) -> StructuredQuery:
+        m_bool = re.match(r'^does\s+(?P<e1>.+?)\s+(?:produce|manufacture)\s+(?P<e2>.+?)\s*\?*$', q, re.IGNORECASE)
+        if not m_bool:
+            m_bool = re.match(r'^is\s+(?P<e2>.+?)\s+(?:produced|manufactured)\s+by\s+(?P<e1>.+?)\s*\?*$', q, re.IGNORECASE)
+        if m_bool:
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='production',
+                subject=clean_entity(m_bool.group('e1')),
+                predicate='produces',
+                object=clean_entity(m_bool.group('e2')),
+                expected_answer_field='boolean',
+                parsing_status='success'
+            )
+
         m = re.match(r'^(?:what|which\s+goods?|which\s+products?)\s+does\s+(?P<entity>.+?)\s+(?:produce|manufacture)\s*\?*$', q, re.IGNORECASE)
         if not m:
-            m = re.match(r'^what\s+is\s+produced\s+by\s+(?P<entity>.+?)\s*\?*$', q, re.IGNORECASE)
+            m = re.match(r'^what\s+is\s+(?:produced|manufactured)\s+by\s+(?P<entity>.+?)\s*\?*$', q, re.IGNORECASE)
 
         if m:
             subj = clean_entity(m.group('entity'))
@@ -687,7 +825,7 @@ class QuestionParser:
             )
 
         # Pattern B: "Is Karnataka a state in India?"
-        m_region = re.match(r'^is\s+(?P<e1>.+?)\s+a\s+(?P<type>state|city|country|province|continent)\s+in\s+(?P<e2>.+?)\s*\?*$', q, re.IGNORECASE)
+        m_region = re.match(r'^is\s+(?P<e1>.+?)\s+a\s+(?P<type>state|city|country|province|district|territory|continent)\s+in\s+(?P<e2>.+?)\s*\?*$', q, re.IGNORECASE)
         if m_region:
             subj = clean_entity(m_region.group('e1'))
             obj = clean_entity(m_region.group('e2'))

@@ -16,6 +16,17 @@ from .fact_extractor import FactExtractor
 from modules.document_processor import DocumentContent
 
 
+_FACT_SELECT_COLS = (
+    "fact_id, document_id, subject, predicate, object, source_sentence, "
+    "sentence_index, canonical_predicate, subject_entity_id, object_entity_id, fact_status"
+)
+
+
+def _escape_like(val: str) -> str:
+    """Escape SQLite LIKE metacharacters so literal % and _ match literally."""
+    return val.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
 class KnowledgeBaseRepository:
     """
     Relational repository for storing and querying extracted knowledge facts
@@ -221,15 +232,15 @@ class KnowledgeBaseRepository:
 
     def get_all_facts(self, limit: Optional[int] = None, offset: int = 0) -> List[Fact]:
         """Retrieve all facts with optional pagination."""
-        query = """
-        SELECT fact_id, document_id, subject, predicate, object, source_sentence, sentence_index
+        query = f"""
+        SELECT {_FACT_SELECT_COLS}
         FROM facts
         ORDER BY fact_id ASC
         """
         params = []
         if limit is not None:
             query += " LIMIT ? OFFSET ?"
-            params.extend([limit, offset])
+            params.extend([limit, max(0, offset)])
 
         conn = self._get_connection()
         try:
@@ -240,8 +251,8 @@ class KnowledgeBaseRepository:
 
     def get_facts_by_document(self, document_id: int) -> List[Fact]:
         """Retrieve all facts originating from a specific document ID."""
-        query = """
-        SELECT fact_id, document_id, subject, predicate, object, source_sentence, sentence_index
+        query = f"""
+        SELECT {_FACT_SELECT_COLS}
         FROM facts
         WHERE document_id = ?
         ORDER BY sentence_index ASC;
@@ -283,24 +294,25 @@ class KnowledgeBaseRepository:
                 conditions.append("LOWER(subject) = LOWER(?)")
                 params.append(subject.strip())
             else:
-                conditions.append("LOWER(subject) LIKE LOWER(?)")
-                params.append(f"%{subject.strip()}%")
+                conditions.append("LOWER(subject) LIKE LOWER(?) ESCAPE '\\'")
+                params.append(f"%{_escape_like(subject.strip())}%")
 
         if predicate:
             if exact:
-                conditions.append("LOWER(predicate) = LOWER(?)")
-                params.append(predicate.strip())
+                conditions.append("(LOWER(predicate) = LOWER(?) OR LOWER(canonical_predicate) = LOWER(?))")
+                p_clean = predicate.strip()
+                params.extend([p_clean, p_clean])
             else:
-                conditions.append("LOWER(predicate) LIKE LOWER(?)")
-                params.append(f"%{predicate.strip()}%")
+                conditions.append("LOWER(predicate) LIKE LOWER(?) ESCAPE '\\'")
+                params.append(f"%{_escape_like(predicate.strip())}%")
 
         if object:
             if exact:
                 conditions.append("LOWER(object) = LOWER(?)")
                 params.append(object.strip())
             else:
-                conditions.append("LOWER(object) LIKE LOWER(?)")
-                params.append(f"%{object.strip()}%")
+                conditions.append("LOWER(object) LIKE LOWER(?) ESCAPE '\\'")
+                params.append(f"%{_escape_like(object.strip())}%")
 
         if document_id is not None:
             conditions.append("document_id = ?")
@@ -311,7 +323,7 @@ class KnowledgeBaseRepository:
             where_clause = "WHERE " + " AND ".join(conditions)
 
         query = f"""
-        SELECT fact_id, document_id, subject, predicate, object, source_sentence, sentence_index
+        SELECT {_FACT_SELECT_COLS}
         FROM facts
         {where_clause}
         ORDER BY fact_id ASC;

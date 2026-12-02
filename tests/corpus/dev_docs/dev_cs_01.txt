@@ -1,0 +1,1 @@
+DataFlowX21 is a query language. Prof. Elena Vance developed "DataFlowX21". DataFlowX21 was established in 1988. ParserUnit21 is part of ExecutionEngine21. ExecutionEngine21 is part of DatabaseSystem21. Prof. Elena Vance is a computer scientist. Prof. Elena Vance works at DatabaseSystem21 Lab. DatabaseSystem21 Lab is located in Boston.

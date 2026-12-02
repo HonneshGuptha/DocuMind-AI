@@ -29,8 +29,8 @@ class ForwardChainer:
 
     def __init__(self,
                  rules: Optional[List[InferenceRule]] = None,
-                 max_iterations: int = 10,
-                 max_facts: int = 100):
+                 max_iterations: int = 12,
+                 max_facts: int = 500):
         """
         Initialize the forward chaining inference engine.
         
@@ -207,8 +207,8 @@ class ForwardChainer:
 
 def forward_chain(working_memory: WorkingMemory,
                   rules: Optional[List[InferenceRule]] = None,
-                  max_iterations: int = 10,
-                  max_facts: int = 100) -> ReasoningResult:
+                  max_iterations: int = 12,
+                  max_facts: int = 500) -> ReasoningResult:
     """
     Convenience function to execute forward chaining on a WorkingMemory instance.
     """

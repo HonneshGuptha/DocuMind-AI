@@ -218,7 +218,7 @@ class PDFReportBuilder:
             ("DOCUMENTS", str(meta.get('total_documents', 0)), "Registered & parsed"),
             ("KB FACTS", str(meta.get('total_facts', 0)), "SPO Triples stored"),
             ("QUERIES ASKED", str(meta.get('total_queries', 0)), "Persisted interactions"),
-            ("ACTIVE RULES", str(meta.get('active_rules', 4)), "Deductive rules (R1-R4)")
+            ("ACTIVE RULES", str(meta.get('active_rules', 11)), f"Deductive rules (R1-R{meta.get('active_rules', 11)})")
         ]
 
         for i, (label, val, desc) in enumerate(metrics):

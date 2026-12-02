@@ -91,9 +91,15 @@ def get_connection(db_path: Optional[str] = None) -> sqlite3.Connection:
     if dirname:
         os.makedirs(dirname, exist_ok=True)
     
-    conn = sqlite3.connect(resolved_path)
+    conn = sqlite3.connect(resolved_path, timeout=30.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
+    conn.execute("PRAGMA busy_timeout = 5000;")
+    if resolved_path != ":memory:":
+        try:
+            conn.execute("PRAGMA journal_mode = WAL;")
+        except sqlite3.OperationalError:
+            pass
     return conn
 
 

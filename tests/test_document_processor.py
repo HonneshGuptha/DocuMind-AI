@@ -9,6 +9,7 @@ import codecs
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import fitz  # PyMuPDF
 import docx  # python-docx
@@ -26,6 +27,19 @@ from modules.document_processor import (
 
 class TestDocumentProcessor(unittest.TestCase):
     """Test suite for document extraction, format validation, and error handling."""
+
+    def test_parser_resource_limits(self):
+        pdf_path = os.path.join(self.test_dir, 'bounds.pdf')
+        with fitz.open() as pdf:
+            pdf.new_page().insert_text((40, 40), 'Measured prose.')
+            pdf.save(pdf_path)
+        for setting in ('MAX_PDF_PAGES', 'MAX_EXTRACTED_CHARS'):
+            with patch('modules.document_processor.extractor.' + setting, 0):
+                self.assertIn('limit', PDFExtractor().extract(pdf_path).error_message)
+        doc_path = os.path.join(self.test_dir, 'bounds.docx')
+        docx.Document().save(doc_path)
+        with patch('modules.document_processor.extractor.MAX_DOCX_EXPANDED_BYTES', 1):
+            self.assertIn('limit', DOCXExtractor().extract(doc_path).error_message)
 
     @classmethod
     def setUpClass(cls):

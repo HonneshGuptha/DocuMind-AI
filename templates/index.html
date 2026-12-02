@@ -136,7 +136,7 @@
                     <div class="status-indicator-dot online"></div>
                     <div class="status-text-wrap">
                         <div class="status-title">Symbolic Engine Online</div>
-                        <div class="status-subtitle">R1 to R4 Rules &bull; Deterministic</div>
+                        <div class="status-subtitle">R1 to R{{ stats.active_rules_count }} Rules &bull; Deterministic</div>
                     </div>
                 </div>
                 <div class="sidebar-compliance-note">
@@ -190,7 +190,7 @@
                         <span id="theme-label-text">Obsidian Dark</span>
                     </button>
                     <span class="badge badge-success">&#10003; Classical AI</span>
-                    <span class="badge badge-indigo">4 Rules Active</span>
+                    <span class="badge badge-indigo">{{ stats.active_rules_count }} Rules Active</span>
                     <span class="badge badge-neutral">16 MB Limit</span>
                 </div>
             </header>
@@ -253,9 +253,9 @@
                                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                                 </div>
                             </div>
-                            <div class="kpi-value">4</div>
+                            <div class="kpi-value" id="stat-active-rules">{{ stats.active_rules_count }}</div>
                             <div class="kpi-footer">
-                                <span class="kpi-caption">R1, R2, R3, R4 Active</span>
+                                <span class="kpi-caption">R1 to R{{ stats.active_rules_count }} Rules Active</span>
                             </div>
                         </div>
                     </div>
@@ -298,7 +298,7 @@
                                     <div class="arch-step-box">
                                         <div class="step-num-badge">04</div>
                                         <div class="step-title">Symbolic Reasoning</div>
-                                        <div class="step-desc">Forward and backward chaining with R1 to R4 production rules.</div>
+                                        <div class="step-desc">Forward and backward chaining with R1 to R{{ stats.active_rules_count }} production rules.</div>
                                     </div>
                                     <div class="arch-step-box">
                                         <div class="step-num-badge">05</div>
@@ -844,9 +844,9 @@
                                         <p class="card-subtitle">Granular evaluation of all 21 canonical scenarios.</p>
                                     </div>
                                     <div class="filter-btn-group">
-                                        <button type="button" class="btn btn-sm btn-outline active" onclick="filterEvalCases('all')">All (21)</button>
-                                        <button type="button" class="btn btn-sm btn-outline" onclick="filterEvalCases('pass')">Passed</button>
-                                        <button type="button" class="btn btn-sm btn-outline" onclick="filterEvalCases('fail')">Failed</button>
+                                        <button type="button" class="btn btn-sm btn-outline active" onclick="filterEvalCases('all', this)">All (21)</button>
+                                        <button type="button" class="btn btn-sm btn-outline" onclick="filterEvalCases('pass', this)">Passed</button>
+                                        <button type="button" class="btn btn-sm btn-outline" onclick="filterEvalCases('fail', this)">Failed</button>
                                     </div>
                                 </div>
                                 <div class="table-container">

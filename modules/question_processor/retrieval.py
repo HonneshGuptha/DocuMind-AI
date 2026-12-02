@@ -9,6 +9,7 @@ Uses indexed SQL queries against the existing SQLite database.
 No vector similarity, no embeddings, no RAG frameworks, no LLMs.
 """
 
+import re
 from typing import List, Optional, Union, Set
 from modules.knowledge_base.repository import KnowledgeBaseRepository
 from modules.knowledge_base.models import Fact
@@ -90,18 +91,23 @@ class QuestionRetriever:
             for s in subj_candidates:
                 for p in pred_candidates:
                     for o in obj_candidates:
-                        matched = self.repository.search_facts(subject=s, predicate=p, object=o)
+                        matched = self.repository.search_facts(subject=s, predicate=p, object=o, exact=True)
                         for f in matched:
                             add_fact_if_new(f)
 
-            # Step A2: Substring / Role matching for classifications (e.g. "student" in "AI and ML engineering student")
+            # Step A2: Word-boundary / Role matching for classifications (e.g. "student" in "AI and ML engineering student")
             if not facts:
                 for s in subj_candidates:
                     for p in pred_candidates:
-                        cand_facts = self.repository.search_facts(subject=s, predicate=p)
+                        cand_facts = self.repository.search_facts(subject=s, predicate=p, exact=True)
                         for f in cand_facts:
                             for o in obj_candidates:
-                                if o.lower() in f.object.lower() or f.object.lower() in o.lower():
+                                o_low = o.lower().strip()
+                                fo_low = f.object.lower().strip()
+                                if o_low == fo_low or (
+                                    query.question_type == 'classification' and
+                                    re.search(rf'\b{re.escape(o_low)}\b', fo_low)
+                                ):
                                     add_fact_if_new(f)
 
         # ----------------------------------------------------------------------
@@ -114,7 +120,7 @@ class QuestionRetriever:
 
             for o in obj_candidates:
                 for p in pred_candidates:
-                    matched = self.repository.search_facts(predicate=p, object=o)
+                    matched = self.repository.search_facts(predicate=p, object=o, exact=True)
                     for f in matched:
                         add_fact_if_new(f)
 
@@ -129,16 +135,16 @@ class QuestionRetriever:
             if pred_candidates:
                 for s in subj_candidates:
                     for p in pred_candidates:
-                        matched = self.repository.search_facts(subject=s, predicate=p)
+                        matched = self.repository.search_facts(subject=s, predicate=p, exact=True)
                         for f in matched:
                             add_fact_if_new(f)
 
                 # Fallback for establishment related predicates
                 if not facts and query.question_type == 'establishment':
                     for s in subj_candidates:
-                        for alt_pred in ['established in', 'founded in', 'created in', 'built in']:
+                        for alt_pred in ['established in', 'founded in', 'created in', 'built in', 'started in']:
                             if alt_pred not in pred_candidates:
-                                matched = self.repository.search_facts(subject=s, predicate=alt_pred)
+                                matched = self.repository.search_facts(subject=s, predicate=alt_pred, exact=True)
                                 for f in matched:
                                     add_fact_if_new(f)
                                 if facts:
@@ -147,17 +153,17 @@ class QuestionRetriever:
                 # Fallback for creator related predicates
                 elif not facts and query.question_type == 'creator':
                     for s in subj_candidates:
-                        for alt_pred in ['developed by', 'invented by', 'authored by', 'written by', 'discovered by']:
+                        for alt_pred in ['developed by', 'invented by', 'authored by', 'written by', 'discovered by', 'created by']:
                             if alt_pred not in pred_candidates:
-                                matched = self.repository.search_facts(subject=s, predicate=alt_pred)
+                                matched = self.repository.search_facts(subject=s, predicate=alt_pred, exact=True)
                                 for f in matched:
                                     add_fact_if_new(f)
                                 if facts:
                                     break
             else:
-                # Open search (Identity queries: find facts where entity is subject OR object)
+                # Open search (Identity queries: find facts where entity is exact subject OR exact object)
                 for s in subj_candidates:
-                    for f in self.repository.search_by_subject(s) + self.repository.search_by_object(s):
+                    for f in self.repository.search_by_subject(s, exact=True) + self.repository.search_by_object(s, exact=True):
                         add_fact_if_new(f)
 
         # ----------------------------------------------------------------------
@@ -165,7 +171,7 @@ class QuestionRetriever:
         # ----------------------------------------------------------------------
         elif query.predicate and not eff_subject and not query.object:
             for p in get_predicate_candidates(query.predicate):
-                for f in self.repository.search_by_predicate(p):
+                for f in self.repository.search_by_predicate(p, exact=True):
                     add_fact_if_new(f)
 
         # 3. Determine status

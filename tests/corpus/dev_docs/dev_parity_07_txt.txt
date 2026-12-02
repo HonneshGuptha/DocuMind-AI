@@ -1,0 +1,3 @@
+1. Technical Specification of CryoCell-7
+
+CryoCell-7 is a cooling chamber that was developed by Prof. J. R. Bennett in the U.S. and Europe (see Fig. 2.1, v1.05). It was established in 2015 with 99.4% calibration stability; however, CryoCell-7 is not a commercial toy, and it has no wireless radio. Inside the hardware, HeatExchanger-7 is part of ThermalCore-7, while ThermalCore-7 is part of CryoModule-7. CryoCell-7 is located in Zurich. Zurich is a city in Zurich Canton, and Zurich Canton is a state in Switzerland. Some visitors ask what is a cooling chamber without reading the manual, whereas engineers verify every component.

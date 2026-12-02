@@ -11,6 +11,7 @@ forward and backward chaining inference, and verifiable provenance tracking.
 import os
 import json
 import io
+import hmac
 from flask import Flask, render_template, request, jsonify, Response, send_file
 from config import Config
 from modules.knowledge_base.database import init_db
@@ -24,6 +25,20 @@ def create_app(config_class=Config):
     """
     app = Flask(__name__)
     app.config.from_object(config_class)
+
+    @app.before_request
+    def require_owner():
+        if request.method not in ('GET', 'HEAD', 'OPTIONS') and request.headers.get('Sec-Fetch-Site') == 'cross-site':
+            return Response('Cross-site write rejected', 403)
+        if request.endpoint != 'reset_workspace' and not app.config['PRIVATE_WORKSPACE']:
+            return None
+        password = app.config.get('OWNER_PASSWORD')
+        auth = request.authorization
+        if (password and auth and auth.type.lower() == 'basic' and auth.username == 'owner'
+                and hmac.compare_digest((auth.password or '').encode(), password.encode())):
+            return None
+        return Response('Owner authentication required', 401,
+                        {'WWW-Authenticate': 'Basic realm="DocuMind workspace"'})
 
     # Ensure runtime directories exist
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
@@ -74,13 +89,16 @@ def create_app(config_class=Config):
 
     @app.route('/api/facts', methods=['GET'])
     def api_facts():
-        """Return stored SPO facts with pagination support."""
+        """Return stored SPO facts with bounded pagination support."""
         try:
             limit = int(request.args.get('limit', 50))
             offset = int(request.args.get('offset', 0))
         except ValueError:
             limit = 50
             offset = 0
+
+        limit = max(1, min(limit, 500))
+        offset = max(0, offset)
 
         facts = app.service.get_all_facts(limit=limit, offset=offset)
         total_facts = app.service.repo.count_facts()
@@ -213,6 +231,9 @@ def create_app(config_class=Config):
         except ValueError:
             limit = 50
             offset = 0
+
+        limit = max(1, min(limit, 500))
+        offset = max(0, offset)
 
         history = app.service.get_query_history(limit=limit, offset=offset)
         total_queries = app.service.repo.count_queries()
