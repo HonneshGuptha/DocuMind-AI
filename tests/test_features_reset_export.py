@@ -52,6 +52,16 @@ class TestFeaturesResetAndExport(unittest.TestCase):
             self.assertEqual(anonymous.get(path).status_code, 401)
             self.assertEqual(self.client.get(path).status_code, 200)
 
+    def test_public_demo_allows_visitors_and_protects_owner_actions(self):
+        self.app.config.update(PUBLIC_DEMO=True, PRIVATE_WORKSPACE=False)
+        visitor = self.app.test_client()
+        self.assertEqual(visitor.get('/').status_code, 200)
+        self.assertEqual(visitor.post('/api/load-sample').status_code, 200)
+        answer = visitor.post('/ask', json={'question': 'What is the capital of Japan?'})
+        self.assertIn('Tokyo', answer.get_json()['answer_text'])
+        self.assertEqual(visitor.get('/api/export/json').status_code, 401)
+        self.assertEqual(visitor.post('/api/workspace/reset').status_code, 401)
+
     def tearDown(self):
         import shutil
         if os.path.exists(self.test_dir):

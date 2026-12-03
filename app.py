@@ -30,7 +30,10 @@ def create_app(config_class=Config):
     def require_owner():
         if request.method not in ('GET', 'HEAD', 'OPTIONS') and request.headers.get('Sec-Fetch-Site') == 'cross-site':
             return Response('Cross-site write rejected', 403)
-        if request.endpoint != 'reset_workspace' and not app.config['PRIVATE_WORKSPACE']:
+        owner_action = request.endpoint == 'reset_workspace' or (
+            app.config['PUBLIC_DEMO'] and request.endpoint in ('export_workspace_json', 'export_workspace_pdf')
+        )
+        if not owner_action and not app.config['PRIVATE_WORKSPACE']:
             return None
         password = app.config.get('OWNER_PASSWORD')
         auth = request.authorization

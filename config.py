@@ -17,11 +17,15 @@ class Config:
     SECRET_KEY = os.environ.get('SECRET_KEY', 'documind-ai-dev-secret-key-2026')
     
     # Storage paths
-    DATA_DIR = os.environ.get('DOCUMIND_DATA_DIR', BASE_DIR)
+    PUBLIC_DEMO = os.environ.get('DOCUMIND_PUBLIC_DEMO', '').lower() == 'true' or (
+        'DOCUMIND_PUBLIC_DEMO' not in os.environ and bool(os.environ.get('RENDER'))
+        and not os.environ.get('DOCUMIND_DATA_DIR')
+    )
+    DATA_DIR = os.environ.get('DOCUMIND_DATA_DIR', os.path.join(BASE_DIR, 'public-demo') if PUBLIC_DEMO else BASE_DIR)
     UPLOAD_FOLDER = os.path.join(DATA_DIR, 'uploads')
     DATABASE_PATH = os.path.join(DATA_DIR, 'database', 'documind.db')
     OWNER_PASSWORD = os.environ.get('DOCUMIND_OWNER_PASSWORD')
-    PRIVATE_WORKSPACE = bool(os.environ.get('RENDER') or OWNER_PASSWORD)
+    PRIVATE_WORKSPACE = not PUBLIC_DEMO and bool(os.environ.get('RENDER') or OWNER_PASSWORD)
     
     # File upload restrictions
     ALLOWED_EXTENSIONS = {'pdf', 'docx', 'txt'}

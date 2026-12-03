@@ -411,6 +411,9 @@
                         <div class="card-header-bar">
                             <div>
                                 <h2 class="card-title">Document Ingestion & Text Extraction</h2>
+                                {% if config.PUBLIC_DEMO %}
+                                <p>Public demo: uploaded facts and question history are visible to other visitors. Use sample documents only.</p>
+                                {% endif %}
                                 <p class="card-subtitle">Module 1 Document Processor (PyMuPDF / python-docx) + Module 2 Fact Extraction.</p>
                             </div>
                         </div>
@@ -651,6 +654,9 @@
                         </div>
 
                         <!-- Query Input Form -->
+                        {% if config.PUBLIC_DEMO %}
+                        <p>Questions and answers appear in the shared demo history.</p>
+                        {% endif %}
                         <form id="ask-form" class="qa-form">
                             <div class="query-input-bar">
                                 <div class="query-icon-wrap" aria-hidden="true">
