@@ -20,7 +20,10 @@ PERSON_ROLE_KEYWORDS: Set[str] = {
     'student', 'scientist', 'physicist', 'chemist', 'biologist', 'astronomer',
     'mathematician', 'programmer', 'engineer', 'developer', 'author', 'writer',
     'researcher', 'professor', 'doctor', 'teacher', 'diplomat', 'scholar',
-    'architect', 'chemist', 'founder', 'inventor', 'creator', 'discoverer'
+    'architect', 'founder', 'co-founder', 'inventor', 'creator', 'discoverer',
+    'ceo', 'cto', 'cfo', 'coo', 'cio', 'cmo', 'ciso', 'cso', 'president',
+    'director', 'manager', 'head', 'leader', 'supervisor', 'coordinator',
+    'officer', 'administrator', 'dean', 'chancellor', 'provost', 'rector'
 }
 
 NON_PERSON_ROLE_KEYWORDS: Set[str] = {
@@ -33,7 +36,7 @@ NON_PERSON_ROLE_KEYWORDS: Set[str] = {
     'capital city', 'coastal city', 'network', 'database', 'observatory'
 }
 
-PERSON_SUBJECT_PREDICATES: Set[str] = {'has name', 'lives in', 'works at', 'studies at'}
+PERSON_SUBJECT_PREDICATES: Set[str] = {'has name', 'lives in', 'works at', 'studies at', 'reports to'}
 NON_PERSON_SUBJECT_PREDICATES: Set[str] = {
     'capital of', 'is a state in', 'is a city in', 'is a country in',
     'is a province in', 'is a district in', 'is a territory in', 'is a continent in',

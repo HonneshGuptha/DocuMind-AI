@@ -814,6 +814,48 @@ class QuestionParser:
 
         return self._unsupported_query(orig_q, 'connection')
 
+    def _parse_reporting(self, q: str, orig_q: str) -> StructuredQuery:
+        # Boolean: "Does Diana report to Charlie?"
+        m_bool = re.match(r'^does\s+(?P<e1>.+?)\s+report\s+to\s+(?P<e2>.+?)\s*\?*$', q, re.IGNORECASE)
+        if m_bool:
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='reporting',
+                subject=clean_entity(m_bool.group('e1')),
+                predicate='reports to',
+                object=clean_entity(m_bool.group('e2')),
+                expected_answer_field='boolean',
+                parsing_status='success'
+            )
+
+        # Subject inquiry: "Who reports to Bob?"
+        m_subj = re.match(r'^who\s+(?:reports?|reported)\s+to\s+(?P<entity>.+?)\s*\?*$', q, re.IGNORECASE)
+        if m_subj:
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='reporting',
+                subject=None,
+                predicate='reports to',
+                object=clean_entity(m_subj.group('entity')),
+                expected_answer_field='subject',
+                parsing_status='success'
+            )
+
+        # Object inquiry: "Who does Diana report to?"
+        m_obj = re.match(r'^who\s+(?:does|did)\s+(?P<entity>.+?)\s+report\s+to\s*\?*$', q, re.IGNORECASE)
+        if m_obj:
+            return StructuredQuery(
+                original_question=orig_q,
+                question_type='reporting',
+                subject=clean_entity(m_obj.group('entity')),
+                predicate='reports to',
+                object=None,
+                expected_answer_field='object',
+                parsing_status='success'
+            )
+
+        return self._unsupported_query(orig_q, 'reporting')
+
     def _parse_identity(self, q: str, orig_q: str) -> StructuredQuery:
         # Pattern A: "Who is Guido van Rossum?" / "Who was Dennis Ritchie?"
         m = re.match(r'^who\s+(?:is|was)\s+(?P<entity>.+?)\s*\?*$', q, re.IGNORECASE)

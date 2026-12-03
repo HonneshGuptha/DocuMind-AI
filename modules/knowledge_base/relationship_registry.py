@@ -226,6 +226,18 @@ CANONICAL_RELATIONSHIPS: List[RelationshipDefinition] = [
         question_type="connection",
         description="Captures architectural or structural connectivity between components."
     ),
+
+    # 17. Organizational Reporting Hierarchy
+    RelationshipDefinition(
+        canonical_predicate="reports to",
+        grammatical_variations=["reports to", "report to", "reported to"],
+        inverse_predicate="manages",
+        expected_subject_type="Person",
+        expected_object_type="Person",
+        supports_reverse=True,
+        question_type="reporting",
+        description="Captures organizational reporting hierarchy (e.g. Bob reports to Alice)."
+    ),
 ]
 
 

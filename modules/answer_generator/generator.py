@@ -247,7 +247,7 @@ class AnswerGenerator:
                 if obj.lower().startswith(('a ', 'an ')):
                     return f"Yes, {subj} is {obj}."
                 return f"Yes, {subj} is {article} {obj}."
-            elif pred.lower() in ('lives in', 'works at', 'studies at', 'belongs to', 'borders', 'produces', 'has'):
+            elif pred.lower() in ('lives in', 'works at', 'studies at', 'belongs to', 'borders', 'produces', 'has', 'reports to'):
                 return f"Yes, {subj} {pred} {obj}."
             elif pred.lower().endswith((' by', ' in')) and pred.lower() not in (
                 'located in', 'is a state in', 'is a city in', 'is a country in',
@@ -422,6 +422,18 @@ class AnswerGenerator:
                 items = [f.object for f in all_facts]
                 return f"{subj} produces: {', '.join(items)}."
             return f"{subj} produces {obj}."
+
+        # ----------------------------------------------------------------------
+        # Category 7b: Organizational Reporting
+        # ----------------------------------------------------------------------
+        elif q_type == 'reporting':
+            if expected_field == 'subject':
+                unique_subjects = list(dict.fromkeys(f.subject for f in all_facts if getattr(f, 'subject', None)))
+                if len(unique_subjects) > 1:
+                    subj_str = ", ".join(unique_subjects[:-1]) + f" and {unique_subjects[-1]}"
+                    return f"{subj_str} report to {obj}."
+                return f"{subj} reports to {obj}."
+            return f"{subj} reports to {obj}."
 
         # ----------------------------------------------------------------------
         # Category 8: Identity

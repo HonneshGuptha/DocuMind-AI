@@ -181,6 +181,16 @@ class QuestionClassifier:
             ]
         ),
 
+        # 7c. Organizational Reporting Question
+        (
+            'reporting',
+            [
+                re.compile(r'^who\s+(?:does|did)\s+(?P<entity>.+?)\s+report\s+to\s*\?*$', re.IGNORECASE),
+                re.compile(r'^who\s+(?:reports?|reported)\s+to\s+(?P<entity>.+?)\s*\?*$', re.IGNORECASE),
+                re.compile(r'^does\s+(?P<e1>.+?)\s+report\s+to\s+(?P<e2>.+?)\s*\?*$', re.IGNORECASE),
+            ]
+        ),
+
         # 8. Identity Question (Evaluated before generic classification)
         (
             'identity',

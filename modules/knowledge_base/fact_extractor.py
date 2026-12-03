@@ -404,11 +404,15 @@ class FactPattern:
                               'if', 'whether', 'unless', 'suppose', 'perhaps', 'maybe', 'allegedly', 'reportedly'}:
                 return None
 
-        # Guard against complex clauses posing as noun phrases in subject
+        # Guard against complex clauses or dangling conjunctions posing as noun phrases in subject
+        if re.search(r'\b(?:and|but|or|yet)\s*$', cleaned_subject, re.IGNORECASE):
+            return None
+
         subj_clause_markers = [
             r'\b(?:is|are|was|were|am)\b',
             r'\b(?:that|which|who|whose|whom)\b',
-            r'\b(?:and|but)\s+(?:the|our|their|a|an)\b'
+            r'\b(?:and|but)\s+(?:the|our|their|a|an)\b',
+            r'\b(?:reports?|reported|produces?|manufactures?|borders?|neighbors?|lives?|works?|studies?|attends?|belongs?|connects?)\b',
         ]
         if any(re.search(marker, cleaned_subject, re.IGNORECASE) for marker in subj_clause_markers):
             return None
@@ -621,12 +625,28 @@ FACTUAL_PATTERNS = [
         description="Captures geopolitical or organizational belonging (e.g. Bangalore belongs to Karnataka)"
     ),
 
+    # 15b. Organizational Reporting: "Bob reports to Alice."
+    FactPattern(
+        name="REPORTS_TO",
+        regex=rf'^(?:The\s+)?(?P<subject>I|He|She|{_E_HEAD}{_E_BODY}*?)\s+(?:also\s+)?(?:reports?|reported)\s+to\s+(?P<object>{_E_HEAD}{_E_BODY}*?)(?:\s+as\s+well)?\.?$',
+        default_predicate="reports to",
+        description="Captures organizational reporting hierarchy (e.g. Bob reports to Alice)"
+    ),
+
     # 16. Generic Is a / Was a (Classification/Type): "X is a TYPE."
     FactPattern(
         name="IS_A",
         regex=rf'^(?:The\s+)?(?P<subject>{_E_HEAD}{_E_BODY}*?)\s+(?:is|was)\s+(?:a|an)\s+(?P<object>{_E_HEAD}{_E_BODY}*?)\.?$',
         default_predicate="is a",
         description="Captures taxonomic / class membership (e.g. Python is a programming language)"
+    ),
+
+    # 16b. Definite Organizational / Leadership Role: "Alice is the CEO." / "Frank is the Head of HR."
+    FactPattern(
+        name="IS_A_DEFINITE_ROLE",
+        regex=rf'^(?!The\s+capital\b)(?P<subject>{_E_HEAD}{_E_BODY}{{0,45}}?)\s+(?:is|was)\s+the\s+(?P<object>(?:(?:Chief|Executive|Managing|Senior|Junior|Lead|Principal|Assistant|Associate|Deputy|General|Technical|Acting|Vice)\s+)*(?:CEO|CTO|CFO|COO|CIO|CMO|CISO|CSO|Founder|Co-Founder|President|Director|Manager|Head|Lead|Leader|Supervisor|Coordinator|Architect|Engineer|Developer|Administrator|Officer|Chair(?:man|woman|person)?|Dean|Chancellor|Provost|Principal)(?:\s+(?:of|for)\s+[A-Za-z0-9&\-\s]{{1,30}})?)\.?$',
+        default_predicate="is a",
+        description="Captures definite organizational/leadership roles without overriding capital_of"
     ),
 
     # 17. Possession / Ownership: "X has Y."
@@ -640,9 +660,17 @@ FACTUAL_PATTERNS = [
     # 18. Structural Connectivity: "Models also connect encoder and decoder through an attention mechanism."
     FactPattern(
         name="CONNECTS",
-        regex=rf'^(?:The\s+)?(?P<subject>{_E_HEAD}{_E_BODY}*?)\s+(?:also\s+)?(?P<cverb>connects?|connect|links?|bridges?)\s+(?:the\s+)?(?P<object>{_E_HEAD}{_E_BODY}*?)\.?$',
+        regex=rf'^(?:The\s+)?(?P<subject>{_E_HEAD}{_E_BODY}*?)\s+(?:also\s+)?(?P<cverb>connects?|connect|bridges?|bridge)\s+(?:the\s+)?(?P<object>{_E_HEAD}{_E_BODY}*?)\.?$',
         default_predicate=None,
         description="Captures structural connectivity in technical prose"
+    ),
+
+    # 18b. Link Connectivity Fallback (evaluated only when connect/bridge did not match):
+    FactPattern(
+        name="CONNECTS",
+        regex=rf'^(?:The\s+)?(?P<subject>{_E_HEAD}{_E_BODY}*?)\s+(?:also\s+)?(?P<cverb>links?|link)\s+(?:the\s+)?(?P<object>{_E_HEAD}{_E_BODY}*?)\.?$',
+        default_predicate=None,
+        description="Captures structural link connectivity when unambiguous"
     ),
 
     # 19. Comparative Copular: "Deeper neural networks are more difficult to train."
@@ -671,6 +699,7 @@ _MULTI_VALUED_PREDICATES = {'borders', 'produces'}
 
 _KNOWN_PREFIX_VERB_PATTERN = (
     r'(?:is|are|was|were|borders|neighbors|produces|manufactures|'
+    r'reports?\s+to|reported\s+to|'
     r'live|lives|lived|reside|resides|resided|work|works|worked|study|studies|studied|attend|attends|attended|'
     r'has|have|owns|possesses|holds|belongs|connects?|links?|bridges?)'
 )
@@ -734,6 +763,20 @@ def _decompose_single_clause(clause: str, stats: Dict[str, int]) -> List[str]:
     if NEGATION_RE.search(c):
         stats['negated_or_uncertain_skipped'] += 1
         return []
+
+    # Strip bounded colon-delimited framing prefixes (e.g. "At TechCorp, the structure is as follows: Alice is the CEO.")
+    m_colon_intro = re.match(r'^(?P<prefix>[^:;|]{1,90}):\s+(?P<rest>.+)$', c)
+    if m_colon_intro:
+        prefix = m_colon_intro.group('prefix').strip()
+        rest = m_colon_intro.group('rest').strip()
+        has_ungrounded_attr = bool(re.search(
+            r'\b(?:according|hypothesis|hypotheses|rumor|rumour|legend|claim|claims|story|stories|myth|theory|alleged|suppos|uncertain|doubt|unverified|rejected|reported|simulation|speculation|unconfirmed|hypothetical|disputed|conditional|scenario|warning|said|says|alleges?|stated|wrote|notes?|thought|believes?|if)\b',
+            prefix,
+            re.IGNORECASE
+        ))
+        has_rest_verb = bool(re.search(rf'\b(?:also\s+)?{_KNOWN_PREFIX_VERB_PATTERN}\b', rest, re.IGNORECASE))
+        if not has_ungrounded_attr and has_rest_verb:
+            return _decompose_single_clause(rest, stats)
 
     # 0a. Safe introductory prepositional/framing phrase:
     #     "Under the revised charter, Cinder Quay is the capital of Grey Sound."
@@ -879,14 +922,20 @@ def _decompose_single_clause(clause: str, stats: Dict[str, int]) -> List[str]:
 
     # 7. Shared-subject predicate coordination:
     #    "Country borders Neighbor and produces gold."
+    #    "Bob reports to Alice and is the CTO." / "Eve also reports to Charlie but is a Junior Engineer."
+    _shared_verb = (
+        r'(?:borders|neighbors|produces|manufactures|reports?\s+to|reported\s+to|'
+        r'lives\s+in|works\s+at|studies\s+at|is\s+located\s+in|'
+        r'was\s+founded\s+in|was\s+established\s+in|is\s+(?:a|an|the)|was\s+(?:a|an|the))'
+    )
     m_shared_subj = re.match(
-        r'^(?:The\s+)?(?P<subj>[A-Za-z0-9\u00C0-\u024F][A-Za-z0-9\u00C0-\u024F\s\.\-\'’&]{0,50}?)\s+(?P<v1>(?:borders|neighbors|produces|manufactures|lives\s+in|works\s+at|studies\s+at|is\s+located\s+in|was\s+founded\s+in|was\s+established\s+in)\s+[^,;]+?)\s+and\s+(?P<v2>(?:borders|neighbors|produces|manufactures|lives\s+in|works\s+at|studies\s+at|is\s+located\s+in|was\s+founded\s+in|was\s+established\s+in)\s+.+)$',
+        rf'^(?:The\s+)?(?P<subj>[A-Za-z0-9\u00C0-\u024F][A-Za-z0-9\u00C0-\u024F\s\.\-\'’&]{{0,50}}?)\s+(?:also\s+)?(?P<v1>{_shared_verb}\s+[^,;]+?)(?:\s+as\s+well)?\s+(?:and|but)\s+(?:also\s+)?(?P<v2>{_shared_verb}\s+.+)$',
         c, re.IGNORECASE
     )
     if m_shared_subj:
         subj = m_shared_subj.group('subj').strip()
-        v1 = m_shared_subj.group('v1').strip()
-        v2 = m_shared_subj.group('v2').strip()
+        v1 = m_shared_subj.group('v1').strip().rstrip('.')
+        v2 = m_shared_subj.group('v2').strip().rstrip('.')
         return _decompose_single_clause(f"{subj} {v1}.", stats) + _decompose_single_clause(f"{subj} {v2}.", stats)
 
     # 8. Dual role / coordinated classification in IS_A:
